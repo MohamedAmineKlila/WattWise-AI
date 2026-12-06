@@ -19,7 +19,7 @@ ML Kit.
 | Nour Mediouni | Developer |
 | Eya Rbaii | Developer |
 
-**Supervisors:** Ines BEN FREDJ — Mohamed Amine Laribi — Abir ZAWALI
+**Supervisors:** Sourour Belhadj Rhouma — Mohamed Amine Laribi — Abir ZAWALI
 
 ## Repository layout
 | Folder | Contents |
