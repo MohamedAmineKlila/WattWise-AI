@@ -52,3 +52,6 @@ this repository.
 
 ## Trello board
 https://trello.com/b/Hw6kDPsG/mon-tableau-trello
+
+## GitHub repository
+https://github.com/MohamedAmineKlila/WattWise-AI
