@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- French version of the option lists (LAB2 practice). -->
+<resources>
+    <string-array name="appliance_categories">
+        <item>Froid</item>
+        <item>Linge</item>
+        <item>Cuisine</item>
+        <item>Divertissement</item>
+        <item>Chauffage</item>
+        <item>Éclairage</item>
+        <item>Autre</item>
+    </string-array>
+
+    <string-array name="appliance_conditions">
+        <item>Neuf</item>
+        <item>Bon</item>
+        <item>Moyen</item>
+        <item>Mauvais</item>
+    </string-array>
+</resources>

@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Traduction française de toutes les chaînes de l'application
+    (pratique LAB2 : un fichier values-fr/ par langue).
+    Mêmes clés que res/values/strings.xml - aucun texte n'est codé en dur.
+-->
+<resources>
+    <string name="app_name">WattWise AI</string>
+
+    <!-- ==================== Partagé par plusieurs écrans ==================== -->
+    <string name="back">Retour</string>
+    <string name="save">Enregistrer</string>
+    <string name="cancel">Annuler</string>
+    <string name="delete">Supprimer</string>
+    <string name="open">Ouvrir</string>
+    <string name="login">Connexion</string>
+    <string name="create_account">Créer un compte</string>
+    <string name="logout">Se déconnecter</string>
+    <string name="error_something_wrong">Une erreur est survenue. Veuillez réessayer.</string>
+
+    <!-- Unités -->
+    <string name="unit_kwh">kWh</string>
+    <string name="unit_tnd">TND</string>
+
+    <!-- ==================== Composants d'authentification partagés ==================== -->
+    <string name="field_email">Adresse e-mail</string>
+    <string name="field_password">Mot de passe</string>
+    <string name="show_password">Afficher le mot de passe</string>
+    <string name="hide_password">Masquer le mot de passe</string>
+
+    <!-- ==================== Écran d'accueil ==================== -->
+    <string name="welcome_tagline">Comprenez et gérez la consommation d\'énergie de votre maison.</string>
+    <string name="demo_mode_notice">Mode démo - les comptes sont stockés uniquement sur cet appareil (aucun e-mail n\'est jamais envoyé).</string>
+
+    <!-- ==================== Écran de connexion ==================== -->
+    <string name="welcome_back">Bon retour</string>
+    <string name="login_subtitle">Connectez-vous pour continuer sur WattWise AI.</string>
+    <string name="forgot_password">Mot de passe oublié ?</string>
+    <string name="no_account">Vous n\'avez pas de compte ?</string>
+    <string name="create_one">Créez-en un</string>
+
+    <!-- ==================== Écran d'inscription ==================== -->
+    <string name="register_heading">Créez votre compte</string>
+    <string name="register_subtitle">Enregistrez votre maison et commencez à suivre votre consommation.</string>
+    <string name="full_name">Nom complet</string>
+    <string name="confirm_password">Confirmer le mot de passe</string>
+    <string name="agree_terms">J\'accepte les conditions générales</string>
+    <string name="have_account">Vous avez déjà un compte ?</string>
+    <string name="log_in">Se connecter</string>
+
+    <!-- ==================== Mot de passe oublié (2 étapes en mode démo) ====== -->
+    <string name="forgot_title">Mot de passe oublié</string>
+    <string name="reset_heading">Réinitialisez votre mot de passe</string>
+    <string name="reset_subtitle">Saisissez votre adresse e-mail et nous vous enverrons un lien pour réinitialiser votre mot de passe.</string>
+    <string name="reset_subtitle_demo">Deux étapes rapides : trouvez votre compte, puis choisissez un nouveau mot de passe.</string>
+    <string name="reset_demo_card">Mode démo : aucun e-mail ne peut être envoyé, le mot de passe est donc modifié directement sur cet appareil.</string>
+    <string name="forgot_step1">Étape 1 - Trouvez votre compte</string>
+    <string name="forgot_step2">Étape 2 - Choisissez un nouveau mot de passe</string>
+    <string name="reset_account">Compte : %1$s</string>
+    <string name="field_new_password">Nouveau mot de passe</string>
+    <string name="field_confirm_new_password">Confirmer le nouveau mot de passe</string>
+    <string name="password_min_hint">Au moins 6 caractères.</string>
+    <string name="continue_label">Continuer</string>
+    <string name="reset_password_action">Réinitialiser le mot de passe</string>
+    <string name="use_another_email">Autre adresse e-mail</string>
+    <string name="send_reset">Envoyer l\'e-mail de réinitialisation</string>
+    <string name="remember_password">Vous vous souvenez de votre mot de passe ?</string>
+    <string name="return_login">Retour à la connexion</string>
+    <string name="forgot_done_title">Mot de passe mis à jour</string>
+    <string name="info_demo_account_found">Mode démo : compte trouvé sur cet appareil. Choisissez un nouveau mot de passe ci-dessous.</string>
+    <string name="info_password_reset_demo">Mode démo : votre nouveau mot de passe a été enregistré sur cet appareil. Connectez-vous avec.</string>
+
+    <!-- ==================== Vérification de l'e-mail ==================== -->
+    <string name="verify_title">Vérifiez votre e-mail</string>
+    <string name="one_last_step">Une dernière étape</string>
+    <string name="check_inbox">Consultez votre boîte de réception</string>
+    <string name="demo_verify_text">Mode démo : aucun e-mail n\'est envoyé. Appuyez sur le bouton ci-dessous pour activer %1$s.</string>
+    <string name="verify_sent_text">Nous avons envoyé un e-mail de vérification à %1$s. Cliquez sur le lien à l\'intérieur, puis appuyez sur le bouton ci-dessous.</string>
+    <string name="your_account">votre compte</string>
+    <string name="your_address">votre adresse</string>
+    <string name="i_verified">J\'ai vérifié - vérifier l\'état</string>
+    <string name="resend_verification">Renvoyer l\'e-mail de vérification</string>
+
+    <!-- ==================== Validations de l'AuthViewModel ==================== -->
+    <string name="error_valid_email">Veuillez saisir une adresse e-mail valide.</string>
+    <string name="error_password_required">Veuillez saisir votre mot de passe.</string>
+    <string name="error_full_name">Veuillez saisir votre nom complet.</string>
+    <string name="error_password_min">Le mot de passe doit contenir au moins 6 caractères.</string>
+    <string name="error_passwords_dont_match">Les mots de passe ne correspondent pas.</string>
+    <string name="error_accept_terms">Veuillez accepter les conditions générales.</string>
+    <string name="info_logged_out">Vous avez été déconnecté.</string>
+
+    <!-- ==================== Messages AuthRepository / DemoAuthStore ==================== -->
+    <string name="info_demo_register">Mode démo : votre compte a été enregistré sur cet appareil (aucun e-mail n\'a été envoyé). Touchez "J\'ai vérifié - vérifier l\'état" ci-dessous pour continuer.</string>
+    <string name="error_create_failed">La création du compte a échoué. Veuillez réessayer.</string>
+    <string name="info_verification_sent">E-mail de vérification envoyé à %1$s. Ouvrez-le pour activer votre compte.</string>
+    <string name="info_profile_not_saved">Compte créé, mais le profil n\'a pas pu être enregistré dans Firestore. Un e-mail de vérification a été envoyé à %1$s.</string>
+    <string name="info_welcome_back">Bon retour !</string>
+    <string name="info_not_verified_next">Votre e-mail n\'est pas encore vérifié. Veuillez consulter l\'écran suivant.</string>
+    <string name="info_not_verified_inbox">Votre e-mail n\'est pas encore vérifié. Veuillez consulter votre boîte de réception.</string>
+    <string name="info_demo_no_email_reset">Mode démo : aucun e-mail n\'est envoyé. Votre mot de passe reste inchangé - connectez-vous simplement comme d\'habitude.</string>
+    <string name="error_no_demo_account">Aucun compte de démo trouvé avec cette adresse e-mail.</string>
+    <string name="info_reset_sent">E-mail de réinitialisation envoyé à %1$s.</string>
+    <string name="info_demo_resend">Mode démo : aucun e-mail n\'est envoyé. Touchez simplement "J\'ai vérifié - vérifier l\'état" ci-dessous.</string>
+    <string name="error_no_session">Aucune session active. Veuillez vous reconnecter.</string>
+    <string name="info_verification_resent">E-mail de vérification envoyé à %1$s.</string>
+    <string name="info_verified_demo">E-mail vérifié (mode démo). Bienvenue sur WattWise AI !</string>
+    <string name="info_verified">E-mail vérifié ! Bienvenue sur WattWise AI.</string>
+    <string name="error_still_unverified">Votre e-mail n\'est toujours pas vérifié. Ouvrez le lien dans l\'e-mail de vérification.</string>
+    <string name="error_weak_password">Mot de passe trop faible. Utilisez au moins 6 caractères.</string>
+    <string name="error_account_exists">Un compte existe déjà avec cette adresse e-mail.</string>
+    <string name="error_wrong_credentials">E-mail ou mot de passe incorrect.</string>
+    <string name="error_no_account">Aucun compte trouvé avec cette adresse e-mail.</string>
+    <string name="error_network">Problème de réseau. Vérifiez votre connexion internet et réessayez.</string>
+    <string name="error_demo_not_ready">Le stockage de démo n\'est pas prêt.</string>
+    <string name="error_no_demo_account_login">Aucun compte de démo trouvé avec cette adresse e-mail. Veuillez d\'abord vous inscrire.</string>
+    <string name="error_incorrect_password">Mot de passe incorrect. Veuillez réessayer.</string>
+
+    <!-- ==================== Tableau de bord ==================== -->
+    <string name="dashboard">Tableau de bord</string>
+    <string name="cd_steg_settings">Paramètres du tarif STEG</string>
+    <string name="stat_monthly_consumption">Consommation mensuelle</string>
+    <string name="stat_estimated_bill">Facture estimée</string>
+    <string name="unit_not_configured">non configuré</string>
+    <string name="stat_rooms">Pièces</string>
+    <string name="unit_rooms">pièces</string>
+    <string name="stat_appliances">Appareils</string>
+    <string name="unit_appliances">appareils</string>
+    <string name="tariff_not_configured">Tarif STEG non configuré</string>
+    <string name="tariff_not_configured_hint">Saisissez des tarifs STEG vérifiés pour estimer votre facture.</string>
+    <string name="chart_title">Consommation par pièce (kWh/mois)</string>
+    <string name="chart_empty">Aucune pièce pour le moment. Ouvrez "Ma maison" et ajoutez votre première pièce pour voir le graphique ici.</string>
+    <string name="chart_no_data">Aucune donnée à afficher.</string>
+    <string name="tips_title">Conseils pour économiser l\'énergie</string>
+    <string name="tip_top_consumer">• Votre plus gros consommateur est "%1$s" (%2$s kWh/mois). Vérifiez d\'abord sa puissance et ses heures d\'utilisation.</string>
+    <string name="tip_standby">• Débranchez chargeurs et appareils en veille - ils consomment encore.</string>
+    <string name="tip_efficiency">• Privilégiez les appareils A+++ et réglez le réfrigérateur à 4-5 °C.</string>
+    <string name="tip_full_loads">• Lancez le lave-linge et le lave-vaisselle uniquement à pleine charge.</string>
+
+    <!-- ==================== Ma maison ==================== -->
+    <string name="home">Ma maison</string>
+    <string name="add_room">Ajouter une pièce</string>
+    <string name="no_rooms_title">Aucune pièce</string>
+    <string name="no_rooms_hint">Touchez + pour ajouter votre première pièce (Cuisine, Chambre, ...).</string>
+    <string name="rename_room">Renommer la pièce</string>
+    <string name="room_name">Nom de la pièce</string>
+    <string name="error_name_required">Le nom est requis</string>
+    <string name="delete_room_title">Supprimer "%1$s" ?</string>
+    <string name="delete_room_message">La pièce et tous ses appareils seront supprimés. Cette action est irréversible.</string>
+    <string name="cd_delete_room">Supprimer la pièce</string>
+    <string name="room_card_summary">%1$d appareil(s) • %2$s kWh/mois</string>
+    <string name="toast_room_added">Pièce ajoutée</string>
+    <string name="toast_room_renamed">Pièce renommée</string>
+    <string name="toast_room_deleted">Pièce supprimée</string>
+
+    <!-- ==================== Scanner IA ==================== -->
+    <string name="scanner_title">Scanner IA</string>
+    <string name="scan_label_title">Scannez l\'étiquette d\'un appareil</string>
+    <string name="scanner_intro">Pointez l\'appareil photo vers l\'étiquette technique (puissance en W, consommation en kWh/24h, ...). ML Kit lit le texte directement sur l\'appareil - aucune connexion internet nécessaire. Vérifiez toujours le résultat avant d\'enregistrer.</string>
+    <string name="take_photo">Prendre une photo</string>
+    <string name="choose_image">Choisir une image</string>
+    <string name="reading_label">Lecture de l\'étiquette...</string>
+    <string name="ocr_nothing_found">Rien de reconnu - remplissez le formulaire manuellement.</string>
+    <string name="ocr_found">Trouvé : %1$s - veuillez vérifier avant d\'enregistrer.</string>
+    <string name="ocr_no_text">Aucun texte trouvé sur l\'image - remplissez le formulaire manuellement.</string>
+    <string name="ocr_could_not_read">Impossible de lire l\'image - remplissez le formulaire manuellement.</string>
+    <string name="ocr_open_failed">Impossible d\'ouvrir l\'image : %1$s</string>
+    <string name="camera_failed">Impossible de démarrer l\'appareil photo : %1$s</string>
+    <string name="camera_permission_denied">L\'autorisation caméra est nécessaire pour prendre une photo. Vous pouvez toujours choisir une image depuis la galerie.</string>
+    <string name="select_room_first">Sélectionnez d\'abord une pièce (ajoutez-en une dans Ma maison).</string>
+    <string name="saved_appliance">"%1$s" enregistré dans %2$s.</string>
+    <string name="ocr_part_watts">%1$s W</string>
+    <string name="ocr_part_kwh_day">%1$s kWh/j</string>
+    <string name="recognized_text">Texte reconnu</string>
+    <string name="manual_entry_title">Détails de l\'appareil (saisie manuelle)</string>
+    <string name="review_title">Vérifiez et complétez les détails</string>
+    <string name="no_rooms_error">Aucune pièce - ajoutez-en une d\'abord.</string>
+    <string name="open_my_home">Ouvrir Ma maison</string>
+    <string name="room">Pièce</string>
+    <string name="save_appliance">Enregistrer l\'appareil</string>
+    <string name="scanner_optional_hint">Pas de photo ? Remplissez simplement le formulaire - le scan est facultatif.</string>
+
+    <!-- ==================== Estimateur STEG ==================== -->
+    <string name="estimator_title">Estimateur STEG</string>
+    <string name="step_consumption">1. Consommation mensuelle</string>
+    <string name="field_consumption">Consommation (kWh)</string>
+    <string name="use_dashboard_total">Utiliser le total de mon tableau de bord (%1$s kWh)</string>
+    <string name="step_tariff">2. Configuration du tarif STEG</string>
+    <string name="tariff_warning">Tarif NON configuré : ce projet n\'inclut AUCUN prix officiel. Saisissez des tarifs STEG vérifiés à partir de votre facture ou des sources officielles STEG.</string>
+    <string name="field_subscription_fee">Abonnement mensuel (TND)</string>
+    <string name="tranches_optional">Tranches progressives (facultatif)</string>
+    <string name="field_up_to">Jusqu\'à (kWh)</string>
+    <string name="field_rate">Tarif (TND/kWh)</string>
+    <string name="field_rate_above">Tarif au-delà (TND/kWh)</string>
+    <string name="error_values_positive">Les valeurs doivent être 0 ou plus.</string>
+    <string name="error_limits_order">Le 2e "Jusqu\'à" doit être supérieur au 1er.</string>
+    <string name="save_rates">Enregistrer les tarifs</string>
+    <string name="reset">Réinitialiser</string>
+    <string name="toast_rates_saved">Tarifs enregistrés.</string>
+    <string name="flat_tariff_tip">Astuce pour un tarif simple : laissez les deux cases "Jusqu\'à" vides et saisissez votre tarif dans la dernière case.</string>
+    <string name="step_bill">3. Facture estimée</string>
+    <string name="tnd_per_month">TND / mois</string>
+    <string name="result_zero_note">Résultat = 0.000 car aucun tarif officiel n\'est configuré.</string>
+    <string name="subscription_fee_line">Abonnement = %1$s TND</string>
+    <string name="how_it_works">Comment ça marche</string>
+    <string name="formula_text">kWh mensuels = Puissance (W) × h/jour × jours/mois ÷ 1000\nFacture = abonnement + Σ (kWh de la tranche × tarif de la tranche)</string>
+
+    <!-- ==================== Détails de la pièce ==================== -->
+    <string name="room_consumption">Consommation de la pièce</string>
+    <string name="kwh_per_month">%1$s kWh/mois</string>
+    <string name="kwh_value">%1$s kWh</string>
+    <string name="appliance_count">%1$d appareil(s)</string>
+    <string name="no_appliances_title">Aucun appareil</string>
+    <string name="no_appliances_hint">Touchez + pour en ajouter un, ou utilisez le Scanner IA pour lire une étiquette.</string>
+    <string name="add_appliance">Ajouter un appareil</string>
+    <string name="edit_appliance">Modifier l\'appareil</string>
+    <string name="delete_appliance_title">Supprimer "%1$s" ?</string>
+    <string name="delete_appliance_message">Cet appareil sera retiré de la pièce.</string>
+    <string name="cd_delete_appliance">Supprimer l\'appareil</string>
+    <string name="appliance_label_mode">Étiquette : %1$s kWh/j</string>
+    <string name="appliance_power_mode">%1$s W × %2$s h/j × %3$s jours</string>
+    <string name="per_month">par mois</string>
+    <string name="toast_appliance_saved">Appareil enregistré</string>
+    <string name="toast_appliance_deleted">Appareil supprimé</string>
+
+    <!-- ==================== Formulaire d'appareil (composant partagé) ==================== -->
+    <string name="field_appliance_name">Nom de l\'appareil</string>
+    <string name="field_power">Puissance (W)</string>
+    <string name="field_hours_per_day">Heures/jour</string>
+    <string name="field_days_per_month">Jours/mois</string>
+    <string name="use_label_consumption">Utiliser la consommation de l\'étiquette (kWh/jour)</string>
+    <string name="label_consumption_hint">Pour les appareils qui marchent par cycles (frigo, congélateur) : lisez la valeur kWh/24h indiquée sur l\'étiquette au lieu de multiplier puissance × heures.</string>
+    <string name="field_label_kwh">kWh/jour (étiquette)</string>
+    <string name="error_power_required">La puissance est requise</string>
+    <string name="error_power_invalid">Saisissez une puissance &gt; 0 (watts)</string>
+    <string name="error_hours_required">Les heures par jour sont requises</string>
+    <string name="error_hours_range">Saisissez des heures entre 1 et 24</string>
+    <string name="error_label_required">La consommation de l\'étiquette est requise</string>
+    <string name="error_label_invalid">Saisissez les kWh/jour indiqués sur l\'étiquette</string>
+
+    <!-- ==================== Export des données (TXT) ==================== -->
+    <string name="export_title">Exporter vos données</string>
+    <string name="export_desc">Enregistrez chaque pièce, appareil et le paramètre du tarif dans un fichier TXT lisible - une copie texte de la base SQLite.</string>
+    <string name="export_button">Exporter en TXT</string>
+    <string name="export_done">Exporté vers :\n%1$s</string>
+    <string name="export_failed">Échec de l\'export : %1$s</string>
+    <string name="lang_english">English</string>
+    <string name="lang_french">Français</string>
+    <string name="toast_export_saved">Fichier TXT enregistré : %1$s</string>
+    <string name="toast_export_failed">Impossible d\'enregistrer le fichier. Veuillez réessayer.</string>
+
+    <!-- ==================== Administration (rôle admin) ==================== -->
+    <string name="dest_admin">Admin</string>
+    <string name="admin_title">Administration</string>
+    <string name="admin_intro">Comptes de démo enregistrés sur cet appareil. Les données de la maison (pièces, appareils) appartiennent à l\'appareil, pas à un seul compte.</string>
+    <string name="role_admin">Administrateur</string>
+    <string name="role_user">Utilisateur</string>
+    <string name="verified_yes">Vérifié</string>
+    <string name="verified_no">Non vérifié</string>
+    <string name="cd_delete_account">Supprimer le compte</string>
+    <string name="delete_account_title">Supprimer "%1$s" ?</string>
+    <string name="delete_account_message">Le compte est supprimé de cet appareil. Les pièces et appareils sont conservés.</string>
+    <string name="toast_account_deleted">Compte supprimé</string>
+    <string name="error_delete_current">Vous ne pouvez pas supprimer le compte avec lequel vous êtes connecté.</string>
+    <string name="admin_no_accounts">Aucun compte trouvé.</string>
+
+    <!-- ==================== Navigation inférieure ==================== -->
+    <string name="dest_scanner">Scanner</string>
+    <string name="dest_steg">STEG</string>
+
+    <!-- ==================== Actions rapides de l\'accueil ==================== -->
+    <string name="dest_assistant">Assistant IA</string>
+    <string name="dest_recommendations">Recommandations</string>
+    <string name="dest_manual">Guide appareil</string>
+    <string name="dest_bill">Analyse facture</string>
+    <string name="dest_circuits">Circuits</string>
+    <string name="dest_settings">Réglages</string>
+
+    <!-- ==================== Réglages ==================== -->
+    <string name="settings_title">Réglages</string>
+    <string name="settings_language">Langue</string>
+    <string name="settings_ai_status">État de l\'IA</string>
+    <string name="ai_not_configured">API IA non configurée</string>
+    <string name="ai_config_hint">Pour activer les réponses IA cloud, ajoutez votre clé API dans local.properties (AI_API_KEY) et reconstruisez - voir AI_SETUP.md. D\'ici là, l\'assistant fonctionne en mode local.</string>
+    <string name="ai_local_mode">Mode local : les réponses sont calculées à partir de vos propres données.</string>
+
+    <!-- ==================== Assistant IA énergie ==================== -->
+    <string name="assistant_title">Assistant IA énergie</string>
+    <string name="assistant_input_hint">Posez une question sur votre consommation…</string>
+    <string name="assistant_send">Envoyer</string>
+    <string name="assistant_empty">Aucun message. Demandez-moi : « Combien consomme-t-on ? » ou « Qu\'est-ce qui consomme le plus ? »</string>
+    <string name="assistant_clear">Effacer la conversation</string>
+    <string name="toast_conversation_cleared">Conversation effacée</string>
+
+    <!-- ==================== Recommandations personnalisées ==================== -->
+    <string name="recommendations_title">Recommandations personnalisées</string>
+    <string name="recommendations_intro">Conseils calculés à partir de VOS pièces et appareils.</string>
+    <string name="recommendations_empty">Aucune recommandation pour l\'instant - ajoutez d\'abord vos appareils.</string>
+
+    <!-- ==================== Comprendre mon appareil ==================== -->
+    <string name="manual_title">Comprendre mon appareil</string>
+    <string name="manual_intro">Choisissez un appareil pour comprendre ses chiffres et son coût d\'utilisation.</string>
+    <string name="manual_no_selection">Choisissez un appareil dans la liste.</string>
+    <string name="manual_power_line">Puissance : %1$s W</string>
+    <string name="manual_usage_line">Utilisation : %1$s h/jour x %2$s jours</string>
+    <string name="manual_monthly_line">Estimation : %1$s kWh/mois</string>
+    <string name="manual_cost_line">Coût estimé : %1$s TND/mois</string>
+    <string name="manual_no_tariff">Tarif STEG non configuré - coût inconnu.</string>
+    <string name="manual_explanation_title">Que signifient ces chiffres ?</string>
+
+    <!-- ==================== Analyse de facture ==================== -->
+    <string name="bill_title">Analyse de facture d\'électricité</string>
+    <string name="bill_intro">Saisissez la consommation indiquée sur votre facture STEG (kWh). Nous la comparons à l\'estimation de vos appareils.</string>
+    <string name="bill_field_kwh">Consommation facturée (kWh)</string>
+    <string name="bill_note_hint">Remarque (facultatif)</string>
+    <string name="bill_analyze">Analyser ma facture</string>
+    <string name="bill_empty">Saisissez vos kWh facturés pour commencer.</string>
+    <string name="bill_saved">Analyse de facture enregistrée</string>
+    <string name="bill_history_title">Analyses enregistrées</string>
+    <string name="bill_no_history">Aucune analyse enregistrée pour l\'instant.</string>
+
+    <!-- ==================== Circuits et vérification des risques ==================== -->
+    <string name="circuits_title">Circuits et vérification des risques</string>
+    <string name="circuits_intro">Estimation logicielle uniquement : courant = puissance totale ÷ tension, comparé à la capacité du disjoncteur. Ceci n\'EST PAS une inspection électrique - pour des problèmes réels de câblage, appelez un professionnel.</string>
+    <string name="add_circuit">Ajouter un circuit</string>
+    <string name="edit_circuit">Modifier le circuit</string>
+    <string name="circuit_name">Nom du circuit</string>
+    <string name="circuit_voltage">Tension (V)</string>
+    <string name="circuit_breaker">Capacité disjoncteur (A)</string>
+    <string name="circuit_assign">Appareils assignés (%1$d)</string>
+    <string name="circuit_current">Courant estimé : %1$s A</string>
+    <string name="circuit_breaker_used">%1$s / %2$s A utilisés</string>
+    <string name="circuit_overload">Surcharge possible : %1$s A dépasse le disjoncteur de %2$s A. Réduisez la charge et faites vérifier l\'installation par un professionnel.</string>
+    <string name="circuit_ok">Dans la capacité du disjoncteur (%1$s A).</string>
+    <string name="toast_circuit_saved">Circuit enregistré</string>
+    <string name="toast_circuit_deleted">Circuit supprimé</string>
+    <string name="delete_circuit_title">Supprimer « %1$s » ?</string>
+    <string name="delete_circuit_message">Le circuit est supprimé. Ses appareils sont conservés.</string>
+    <string name="no_circuits">Aucun circuit - ajoutez votre premier circuit.</string>
+    <string name="no_appliances_for_circuit">Ajoutez d\'abord des appareils (Mon domicile).</string>
+    <string name="assign_appliances">Assigner des appareils</string>
+
+    <!-- ==================== Recherche d\'appareil ==================== -->
+    <string name="search_appliance">Rechercher un appareil</string>
+    <string name="search_hint">Rechercher un appareil courant (frigo, TV, ...)</string>
+    <string name="search_no_results">Aucun résultat - saisissez les détails manuellement.</string>
+
+    <!-- ==================== Champs supplémentaires de l\'appareil ==================== -->
+    <string name="field_brand">Marque</string>
+    <string name="field_model">Modèle</string>
+    <string name="field_category">Catégorie</string>
+    <string name="field_voltage">Tension (V)</string>
+    <string name="field_current">Courant (A)</string>
+    <string name="field_frequency">Fréquence (Hz)</string>
+    <string name="field_purchase_date">Date d\'achat</string>
+    <string name="field_condition">État</string>
+
+    <!-- ==================== Administration ==================== -->
+    <string name="admin_forbidden">Rôle administrateur requis.</string>
+    <string name="admin_stats">%1$d compte(s) • %2$d admin(s) • %3$d vérifié(s)</string>
+
+    <string name="notif_overload_title">Avertissement de surcharge potentielle</string>
+    <string name="notif_overload_msg">La charge estimée de %1$s est de %2$s A, au-dessus du disjoncteur de %3$s A. Vérifiez les appareils affectés (estimation uniquement).</string>
+    <string name="notif_usage_title">Rappel d\'utilisation</string>
+    <string name="notif_usage_msg">Votre session d\'utilisation de %1$s a atteint %2$s. Vérifiez et arrêtez-la si vous avez terminé.</string>
+    <string name="notif_maint_title">Rappel d\'entretien</string>
+    <string name="notif_maint_msg">%1$s : %2$s est prévu aujourd\'hui.</string>
+    <string name="notif_tip_title">Conseil économie d\'énergie</string>
+    <string name="notif_bill_title">Rappel de facture d\'électricité</string>
+    <string name="notif_bill_msg">N\'oubliez pas d\'ajouter ou de consulter votre dernière facture d\'électricité dans WattWise AI.</string>
+</resources>

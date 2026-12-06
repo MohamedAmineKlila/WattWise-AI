@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+        <Button
+            android:id="@+id/btnBack"
+            style="?attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/back" />
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="Notification settings"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/primary_light" />
+    </LinearLayout>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:text="Enable categories" android:textStyle="bold" />
+    <CheckBox android:id="@+id/cbUsage" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Appliance usage reminders" />
+    <CheckBox android:id="@+id/cbSafety" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Potential overload warnings" />
+    <CheckBox android:id="@+id/cbMaint" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Maintenance reminders" />
+    <CheckBox android:id="@+id/cbTips" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Energy-saving tips" />
+    <CheckBox android:id="@+id/cbBill" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Electricity bill reminders" />
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:text="Energy-saving tip frequency" android:textStyle="bold" />
+    <Spinner android:id="@+id/spTipFreq" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:text="Monthly bill reminder" android:textStyle="bold" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <EditText android:id="@+id/etBillDay" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="Day (1-31)" android:inputType="number" />
+        <EditText android:id="@+id/etBillHour" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:hint="Hour (0-23)" android:inputType="number" />
+        <Button android:id="@+id/btnSaveBill" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Save" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/txtPerm" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:textSize="13sp" android:textColor="#898196" />
+    <Button android:id="@+id/btnOpenSettings" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:text="Open system notification settings" />
+
+</LinearLayout>
+</ScrollView>

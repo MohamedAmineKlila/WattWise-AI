@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paths the FileProvider may share with the system camera app. -->
+<paths>
+    <cache-path
+        name="ocr_images"
+        path="ocr_images/" />
+</paths>

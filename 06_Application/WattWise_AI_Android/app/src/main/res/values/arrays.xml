@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Option lists used by the appliance form (LAB practice: arrays live in
+     resources, not in the code). French version: values-fr/arrays.xml. -->
+<resources>
+    <string-array name="appliance_categories">
+        <item>Cooling</item>
+        <item>Laundry</item>
+        <item>Kitchen</item>
+        <item>Entertainment</item>
+        <item>Heating</item>
+        <item>Lighting</item>
+        <item>Other</item>
+    </string-array>
+
+    <string-array name="appliance_conditions">
+        <item>New</item>
+        <item>Good</item>
+        <item>Fair</item>
+        <item>Poor</item>
+    </string-array>
+</resources>

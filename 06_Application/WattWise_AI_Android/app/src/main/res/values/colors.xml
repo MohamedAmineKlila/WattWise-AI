@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Shared color palette (LAB3 practice: colors live in resources, not
+    hard-coded in the code). Read from Theme.kt with colorResource().
+    Light values = values/, dark values chosen explicitly by WattWiseTheme.
+-->
+<resources>
+    <color name="ic_launcher_background">#1B5E20</color>
+
+    <!-- Light theme -->
+    <color name="primary_light">#2E7D32</color>        <!-- green = savings -->
+    <color name="on_primary_light">#FFFFFF</color>
+    <color name="secondary_light">#FF8F00</color>      <!-- amber = electricity -->
+    <color name="on_secondary_light">#FFFFFF</color>
+    <color name="background_light">#F7F9F7</color>
+    <color name="surface_light">#FFFFFF</color>
+    <color name="error_light">#C62828</color>
+
+    <!-- Dark theme -->
+    <color name="primary_dark">#81C784</color>
+    <color name="on_primary_dark">#1B5E20</color>
+    <color name="secondary_dark">#FFB74D</color>
+    <color name="on_secondary_dark">#3E2723</color>
+    <color name="background_dark">#121412</color>
+    <color name="surface_dark">#1D201D</color>
+    <color name="error_dark">#EF9A9A</color>
+</resources>
