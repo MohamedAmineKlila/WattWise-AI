@@ -26,21 +26,21 @@ public final class OverloadNotifier {
 
         List<Appliance> assigned = db.getAppliancesOfCircuit(circuit);
         double totalW = CircuitCalculator.totalWatts(assigned);
-        double amps = CircuitCalculator.currentAmps(totalW, circuit.voltage);
-        boolean overloaded = CircuitCalculator.isOverloaded(amps, circuit.breakerRatingA);
+        double amps = CircuitCalculator.currentAmps(totalW, circuit.getVoltage());
+        boolean overloaded = CircuitCalculator.isOverloaded(amps, circuit.getBreakerRatingA());
 
-        boolean wasNotified = db.getOverloadNotified(circuit.id);
+        boolean wasNotified = db.getOverloadNotified(circuit.getId());
 
         if (overloaded && !wasNotified) {
             String title = context.getString(R.string.notif_overload_title);
-            String msg = context.getString(R.string.notif_overload_msg, circuit.name,
+            String msg = context.getString(R.string.notif_overload_msg, circuit.getName(),
                 String.format(Locale.US, "%.1f", amps),
-                String.format(Locale.US, "%.1f", circuit.breakerRatingA));
+                String.format(Locale.US, "%.1f", circuit.getBreakerRatingA()));
             NotificationHelper.notify(context, NotificationChannels.CH_SAFETY, "safety",
-                title, msg, "circuit", circuit.id, null);
-            db.setOverloadNotified(circuit.id, true);
+                title, msg, "circuit", circuit.getId(), null);
+            db.setOverloadNotified(circuit.getId(), true);
         } else if (!overloaded && wasNotified) {
-            db.setOverloadNotified(circuit.id, false);
+            db.setOverloadNotified(circuit.getId(), false);
         }
     }
 

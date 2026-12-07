@@ -32,6 +32,7 @@ ML Kit.
 | `06_Application/WattWise_AI_Android` | Android application source (Java, Gradle) |
 | `07_Screenshots` | Screenshots of the running application |
 | `08_Trello` | Trello Scrum board evidence |
+| `09_Web_Pages` | Web (HTML) versions of the report, requirements, design and Scrum documents with all linked images (Step 3 deliverable) |
 
 ## Build the application
 ```bash

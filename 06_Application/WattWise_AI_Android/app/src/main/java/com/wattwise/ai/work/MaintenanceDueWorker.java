@@ -44,25 +44,25 @@ public class MaintenanceDueWorker extends Worker {
         WattWiseDb db = new WattWiseDb(ctx);
         MaintenanceReminder r = null;
         for (MaintenanceReminder x : db.getAllMaintenance()) {
-            if (x.id == rid) { r = x; break; }
+            if (x.getId() == rid) { r = x; break; }
         }
-        if (r == null || r.completed) { db.close(); return Result.success(); }
+        if (r == null || r.isCompleted()) { db.close(); return Result.success(); }
 
-        Appliance a = db.getApplianceById(r.applianceId);
+        Appliance a = db.getApplianceById(r.getApplianceId());
         String appName = (a != null) ? a.getName() : "appliance";
 
         String title = ctx.getString(R.string.notif_maint_title);
-        String msg = ctx.getString(R.string.notif_maint_msg, appName, r.task);
+        String msg = ctx.getString(R.string.notif_maint_msg, appName, r.getTask());
 
         NotificationHelper.notify(ctx, NotificationChannels.CH_MAINT, "maintenance",
-            title, msg, "appliance", r.applianceId, null);
+            title, msg, "appliance", r.getApplianceId(), null);
 
         // recurring: schedule next occurrence
-        if (r.repeatDays > 0) {
-            long nextDue = r.dueDate + (long) r.repeatDays * 24L * 60L * 60L * 1000L;
-            r.dueDate = nextDue;
+        if (r.getRepeatDays() > 0) {
+            long nextDue = r.getDueDate() + (long) r.getRepeatDays() * 24L * 60L * 60L * 1000L;
+            r.setDueDate(nextDue);
             db.updateMaintenance(r);
-            schedule(ctx, r.id, nextDue);
+            schedule(ctx, r.getId(), nextDue);
         }
         db.close();
         return Result.success();

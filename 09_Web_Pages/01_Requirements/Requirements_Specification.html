@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WattWise AI - Requirements Specification</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 18mm 18mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Calibri, Arial, sans-serif;
+    color: #263238; font-size: 11pt; line-height: 1.55; margin: 0;
+  }
+  h1 { font-size: 20pt; color: #1B5E20; margin: 0 0 6px; }
+  h2 { font-size: 14.5pt; color: #1B5E20; border-bottom: 2px solid #2E7D32;
+       padding-bottom: 4px; margin-top: 26px; }
+  h3 { font-size: 12pt; color: #33691E; margin-top: 18px; }
+  p  { margin: 8px 0; text-align: justify; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px;
+          font-size: 9.6pt; }
+  th { background: #2E7D32; color: white; padding: 7px 8px; text-align: left;
+       border: 1px solid #A5D6A7; }
+  td { padding: 6px 8px; border: 1px solid #C8E6C9; vertical-align: top; }
+  tr:nth-child(even) td { background: #F1F8E9; }
+  .cover { text-align: center; padding-top: 60px; page-break-after: always; }
+  .cover .logo { font-size: 44pt; margin-bottom: 4px; }
+  .cover .uni { font-size: 13pt; color: #455A64; margin-bottom: 50px;
+                letter-spacing: 1px; }
+  .cover .doctype { display: inline-block; background: #2E7D32; color: white;
+                    padding: 8px 26px; font-size: 15pt; letter-spacing: 2px;
+                    border-radius: 4px; margin: 26px 0 10px; }
+  .cover .app { font-size: 26pt; font-weight: bold; color: #1B5E20; margin: 18px 0 4px; }
+  .cover .tagline { font-size: 12.5pt; color: #546E7A; font-style: italic; }
+  .cover table.meta { margin: 60px auto 0; width: 78%; font-size: 11pt; }
+  .cover table.meta td { border: none; border-bottom: 1px solid #CFD8DC;
+                         padding: 9px 10px; text-align: left; }
+  .cover table.meta td:first-child { font-weight: bold; color: #37474F;
+                                     width: 38%; }
+  .cover table.meta tr:nth-child(even) td { background: transparent; }
+  .note { background: #FFF8E1; border-left: 4px solid #FFB300;
+          padding: 8px 12px; font-size: 10pt; margin: 12px 0; }
+  .formula { background: #E8F5E9; border-left: 4px solid #2E7D32;
+             padding: 8px 14px; font-family: Consolas, monospace; font-size: 10.5pt;
+             margin: 10px 0; }
+  ul { margin: 6px 0 10px; padding-left: 22px; }
+  li { margin: 3px 0; text-align: justify; }
+  .footer-note { font-size: 9pt; color: #78909C; margin-top: 30px;
+                 border-top: 1px solid #CFD8DC; padding-top: 6px; }
+  .pagebreak { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<!-- ======================= COVER ======================= -->
+<div class="cover">
+  <div class="uni">PROJECT PI &laquo; 3LBC-BIS &raquo; &mdash; Design and Development of a Mobile Application</div>
+  <div class="doctype">REQUIREMENTS SPECIFICATION</div>
+  <div class="app">WattWise AI</div>
+  <div class="tagline">Understand your electricity consumption, one room at a time.</div>
+
+  <table class="meta">
+    <tr><td>Project</td><td>WattWise AI &ndash; Android application for Tunisian households</td></tr>
+    <tr><td>Document</td><td>Requirements Specification (Step 1 deliverable)</td></tr>
+    <tr><td>Supervisors</td><td>Sourour Belhadj Rhouma &ndash; Mohamed Amine Laribi &ndash; Abir ZAWALI</td></tr>
+    <tr><td>Group</td><td>Mohamed Amine Klila &ndash; Bara Whibi &ndash; Eya Rbaii &ndash; Nour Mediouni &ndash; Yasmine Mejri</td></tr>
+    <tr><td>Representative</td><td>Mohamed Amine Klila</td></tr>
+    <tr><td>Date</td><td>November 2026</td></tr>
+  </table>
+</div>
+
+<!-- ======================= 1. INTRODUCTION ======================= -->
+<h2>1. Problem Statement</h2>
+
+<p>
+Electricity is a major recurring expense for Tunisian households. The national
+utility, <strong>STEG</strong> (Soci&eacute;t&eacute; Tunisienne de l'&eacute;lectricit&eacute; et du gaz),
+sends each household a <em>monthly bill for the whole home</em>. The bill shows
+<strong>how much</strong> electricity was consumed, but not <strong>where it went</strong>:
+which room, which appliance, and which usage habit costs the most money.
+</p>
+
+<p>As a result, households face the following problems:</p>
+<ul>
+  <li><strong>No visibility at appliance level.</strong> A family can see "430 kWh this month"
+      but cannot tell whether the air conditioner, the water heater or the fridge
+      is responsible for the increase.</li>
+  <li><strong>Unaware of hidden consumption.</strong> Appliances on standby, old
+      inefficient devices and over-long usage hours waste energy without users
+      noticing it.</li>
+  <li><strong>Difficult to act.</strong> Without knowing the biggest consumer, households
+      cannot decide where to reduce, and energy-saving advice stays generic.</li>
+  <li><strong>Technical labels are hard to read.</strong> The power (W) and consumption
+      (kWh/24h) printed on appliance labels are small, partly technical, and
+      rarely converted into a monthly cost in TND.</li>
+</ul>
+
+<p>
+<strong>WattWise AI</strong> addresses this gap with a simple Android application that lets a
+household organise its home into rooms, register appliances, estimate their
+monthly consumption, convert it into an estimated bill using configurable STEG
+tariff information, and receive basic energy-saving recommendations &mdash;
+entirely offline, on the user's own phone.
+</p>
+
+<div class="note"><strong>Scope note:</strong> this is a university project (3-week development
+period). The application provides <em>estimates</em> to raise awareness; it does not
+replace the official STEG invoice and it does not read any real meter.</div>
+
+<!-- ======================= 2. EXISTING SOLUTIONS ======================= -->
+<h2>2. Existing Solutions</h2>
+
+<p>We analysed four families of existing solutions (desk research):</p>
+
+<h3>2.1 Utility company services (Tunisia)</h3>
+<p>
+STEG provides billing and customer services to households, but the information
+remains <strong>aggregated at the whole-home level</strong> (one monthly figure). There is
+no built-in breakdown by room or by appliance, and no appliance-label scanning.
+</p>
+
+<h3>2.2 Energy-monitoring applications (international)</h3>
+<p>
+Applications such as <em>JouleBug</em> (energy-saving actions and tips),
+<em>Smappee</em> and <em>Sense</em> (home energy monitoring) help users understand
+consumption. Most of them either require <strong>additional hardware</strong>
+(clamps, smart plugs, monitors) or are built around <strong>tariffs and grids of other
+countries</strong>. They do not speak the STEG tariff, and they are not designed for the
+Tunisian context.
+</p>
+
+<h3>2.3 Online consumption calculators</h3>
+<p>
+Many websites offer a "kWh calculator": you enter the power of a device and the
+number of hours, and it returns a consumption. They are useful but
+<strong>fragmented</strong>: one calculation at a time, no home organisation, no history,
+no chart, and the result is never converted into a Tunisian bill.
+</p>
+
+<h3>2.4 Smart-home platforms</h3>
+<p>
+Google Home, Alexa and similar platforms can report energy data, but they need
+compatible connected devices, an account and an internet connection &mdash; too much
+infrastructure for a simple household awareness tool.
+</p>
+
+<h3>2.5 Comparison summary</h3>
+<table>
+  <tr>
+    <th>Solution type</th><th>Home / rooms</th><th>Appliance breakdown</th>
+    <th>Label OCR</th><th>STEG tariff (TND)</th><th>Works offline</th>
+    <th>No extra hardware</th>
+  </tr>
+  <tr>
+    <td>STEG services</td><td>&#10007;</td><td>&#10007;</td><td>&#10007;</td>
+    <td>&#10007; (official)</td><td>&#10003;</td><td>&#10003;</td>
+  </tr>
+  <tr>
+    <td>Energy-monitor apps</td><td>&#10003;</td><td>&#10003; (with hardware)</td>
+    <td>&#10007;</td><td>&#10007;</td><td>partial</td><td>&#10007;</td>
+  </tr>
+  <tr>
+    <td>Online calculators</td><td>&#10007;</td><td>&#10007; (one at a time)</td>
+    <td>&#10007;</td><td>&#10007;</td><td>&#10007;</td><td>&#10003;</td>
+  </tr>
+  <tr>
+    <td>Smart-home platforms</td><td>&#10003;</td><td>&#10003;</td><td>&#10007;</td>
+    <td>&#10007;</td><td>&#10007;</td><td>&#10007;</td>
+  </tr>
+  <tr style="background:#E8F5E9; font-weight:bold;">
+    <td>WattWise AI (ours)</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td>
+    <td>&#10003; (configurable)</td><td>&#10003;</td><td>&#10003;</td>
+  </tr>
+</table>
+
+<p><strong>Conclusion:</strong> no existing solution combines room organisation, appliance-level
+estimation, label scanning and a configurable STEG tariff in one simple, offline,
+free Android application. This is exactly the proposal of WattWise AI.</p>
+
+<!-- ======================= 3. ACTORS ======================= -->
+<h2>3. Actors</h2>
+
+<table>
+  <tr><th style="width:22%">Actor</th><th style="width:14%">Type</th><th>Description</th></tr>
+  <tr>
+    <td><strong>Household user</strong></td><td>Primary (human)</td>
+    <td>Any member of the household who owns an Android phone. He/she creates
+        rooms, adds appliances (manually or by scanning a label), enters usage
+        information, reads the dashboard, configures the STEG tariff and follows
+        the energy-saving tips. No cloud account is required; a small <em>local</em>
+        demo login (seeded on the device, salted hash in SharedPreferences)
+        exists only to unlock the admin screen.</td>
+  </tr>
+  <tr>
+    <td><strong>Admin user</strong></td><td>Secondary (human)</td>
+    <td>A household user who signed in with the seeded admin credentials.
+        Sees the extra Admin screen (usage statistics of the demo data). The
+        role is checked before the screen opens.</td>
+  </tr>
+</table>
+
+<p><strong>Supporting components (not actors):</strong> ML Kit text recognizer
+(on-device OCR), the local SQLite database (<code>SQLiteOpenHelper</code>) and
+the official STEG tariff data. These are components the application uses; they
+are not human actors and make no decisions.</p>
+
+<!-- ======================= 4. PROPOSED SOLUTION ======================= -->
+<div class="pagebreak"></div>
+<h2>4. Proposed Solution</h2>
+
+<p><strong>WattWise AI</strong> is a free, offline Android application built in
+<strong>pure Java</strong> (Activities + XML layouts), exactly like the course labs.
+It is organised around five core sections:</p>
+
+<table>
+  <tr><th style="width:20%">Section</th><th>What it does</th></tr>
+  <tr><td><strong>1. Dashboard</strong></td>
+      <td>Shows the total estimated monthly consumption (kWh), the estimated
+          monthly bill (TND), the number of rooms and appliances, the room cards
+          with each room's share of the consumption, and quick actions to every
+          feature.</td></tr>
+  <tr><td><strong>2. My Home</strong></td>
+      <td>Displays the rooms as visual cards (name, number of appliances,
+          estimated consumption). The user can add, rename and delete rooms and
+          open a room to see its appliances. <em>No 2D floor plan.</em></td></tr>
+  <tr><td><strong>3. Room Details</strong></td>
+      <td>Lists the appliances of one room with their power, usage and estimated
+          consumption. Add / edit / delete appliances and see the room total.</td></tr>
+  <tr><td><strong>4. AI Scanner</strong></td>
+      <td>Takes a photo of the technical label of an appliance (or picks an image
+          from the gallery), extracts the text with ML Kit OCR on the device,
+          pre-fills the appliance form, lets the user review and correct every
+          value, then saves the appliance. Manual entry is always available.</td></tr>
+  <tr><td><strong>5. STEG Estimator</strong></td>
+      <td>Converts a monthly consumption (kWh) into an estimated bill in TND
+          using a <em>configurable</em> STEG tariff (subscription fee + price
+          tranches). Default rates are zero and clearly marked as
+          "not configured" until verified rates are entered.</td></tr>
+</table>
+
+<p>Beyond these five core sections, the delivered application adds the screens
+needed by the project's AI features and by the SCRUM scope: a welcome / login /
+register / forgot-password / email-verification flow, the <strong>AI Energy
+Assistant</strong> (chat), <strong>personalised recommendations</strong>,
+<strong>understand-my-appliance</strong> explanations, <strong>bill analysis</strong>
+(facture vs. appliance total), <strong>circuits</strong> (estimated current vs.
+breaker), <strong>settings</strong> (AI status, tariff, export) and a
+role-gated <strong>admin</strong> screen &mdash; 20 Activities in total.</p>
+
+<h3>4.1 Energy calculations (transparent and explainable)</h3>
+<div class="formula">
+Monthly kWh = Power (W) &times; Hours per day &times; Days per month &divide; 1000
+</div>
+<div class="formula">
+Label-based (e.g. refrigerator): Monthly kWh = Label kWh/day &times; Days per month
+</div>
+<div class="formula">
+Bill (TND) = Subscription fee + &Sigma; (kWh inside tranche i &times; rate i)
+</div>
+
+<p>Consumption is aggregated in three levels: <strong>appliance &rarr; room &rarr; whole home</strong>,
+which makes every number on the dashboard easy to trace back to its source.</p>
+
+<h3>4.2 Technical environment</h3>
+<table>
+  <tr><th style="width:30%">Component</th><th>Choice</th></tr>
+  <tr><td>IDE</td><td>Android Studio</td></tr>
+  <tr><td>Language</td><td>Java 17 (same style as the course labs)</td></tr>
+  <tr><td>UI toolkit</td><td>XML layouts + Activities, Material Components theme</td></tr>
+  <tr><td>Local storage</td><td>SQLite via SQLiteOpenHelper &ndash; no cloud, no server</td></tr>
+  <tr><td>OCR</td><td>Google ML Kit Text Recognition (on-device)</td></tr>
+  <tr><td>Navigation</td><td>Intents between 20 Activities (AndroidManifest)</td></tr>
+  <tr><td>Languages</td><td>English + French (values / values-fr string resources)</td></tr>
+</table>
+
+<div class="note"><strong>Explicitly out of scope</strong> (kept simple on purpose):
+no cloud user accounts or backend / cloud / microservices, no 2D floor
+plan or house editor, no advanced AI agents, no push notifications, no
+hardware energy meters. The only login is the local demo mode described in
+section 3 (device-only, seeded credentials).</div>
+
+<!-- ======================= 5. USER STORIES ======================= -->
+<div class="pagebreak"></div>
+<h2>5. User Stories</h2>
+<p>The functional requirements are expressed as user stories (the functional
+requirements FR-01..FR-32 previously listed here are now covered by these
+stories and their acceptance criteria). Non-functional requirements remain in
+section 6. Stories are grouped by MoSCoW priority.</p>
+
+<h3>5.1 Must have (core)</h3>
+<table>
+  <tr><th style="width:7%">ID</th><th style="width:46%">User story</th>
+      <th style="width:12%">Priority</th><th>Acceptance criterion</th></tr>
+  <tr><td>US-01</td><td>As a household user, I want to create the rooms of my home so that I can organise my appliances.</td><td>Must</td><td>Add / rename / delete a room; the card list updates immediately and survives a restart.</td></tr>
+  <tr><td>US-02</td><td>As a user, I want to add an appliance (manual, label scan or search) so that its consumption can be estimated.</td><td>Must</td><td>Form validated (name required, power &gt; 0, hours 1&ndash;24); review/confirm before save.</td></tr>
+  <tr><td>US-03</td><td>As a user, I want to see the estimated monthly consumption (kWh) of each appliance, room and home so that I know how much energy I use.</td><td>Must</td><td>kWh = W &times; h/day &times; days &divide; 1000; totals update automatically.</td></tr>
+  <tr><td>US-04</td><td>As a user, I want a dashboard with a per-room chart so that I immediately see the biggest consumer.</td><td>Must</td><td>Chart rendered; empty state shown when there is no data.</td></tr>
+  <tr><td>US-05</td><td>As a user, I want to scan an appliance label with my camera so that I don't type the power myself.</td><td>Must</td><td>Photo taken/picked &rarr; on-device OCR &rarr; form pre-filled &rarr; user reviews &rarr; saved.</td></tr>
+  <tr><td>US-06</td><td>As a user, I want to configure the STEG tariff so that my consumption becomes a bill in TND.</td><td>Must</td><td>Rates saved and reloaded; default = 0 with a visible "not configured" warning.</td></tr>
+  <tr><td>US-07</td><td>As a user, I want to estimate my monthly bill in TND with a per-tranche breakdown so that I understand my cost.</td><td>Must</td><td>Bill = fee + &Sigma; (kWh in tranche &times; rate); breakdown displayed line by line.</td></tr>
+  <tr><td>US-08</td><td>As a user, I want to edit and delete rooms and appliances (with confirmation) so that mistakes can be corrected.</td><td>Must</td><td>Delete asks for confirmation; deleting a room removes its appliances.</td></tr>
+  <tr><td>US-13</td><td>As a user, I want to create circuits and check the estimated current (W &divide; V) against the breaker rating so that I can spot a potential overload (estimate only).</td><td>Must</td><td>Current = total W &divide; V; warning when it exceeds the breaker; no fault diagnosis claimed.</td></tr>
+  <tr><td>US-16</td><td>As a team, we want a local demo login with an admin role so that the admin screen is gated.</td><td>Must</td><td>Seeded accounts; admin button visible only for the admin role.</td></tr>
+  <tr><td>US-18</td><td>As a user, I want a potential overload warning when the estimated current of a circuit exceeds its breaker rating so that I can review the assigned appliances.</td><td>Must</td><td>Current = total W &divide; V; warning sent once on entering the warning state; resets when it returns to safe.</td></tr>
+</table>
+
+<h3>5.2 Should have (enhancements)</h3>
+<table>
+  <tr><th style="width:7%">ID</th><th style="width:46%">User story</th>
+      <th style="width:12%">Priority</th><th>Acceptance criterion</th></tr>
+  <tr><td>US-09</td><td>As a user, I want label-based consumption (kWh/day) for cycling appliances so that fridges/freezers are estimated accurately.</td><td>Should</td><td>Toggle in the form; monthly kWh = label value &times; days.</td></tr>
+  <tr><td>US-10</td><td>As a user, I want energy-saving tips including one about my highest-consuming appliance so that I can reduce consumption.</td><td>Should</td><td>Static tips + one dynamic tip naming the top appliance.</td></tr>
+  <tr><td>US-11</td><td>As a user, I want the app in English and French with a consistent Material look so that I can use it in my language.</td><td>Should</td><td>All labels translated (values + values-fr); consistent colors/typography.</td></tr>
+  <tr><td>US-12</td><td>As a team, we want automatic unit tests for calculation and parsing logic so that the formulas stay correct.</td><td>Should</td><td><code>gradlew testDebugUnitTest</code> runs green (kWh, bill, OCR parsing, export).</td></tr>
+  <tr><td>US-14</td><td>As a user, I want to ask the AI assistant questions about my consumption so that I get answers in plain language (local mode if no API key).</td><td>Should</td><td>Answers computed from the user's own data; honest "local mode" label.</td></tr>
+  <tr><td>US-15</td><td>As a user, I want to export my data to a TXT file so that I keep a copy of my estimates.</td><td>Should</td><td>TXT file written in the app folder; numbers match the screens.</td></tr>
+  <tr><td>US-17</td><td>As a user, I want to start and stop appliance usage sessions manually so that I can track how long an appliance runs and get a reminder when a chosen duration is reached.</td><td>Should</td><td>Start/stop recorded with timestamps; duration computed; reminder fired by WorkManager; energy estimated from the duration.</td></tr>
+  <tr><td>US-19</td><td>As a user, I want maintenance reminders for my appliances so that I don't forget filter cleaning or inspections.</td><td>Should</td><td>One-time or recurring reminders; editable, completable, reschedulable; persisted across restarts.</td></tr>
+  <tr><td>US-20</td><td>As a user, I want personalised energy-saving tip notifications so that I receive relevant advice based on my data.</td><td>Should</td><td>Tips generated from RecommendationEngine; configurable frequency; duplicates avoided.</td></tr>
+  <tr><td>US-21</td><td>As a user, I want a monthly electricity bill reminder so that I remember to upload or review my bill.</td><td>Should</td><td>Configurable day and time; at most one notification per month.</td></tr>
+  <tr><td>US-22</td><td>As a user, I want a notification centre and notification settings so that I can review, manage and configure all notifications.</td><td>Should</td><td>Bell icon with unread count; list with read/unread, mark-all, delete; per-category toggles.</td></tr>
+</table>
+<div class="note"><strong>Note:</strong> offline operation (NFR-01) is a non-functional requirement, not a user story.</div>
+
+<!-- ======================= 6. NON-FUNCTIONAL ======================= -->
+<div class="pagebreak"></div>
+<h2>6. Non-Functional Requirements</h2>
+
+<table>
+  <tr><th style="width:9%">ID</th><th style="width:18%">Category</th><th>Requirement</th></tr>
+  <tr><td>NFR-01</td><td>Offline operation</td><td>The application shall work with no internet connection: storage (SQLite), calculations and OCR (ML Kit on-device) are all local.</td></tr>
+  <tr><td>NFR-02</td><td>Privacy</td><td>No cloud account, no personal data collection; no image or measurement is uploaded anywhere. The only login is a local demo mode (salted hash in SharedPreferences) used to gate the admin screen.</td></tr>
+  <tr><td>NFR-03</td><td>Performance</td><td>The app shall start in under 2 seconds on a mid-range device; screen navigation shall feel instant; calculations for a typical home (&lt; 100 appliances) shall take less than 100 ms.</td></tr>
+  <tr><td>NFR-04</td><td>Usability</td><td>Material Components design; every main action reachable in at no more than 2 taps from its screen; empty states, Toasts and confirmation dialogs guide a first-time user; no training required.</td></tr>
+  <tr><td>NFR-05</td><td>Compatibility</td><td>Android 8.0 (API 26) and above; portrait phones; screen widths from 360 dp; dark mode follows the system setting.</td></tr>
+  <tr><td>NFR-06</td><td>Reliability</td><td>No crash on empty or invalid data; all inputs validated before saving; deletions confirmed by the user; the (future) cloud AI call is executed on a background executor, never on the UI thread.</td></tr>
+  <tr><td>NFR-07</td><td>Data integrity</td><td>Rooms and appliances linked by a foreign key with cascade delete; all values stored in consistent units (W, hours, days, kWh, TND).</td></tr>
+  <tr><td>NFR-08</td><td>Honesty of results</td><td>The application shall never present invented STEG prices as official; unconfigured tariffs are visibly marked, and all results are labelled as estimates.</td></tr>
+  <tr><td>NFR-09</td><td>Maintainability</td><td>Single-module Gradle project, lab-style architecture (Activity &harr; XML layout &harr; SQLiteOpenHelper), calculation and AI logic isolated in small testable objects, code commented for the presentation.</td></tr>
+  <tr><td>NFR-10</td><td>Testability</td><td>Energy, bill, OCR-parsing and export logic shall be covered by automatic unit tests runnable with one Gradle command.</td></tr>
+  <tr><td>NFR-11</td><td>Size</td><td>The application shall stay self-contained: no heavy frameworks beyond AndroidX and ML Kit. The APK size is dominated by the bundled on-device OCR model (about 50 MB in the debug build) and shall remain under 100 MB.</td></tr>
+</table>
+
+<h2>7. Glossary</h2>
+<table>
+  <tr><th style="width:26%">Term</th><th>Definition</th></tr>
+  <tr><td>kWh</td><td>Kilowatt-hour &ndash; the unit billed by STEG (1 kWh = 1000 watts used for 1 hour).</td></tr>
+  <tr><td>Power (W)</td><td>The rate at which a device consumes electricity, printed on its label.</td></tr>
+  <tr><td>STEG</td><td>Tunisian utility for electricity and gas; provider of the official tariff.</td></tr>
+  <tr><td>TND</td><td>Tunisian Dinar; the currency of the bill estimate (1 TND = 1000 millimes).</td></tr>
+  <tr><td>OCR</td><td>Optical Character Recognition &ndash; converting text in an image into machine-readable text.</td></tr>
+  <tr><td>ML Kit</td><td>Google's on-device machine-learning kit; used here only for text recognition.</td></tr>
+  <tr><td>Room</td><td>Both "a room of the house" and the name of the Android persistence library &ndash; context makes it clear.</td></tr>
+  <tr><td>Tranche</td><td>A slice of consumption priced at its own rate (progressive tariff, like income tax).</td></tr>
+</table>
+
+<div class="footer-note">
+WattWise AI &ndash; Requirements Specification &ndash; Step 1 deliverable (week of 02/11/2026)
+&ndash; PROJECT PI &laquo; 3LBC-BIS &raquo;
+</div>
+
+</body>
+</html>

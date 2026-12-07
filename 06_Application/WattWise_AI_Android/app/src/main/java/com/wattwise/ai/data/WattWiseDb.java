@@ -327,30 +327,70 @@ public class WattWiseDb extends SQLiteOpenHelper {
 
     /** Simple circuit record (see CircuitCalculator for the risk check). */
     public static class Circuit {
-        public long id;
-        public String name;
-        public double voltage;
-        public double breakerRatingA;
-        public String applianceIds; // "1,4,9" - appliances assigned to this circuit
+        private long id;
+        private String name;
+        private double voltage;
+        private double breakerRatingA;
+        private String applianceIds; // "1,4,9" - appliances assigned to this circuit
+
+        public long getId() {
+            return id;
+        }
+
+        public void setId(long id) {
+            this.id = id;
+        }
+
+        public String getName() {
+            return name;
+        }
+
+        public void setName(String name) {
+            this.name = name;
+        }
+
+        public double getVoltage() {
+            return voltage;
+        }
+
+        public void setVoltage(double voltage) {
+            this.voltage = voltage;
+        }
+
+        public double getBreakerRatingA() {
+            return breakerRatingA;
+        }
+
+        public void setBreakerRatingA(double breakerRatingA) {
+            this.breakerRatingA = breakerRatingA;
+        }
+
+        public String getApplianceIds() {
+            return applianceIds;
+        }
+
+        public void setApplianceIds(String applianceIds) {
+            this.applianceIds = applianceIds;
+        }
     }
 
     public long insertCircuit(Circuit circuit) {
         ContentValues cv = new ContentValues();
-        cv.put(C_NAME, circuit.name);
-        cv.put(C_VOLTAGE, circuit.voltage);
-        cv.put(C_BREAKER, circuit.breakerRatingA);
-        cv.put(C_APPLIANCE_IDS, circuit.applianceIds == null ? "" : circuit.applianceIds);
+        cv.put(C_NAME, circuit.getName());
+        cv.put(C_VOLTAGE, circuit.getVoltage());
+        cv.put(C_BREAKER, circuit.getBreakerRatingA());
+        cv.put(C_APPLIANCE_IDS, circuit.getApplianceIds() == null ? "" : circuit.getApplianceIds());
         return getWritableDatabase().insert(T_CIRCUITS, null, cv);
     }
 
     public int updateCircuit(Circuit circuit) {
         ContentValues cv = new ContentValues();
-        cv.put(C_NAME, circuit.name);
-        cv.put(C_VOLTAGE, circuit.voltage);
-        cv.put(C_BREAKER, circuit.breakerRatingA);
-        cv.put(C_APPLIANCE_IDS, circuit.applianceIds == null ? "" : circuit.applianceIds);
+        cv.put(C_NAME, circuit.getName());
+        cv.put(C_VOLTAGE, circuit.getVoltage());
+        cv.put(C_BREAKER, circuit.getBreakerRatingA());
+        cv.put(C_APPLIANCE_IDS, circuit.getApplianceIds() == null ? "" : circuit.getApplianceIds());
         return getWritableDatabase().update(T_CIRCUITS, cv,
-            C_ID + "=?", new String[]{String.valueOf(circuit.id)});
+            C_ID + "=?", new String[]{String.valueOf(circuit.getId())});
     }
 
     public int deleteCircuit(long id) {
@@ -363,11 +403,11 @@ public class WattWiseDb extends SQLiteOpenHelper {
         Cursor c = getReadableDatabase().query(T_CIRCUITS, null, null, null, null, null, C_ID + " ASC");
         while (c.moveToNext()) {
             Circuit circuit = new Circuit();
-            circuit.id = c.getLong(c.getColumnIndexOrThrow(C_ID));
-            circuit.name = c.getString(c.getColumnIndexOrThrow(C_NAME));
-            circuit.voltage = c.getDouble(c.getColumnIndexOrThrow(C_VOLTAGE));
-            circuit.breakerRatingA = c.getDouble(c.getColumnIndexOrThrow(C_BREAKER));
-            circuit.applianceIds = c.getString(c.getColumnIndexOrThrow(C_APPLIANCE_IDS));
+            circuit.setId(c.getLong(c.getColumnIndexOrThrow(C_ID)));
+            circuit.setName(c.getString(c.getColumnIndexOrThrow(C_NAME)));
+            circuit.setVoltage(c.getDouble(c.getColumnIndexOrThrow(C_VOLTAGE)));
+            circuit.setBreakerRatingA(c.getDouble(c.getColumnIndexOrThrow(C_BREAKER)));
+            circuit.setApplianceIds(c.getString(c.getColumnIndexOrThrow(C_APPLIANCE_IDS)));
             out.add(circuit);
         }
         c.close();
@@ -378,10 +418,10 @@ public class WattWiseDb extends SQLiteOpenHelper {
     public List<Appliance> getAppliancesOfCircuit(Circuit circuit) {
         List<Appliance> all = getAllAppliances();
         List<Appliance> out = new ArrayList<>();
-        if (circuit.applianceIds == null || circuit.applianceIds.isEmpty()) {
+        if (circuit.getApplianceIds() == null || circuit.getApplianceIds().isEmpty()) {
             return out;
         }
-        for (String idStr : circuit.applianceIds.split(",")) {
+        for (String idStr : circuit.getApplianceIds().split(",")) {
             try {
                 long id = Long.parseLong(idStr.trim());
                 for (Appliance a : all) {
@@ -510,14 +550,14 @@ public class WattWiseDb extends SQLiteOpenHelper {
             C_CREATED_AT + " DESC");
         while (c.moveToNext()) {
             NotificationRecord r = new NotificationRecord();
-            r.id = c.getLong(c.getColumnIndexOrThrow(C_ID));
-            r.category = c.getString(c.getColumnIndexOrThrow(C_CATEGORY));
-            r.title = c.getString(c.getColumnIndexOrThrow(C_TITLE));
-            r.message = c.getString(c.getColumnIndexOrThrow(C_MSG));
-            r.createdAt = c.getLong(c.getColumnIndexOrThrow(C_CREATED_AT));
-            r.read = c.getInt(c.getColumnIndexOrThrow(C_READ)) != 0;
-            r.relatedType = c.getString(c.getColumnIndexOrThrow(C_RELATED_TYPE));
-            r.relatedId = c.getLong(c.getColumnIndexOrThrow(C_RELATED_ID));
+            r.setId(c.getLong(c.getColumnIndexOrThrow(C_ID)));
+            r.setCategory(c.getString(c.getColumnIndexOrThrow(C_CATEGORY)));
+            r.setTitle(c.getString(c.getColumnIndexOrThrow(C_TITLE)));
+            r.setMessage(c.getString(c.getColumnIndexOrThrow(C_MSG)));
+            r.setCreatedAt(c.getLong(c.getColumnIndexOrThrow(C_CREATED_AT)));
+            r.setRead(c.getInt(c.getColumnIndexOrThrow(C_READ)) != 0);
+            r.setRelatedType(c.getString(c.getColumnIndexOrThrow(C_RELATED_TYPE)));
+            r.setRelatedId(c.getLong(c.getColumnIndexOrThrow(C_RELATED_ID)));
             out.add(r);
         }
         c.close();
@@ -592,11 +632,11 @@ public class WattWiseDb extends SQLiteOpenHelper {
         UsageSession s = null;
         if (c.moveToNext()) {
             s = new UsageSession();
-            s.id = c.getLong(c.getColumnIndexOrThrow(C_ID));
-            s.applianceId = c.getLong(c.getColumnIndexOrThrow(C_APPLIANCE_ID));
-            s.startedAt = c.getLong(c.getColumnIndexOrThrow(C_STARTED_AT));
-            s.endedAt = c.getLong(c.getColumnIndexOrThrow(C_ENDED_AT));
-            s.expectedMinutes = c.getInt(c.getColumnIndexOrThrow(C_EXPECTED_MIN));
+            s.setId(c.getLong(c.getColumnIndexOrThrow(C_ID)));
+            s.setApplianceId(c.getLong(c.getColumnIndexOrThrow(C_APPLIANCE_ID)));
+            s.setStartedAt(c.getLong(c.getColumnIndexOrThrow(C_STARTED_AT)));
+            s.setEndedAt(c.getLong(c.getColumnIndexOrThrow(C_ENDED_AT)));
+            s.setExpectedMinutes(c.getInt(c.getColumnIndexOrThrow(C_EXPECTED_MIN)));
         }
         c.close();
         return s;
@@ -608,11 +648,11 @@ public class WattWiseDb extends SQLiteOpenHelper {
             C_STARTED_AT + " DESC");
         while (c.moveToNext()) {
             UsageSession s = new UsageSession();
-            s.id = c.getLong(c.getColumnIndexOrThrow(C_ID));
-            s.applianceId = c.getLong(c.getColumnIndexOrThrow(C_APPLIANCE_ID));
-            s.startedAt = c.getLong(c.getColumnIndexOrThrow(C_STARTED_AT));
-            s.endedAt = c.getLong(c.getColumnIndexOrThrow(C_ENDED_AT));
-            s.expectedMinutes = c.getInt(c.getColumnIndexOrThrow(C_EXPECTED_MIN));
+            s.setId(c.getLong(c.getColumnIndexOrThrow(C_ID)));
+            s.setApplianceId(c.getLong(c.getColumnIndexOrThrow(C_APPLIANCE_ID)));
+            s.setStartedAt(c.getLong(c.getColumnIndexOrThrow(C_STARTED_AT)));
+            s.setEndedAt(c.getLong(c.getColumnIndexOrThrow(C_ENDED_AT)));
+            s.setExpectedMinutes(c.getInt(c.getColumnIndexOrThrow(C_EXPECTED_MIN)));
             out.add(s);
         }
         c.close();
@@ -625,28 +665,28 @@ public class WattWiseDb extends SQLiteOpenHelper {
 
     public long insertMaintenance(MaintenanceReminder r) {
         ContentValues cv = new ContentValues();
-        cv.put(C_APPLIANCE_ID, r.applianceId);
-        cv.put(C_TASK, r.task);
-        cv.put(C_DESCRIPTION, r.description == null ? "" : r.description);
-        cv.put(C_DUE_DATE, r.dueDate);
-        cv.put(C_REPEAT_DAYS, r.repeatDays);
-        cv.put(C_COMPLETED, r.completed ? 1 : 0);
-        cv.put(C_COMPLETED_AT, r.completedAt);
-        cv.put(C_CREATED_AT, r.createdAt == 0 ? System.currentTimeMillis() : r.createdAt);
+        cv.put(C_APPLIANCE_ID, r.getApplianceId());
+        cv.put(C_TASK, r.getTask());
+        cv.put(C_DESCRIPTION, r.getDescription() == null ? "" : r.getDescription());
+        cv.put(C_DUE_DATE, r.getDueDate());
+        cv.put(C_REPEAT_DAYS, r.getRepeatDays());
+        cv.put(C_COMPLETED, r.isCompleted() ? 1 : 0);
+        cv.put(C_COMPLETED_AT, r.getCompletedAt());
+        cv.put(C_CREATED_AT, r.getCreatedAt() == 0 ? System.currentTimeMillis() : r.getCreatedAt());
         return getWritableDatabase().insert(T_MAINTENANCE, null, cv);
     }
 
     public int updateMaintenance(MaintenanceReminder r) {
         ContentValues cv = new ContentValues();
-        cv.put(C_APPLIANCE_ID, r.applianceId);
-        cv.put(C_TASK, r.task);
-        cv.put(C_DESCRIPTION, r.description == null ? "" : r.description);
-        cv.put(C_DUE_DATE, r.dueDate);
-        cv.put(C_REPEAT_DAYS, r.repeatDays);
-        cv.put(C_COMPLETED, r.completed ? 1 : 0);
-        cv.put(C_COMPLETED_AT, r.completedAt);
+        cv.put(C_APPLIANCE_ID, r.getApplianceId());
+        cv.put(C_TASK, r.getTask());
+        cv.put(C_DESCRIPTION, r.getDescription() == null ? "" : r.getDescription());
+        cv.put(C_DUE_DATE, r.getDueDate());
+        cv.put(C_REPEAT_DAYS, r.getRepeatDays());
+        cv.put(C_COMPLETED, r.isCompleted() ? 1 : 0);
+        cv.put(C_COMPLETED_AT, r.getCompletedAt());
         return getWritableDatabase().update(T_MAINTENANCE, cv, C_ID + "=?",
-            new String[]{String.valueOf(r.id)});
+            new String[]{String.valueOf(r.getId())});
     }
 
     public void deleteMaintenance(long id) {
@@ -660,15 +700,15 @@ public class WattWiseDb extends SQLiteOpenHelper {
             C_DUE_DATE + " ASC");
         while (c.moveToNext()) {
             MaintenanceReminder r = new MaintenanceReminder();
-            r.id = c.getLong(c.getColumnIndexOrThrow(C_ID));
-            r.applianceId = c.getLong(c.getColumnIndexOrThrow(C_APPLIANCE_ID));
-            r.task = c.getString(c.getColumnIndexOrThrow(C_TASK));
-            r.description = c.getString(c.getColumnIndexOrThrow(C_DESCRIPTION));
-            r.dueDate = c.getLong(c.getColumnIndexOrThrow(C_DUE_DATE));
-            r.repeatDays = c.getInt(c.getColumnIndexOrThrow(C_REPEAT_DAYS));
-            r.completed = c.getInt(c.getColumnIndexOrThrow(C_COMPLETED)) != 0;
-            r.completedAt = c.getLong(c.getColumnIndexOrThrow(C_COMPLETED_AT));
-            r.createdAt = c.getLong(c.getColumnIndexOrThrow(C_CREATED_AT));
+            r.setId(c.getLong(c.getColumnIndexOrThrow(C_ID)));
+            r.setApplianceId(c.getLong(c.getColumnIndexOrThrow(C_APPLIANCE_ID)));
+            r.setTask(c.getString(c.getColumnIndexOrThrow(C_TASK)));
+            r.setDescription(c.getString(c.getColumnIndexOrThrow(C_DESCRIPTION)));
+            r.setDueDate(c.getLong(c.getColumnIndexOrThrow(C_DUE_DATE)));
+            r.setRepeatDays(c.getInt(c.getColumnIndexOrThrow(C_REPEAT_DAYS)));
+            r.setCompleted(c.getInt(c.getColumnIndexOrThrow(C_COMPLETED)) != 0);
+            r.setCompletedAt(c.getLong(c.getColumnIndexOrThrow(C_COMPLETED_AT)));
+            r.setCreatedAt(c.getLong(c.getColumnIndexOrThrow(C_CREATED_AT)));
             out.add(r);
         }
         c.close();
@@ -678,7 +718,7 @@ public class WattWiseDb extends SQLiteOpenHelper {
     public List<MaintenanceReminder> getPendingMaintenance() {
         List<MaintenanceReminder> out = new ArrayList<>();
         for (MaintenanceReminder r : getAllMaintenance()) {
-            if (!r.completed) out.add(r);
+            if (!r.isCompleted()) out.add(r);
         }
         return out;
     }

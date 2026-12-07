@@ -64,7 +64,7 @@ public class NotificationCenterActivity extends AppCompatActivity {
 
         list.setOnItemClickListener((parent, view, position, id) -> {
             NotificationRecord r = items.get(position);
-            db.markRead(r.id);
+            db.markRead(r.getId());
             refresh();
             Intent i = NotificationHelper.openIntent(this, r);
             startActivity(i);
@@ -73,7 +73,7 @@ public class NotificationCenterActivity extends AppCompatActivity {
             NotificationRecord r = items.get(position);
             new AlertDialog.Builder(this)
                 .setTitle("Delete this notification?")
-                .setPositiveButton("Delete", (d, w) -> { db.deleteNotification(r.id); refresh(); })
+                .setPositiveButton("Delete", (d, w) -> { db.deleteNotification(r.getId()); refresh(); })
                 .setNegativeButton("Cancel", null).show();
             return true;
         });
@@ -96,21 +96,21 @@ public class NotificationCenterActivity extends AppCompatActivity {
                 card.setOrientation(LinearLayout.VERTICAL);
                 card.setPadding(dp(12), dp(10), dp(12), dp(10));
                 card.setBackgroundColor(getResources().getColor(
-                    r.read ? android.R.color.transparent : R.color.surface_light, getTheme()));
+                    r.isRead() ? android.R.color.transparent : R.color.surface_light, getTheme()));
 
                 TextView title = new TextView(NotificationCenterActivity.this);
-                title.setText((r.read ? "" : "● ") + r.title);
+                title.setText((r.isRead() ? "" : "● ") + r.getTitle());
                 title.setTextSize(14);
                 title.setTypeface(null, android.graphics.Typeface.BOLD);
                 card.addView(title);
 
                 TextView msg = new TextView(NotificationCenterActivity.this);
-                msg.setText(r.message);
+                msg.setText(r.getMessage());
                 msg.setTextSize(13);
                 card.addView(msg);
 
                 TextView meta = new TextView(NotificationCenterActivity.this);
-                meta.setText(r.category.toUpperCase() + "  •  " + formatTime(r.createdAt));
+                meta.setText(r.getCategory().toUpperCase() + "  •  " + formatTime(r.getCreatedAt()));
                 meta.setTextSize(11);
                 meta.setAlpha(0.6f);
                 card.addView(meta);

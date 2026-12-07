@@ -97,8 +97,8 @@ public class CircuitsActivity extends AppCompatActivity {
     private View createCircuitCard(WattWiseDb.Circuit circuit) {
         List<Appliance> assigned = db.getAppliancesOfCircuit(circuit);
         double totalW = CircuitCalculator.totalWatts(assigned);
-        double amps = CircuitCalculator.currentAmps(totalW, circuit.voltage);
-        boolean overloaded = CircuitCalculator.isOverloaded(amps, circuit.breakerRatingA);
+        double amps = CircuitCalculator.currentAmps(totalW, circuit.getVoltage());
+        boolean overloaded = CircuitCalculator.isOverloaded(amps, circuit.getBreakerRatingA());
 
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
@@ -110,7 +110,7 @@ public class CircuitsActivity extends AppCompatActivity {
         card.setLayoutParams(params);
 
         TextView name = new TextView(this);
-        name.setText(circuit.name);
+        name.setText(circuit.getName());
         name.setTextSize(16);
         name.setTypeface(null, android.graphics.Typeface.BOLD);
         name.setTextColor(getResources().getColor(
@@ -126,7 +126,7 @@ public class CircuitsActivity extends AppCompatActivity {
         TextView breaker = new TextView(this);
         breaker.setText(getString(R.string.circuit_breaker_used,
             String.format(Locale.US, "%.1f", amps),
-            String.format(Locale.US, "%.1f", circuit.breakerRatingA)));
+            String.format(Locale.US, "%.1f", circuit.getBreakerRatingA())));
         breaker.setTextSize(13);
         breaker.setAlpha(0.7f);
         card.addView(breaker);
@@ -145,11 +145,11 @@ public class CircuitsActivity extends AppCompatActivity {
         if (overloaded) {
             verdict.setText(getString(R.string.circuit_overload,
                 String.format(Locale.US, "%.1f", amps),
-                String.format(Locale.US, "%.1f", circuit.breakerRatingA)));
+                String.format(Locale.US, "%.1f", circuit.getBreakerRatingA())));
             verdict.setTextColor(getResources().getColor(R.color.error_light, getTheme()));
         } else {
             verdict.setText(getString(R.string.circuit_ok,
-                String.format(Locale.US, "%.1f", circuit.breakerRatingA)));
+                String.format(Locale.US, "%.1f", circuit.getBreakerRatingA())));
         }
         verdict.setTextSize(13);
         card.addView(verdict);
@@ -216,9 +216,9 @@ public class CircuitsActivity extends AppCompatActivity {
         form.addView(inputBreaker);
 
         if (existing != null) {
-            inputName.setText(existing.name);
-            inputVoltage.setText(String.valueOf(existing.voltage));
-            inputBreaker.setText(String.valueOf(existing.breakerRatingA));
+            inputName.setText(existing.getName());
+            inputVoltage.setText(String.valueOf(existing.getVoltage()));
+            inputBreaker.setText(String.valueOf(existing.getBreakerRatingA()));
         } else {
             // Sensible Tunisian household defaults (230 V / 16 A breaker).
             inputVoltage.setText("230");
@@ -245,10 +245,10 @@ public class CircuitsActivity extends AppCompatActivity {
                 }
                 WattWiseDb.Circuit circuit = existing != null
                     ? existing : new WattWiseDb.Circuit();
-                circuit.name = name;
-                circuit.voltage = voltage;
-                circuit.breakerRatingA = breaker;
-                if (circuit.applianceIds == null) circuit.applianceIds = "";
+                circuit.setName(name);
+                circuit.setVoltage(voltage);
+                circuit.setBreakerRatingA(breaker);
+                if (circuit.getApplianceIds() == null) circuit.setApplianceIds("");
 
                 if (existing != null) {
                     db.updateCircuit(circuit);
@@ -276,7 +276,7 @@ public class CircuitsActivity extends AppCompatActivity {
         boolean[] checked = new boolean[all.size()];
         for (int i = 0; i < all.size(); i++) {
             names[i] = all.get(i).getName();
-            String ids = circuit.applianceIds == null ? "" : circuit.applianceIds;
+            String ids = circuit.getApplianceIds() == null ? "" : circuit.getApplianceIds();
             for (String idStr : ids.split(",")) {
                 if (idStr.trim().equals(String.valueOf(all.get(i).getId()))) {
                     checked[i] = true;
@@ -296,7 +296,7 @@ public class CircuitsActivity extends AppCompatActivity {
                         sb.append(all.get(i).getId());
                     }
                 }
-                circuit.applianceIds = sb.toString();
+                circuit.setApplianceIds(sb.toString());
                 db.updateCircuit(circuit);
                 Toast.makeText(this, getString(R.string.toast_circuit_saved),
                     Toast.LENGTH_SHORT).show();
@@ -308,10 +308,10 @@ public class CircuitsActivity extends AppCompatActivity {
 
     private void confirmDelete(WattWiseDb.Circuit circuit) {
         new AlertDialog.Builder(this)
-            .setTitle(getString(R.string.delete_circuit_title, circuit.name))
+            .setTitle(getString(R.string.delete_circuit_title, circuit.getName()))
             .setMessage(getString(R.string.delete_circuit_message))
             .setPositiveButton(getString(R.string.delete), (d, w) -> {
-                db.deleteCircuit(circuit.id);
+                db.deleteCircuit(circuit.getId());
                 Toast.makeText(this, getString(R.string.toast_circuit_deleted),
                     Toast.LENGTH_SHORT).show();
                 refresh();

@@ -60,10 +60,10 @@ public final class NotificationHelper {
     /** Intent to open when tapping a notification record. */
     public static Intent openIntent(Context context, NotificationRecord r) {
         if (r == null) return new Intent(context, MainActivity.class);
-        String t = r.relatedType == null ? "" : r.relatedType;
-        if ("appliance".equals(t) && r.relatedId > 0) {
+        String t = r.getRelatedType() == null ? "" : r.getRelatedType();
+        if ("appliance".equals(t) && r.getRelatedId() > 0) {
             Intent i = new Intent(context, ApplianceFormActivity.class);
-            i.putExtra("applianceId", r.relatedId);
+            i.putExtra("applianceId", r.getRelatedId());
             return i;
         }
         if ("circuit".equals(t)) {
@@ -72,7 +72,7 @@ public final class NotificationHelper {
         if ("bill".equals(t)) {
             return new Intent(context, BillActivity.class);
         }
-        switch (r.category) {
+        switch (r.getCategory()) {
             case "tips":
                 return new Intent(context, RecommendationsActivity.class);
             case "maintenance":
@@ -80,9 +80,9 @@ public final class NotificationHelper {
             case "safety":
                 return new Intent(context, CircuitsActivity.class);
             case "usage":
-                if (r.relatedId > 0) {
+                if (r.getRelatedId() > 0) {
                     Intent i = new Intent(context, ApplianceFormActivity.class);
-                    i.putExtra("applianceId", r.relatedId);
+                    i.putExtra("applianceId", r.getRelatedId());
                     return i;
                 }
                 return new Intent(context, MainActivity.class);

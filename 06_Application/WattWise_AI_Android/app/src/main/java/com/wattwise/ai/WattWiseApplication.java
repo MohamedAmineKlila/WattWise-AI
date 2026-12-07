@@ -43,7 +43,7 @@ public class WattWiseApplication extends Application {
         // Re-schedule pending maintenance reminders.
         WattWiseDb db = new WattWiseDb(this);
         for (MaintenanceReminder r : db.getPendingMaintenance()) {
-            MaintenanceDueWorker.schedule(this, r.id, r.dueDate);
+            MaintenanceDueWorker.schedule(this, r.getId(), r.getDueDate());
         }
 
         // Overload check on start.

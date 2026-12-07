@@ -77,13 +77,13 @@ public class MaintenanceActivity extends AppCompatActivity {
             @Override public int getCount() { return reminders.size(); }
             @Override public View getView(int position, View convertView, ViewGroup parent) {
                 MaintenanceReminder r = reminders.get(position);
-                Appliance a = db.getApplianceById(r.applianceId);
+                Appliance a = db.getApplianceById(r.getApplianceId());
                 String name = (a != null) ? a.getName() : "?";
                 TextView tv = new TextView(MaintenanceActivity.this);
                 tv.setPadding(16, 16, 16, 16);
-                tv.setText((r.completed ? "[done] " : "") + name + " - " + r.task
-                    + "\nDue: " + formatDate(r.dueDate)
-                    + (r.repeatDays > 0 ? "  (every " + r.repeatDays + " days)" : ""));
+                tv.setText((r.isCompleted() ? "[done] " : "") + name + " - " + r.getTask()
+                    + "\nDue: " + formatDate(r.getDueDate())
+                    + (r.getRepeatDays() > 0 ? "  (every " + r.getRepeatDays() + " days)" : ""));
                 tv.setTextSize(14);
                 return tv;
             }
@@ -91,13 +91,13 @@ public class MaintenanceActivity extends AppCompatActivity {
     }
 
     private void showActionDialog(MaintenanceReminder r) {
-        String[] opts = r.completed
+        String[] opts = r.isCompleted()
             ? new String[]{"Delete"}
             : new String[]{"Mark complete", "Reschedule", "Delete"};
         new AlertDialog.Builder(this)
-            .setTitle(r.task)
+            .setTitle(r.getTask())
             .setItems(opts, (d, which) -> {
-                if (r.completed) {
+                if (r.isCompleted()) {
                     if (which == 0) delete(r);
                 } else {
                     if (which == 0) complete(r);
@@ -110,28 +110,28 @@ public class MaintenanceActivity extends AppCompatActivity {
     }
 
     private void complete(MaintenanceReminder r) {
-        r.completed = true;
-        r.completedAt = System.currentTimeMillis();
+        r.setCompleted(true);
+        r.setCompletedAt(System.currentTimeMillis());
         db.updateMaintenance(r);
-        MaintenanceDueWorker.cancel(this, r.id);
+        MaintenanceDueWorker.cancel(this, r.getId());
         Toast.makeText(this, "Marked complete", Toast.LENGTH_SHORT).show();
         refresh();
     }
 
     private void delete(MaintenanceReminder r) {
-        db.deleteMaintenance(r.id);
-        MaintenanceDueWorker.cancel(this, r.id);
+        db.deleteMaintenance(r.getId());
+        MaintenanceDueWorker.cancel(this, r.getId());
         Toast.makeText(this, "Deleted", Toast.LENGTH_SHORT).show();
         refresh();
     }
 
     private void reschedule(MaintenanceReminder r) {
-        pickDate(r.dueDate, date -> {
-            r.dueDate = date;
-            r.completed = false;
-            r.completedAt = 0;
+        pickDate(r.getDueDate(), date -> {
+            r.setDueDate(date);
+            r.setCompleted(false);
+            r.setCompletedAt(0);
             db.updateMaintenance(r);
-            MaintenanceDueWorker.schedule(this, r.id, r.dueDate);
+            MaintenanceDueWorker.schedule(this, r.getId(), r.getDueDate());
             Toast.makeText(this, "Rescheduled", Toast.LENGTH_SHORT).show();
             refresh();
         });
@@ -163,7 +163,7 @@ public class MaintenanceActivity extends AppCompatActivity {
         form.addView(inputDesc);
 
         Button btnDate = new Button(this);
-        final long[] due = { existing != null ? existing.dueDate : startOfDay(System.currentTimeMillis() + 24*60*60*1000L) };
+        final long[] due = { existing != null ? existing.getDueDate() : startOfDay(System.currentTimeMillis() + 24*60*60*1000L) };
         btnDate.setText("Due: " + formatDate(due[0]));
         btnDate.setOnClickListener(v -> pickDate(due[0], d -> {
             due[0] = d; btnDate.setText("Due: " + formatDate(d));
@@ -177,11 +177,11 @@ public class MaintenanceActivity extends AppCompatActivity {
 
         if (existing != null) {
             for (int i = 0; i < apps.size(); i++) {
-                if (apps.get(i).getId() == existing.applianceId) { spApp.setSelection(i); break; }
+                if (apps.get(i).getId() == existing.getApplianceId()) { spApp.setSelection(i); break; }
             }
-            inputTask.setText(existing.task);
-            inputDesc.setText(existing.description);
-            inputRepeat.setText(String.valueOf(existing.repeatDays));
+            inputTask.setText(existing.getTask());
+            inputDesc.setText(existing.getDescription());
+            inputRepeat.setText(String.valueOf(existing.getRepeatDays()));
         }
 
         new AlertDialog.Builder(this)
@@ -198,18 +198,18 @@ public class MaintenanceActivity extends AppCompatActivity {
                 if (repeat < 0) repeat = 0;
 
                 MaintenanceReminder r = existing != null ? existing : new MaintenanceReminder();
-                r.applianceId = apps.get(spApp.getSelectedItemPosition()).getId();
-                r.task = task;
-                r.description = inputDesc.getText().toString().trim();
-                r.dueDate = due[0];
-                r.repeatDays = repeat;
-                r.completed = false;
-                r.completedAt = 0;
-                if (existing == null) r.createdAt = System.currentTimeMillis();
+                r.setApplianceId(apps.get(spApp.getSelectedItemPosition()).getId());
+                r.setTask(task);
+                r.setDescription(inputDesc.getText().toString().trim());
+                r.setDueDate(due[0]);
+                r.setRepeatDays(repeat);
+                r.setCompleted(false);
+                r.setCompletedAt(0);
+                if (existing == null) r.setCreatedAt(System.currentTimeMillis());
 
                 if (existing != null) db.updateMaintenance(r);
-                else { r.id = db.insertMaintenance(r); }
-                MaintenanceDueWorker.schedule(this, r.id, r.dueDate);
+                else { r.setId(db.insertMaintenance(r)); }
+                MaintenanceDueWorker.schedule(this, r.getId(), r.getDueDate());
                 Toast.makeText(this, "Saved", Toast.LENGTH_SHORT).show();
                 refresh();
             })

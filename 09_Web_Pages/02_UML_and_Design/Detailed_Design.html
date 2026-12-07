@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WattWise AI - Detailed Design</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 16mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: #263238;
+         font-size: 11pt; line-height: 1.55; margin: 0; }
+  h1 { font-size: 20pt; color: #1B5E20; margin: 0 0 6px; }
+  h2 { font-size: 14.5pt; color: #1B5E20; border-bottom: 2px solid #2E7D32;
+       padding-bottom: 4px; margin-top: 26px; }
+  h3 { font-size: 12pt; color: #33691E; margin-top: 18px; }
+  p { margin: 8px 0; text-align: justify; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 9.6pt; }
+  th { background: #2E7D32; color: white; padding: 7px 8px; text-align: left;
+       border: 1px solid #A5D6A7; }
+  td { padding: 6px 8px; border: 1px solid #C8E6C9; vertical-align: top; }
+  tr:nth-child(even) td { background: #F1F8E9; }
+  .cover { text-align: center; padding-top: 60px; page-break-after: always; }
+  .cover .logo { font-size: 44pt; }
+  .cover .uni { font-size: 13pt; color: #455A64; margin-bottom: 50px; letter-spacing: 1px; }
+  .cover .doctype { display: inline-block; background: #1565C0; color: white;
+                    padding: 8px 26px; font-size: 15pt; letter-spacing: 2px;
+                    border-radius: 4px; margin: 26px 0 10px; }
+  .cover .app { font-size: 26pt; font-weight: bold; color: #1B5E20; margin: 18px 0 4px; }
+  .cover .tagline { font-size: 12.5pt; color: #546E7A; font-style: italic; }
+  .cover table.meta { margin: 60px auto 0; width: 78%; font-size: 11pt; }
+  .cover table.meta td { border: none; border-bottom: 1px solid #CFD8DC;
+                         padding: 9px 10px; text-align: left; }
+  .cover table.meta td:first-child { font-weight: bold; color: #37474F; width: 38%; }
+  .cover table.meta tr:nth-child(even) td { background: transparent; }
+  .figure { text-align: center; margin: 14px 0 4px; page-break-inside: avoid; }
+  .figure img { max-width: 100%; border: 1px solid #CFD8DC; }
+  .caption { font-size: 9.5pt; color: #546E7A; font-style: italic;
+             text-align: center; margin-bottom: 14px; }
+  .note { background: #E3F2FD; border-left: 4px solid #1565C0; padding: 8px 12px;
+          font-size: 10pt; margin: 12px 0; }
+  .pagebreak { page-break-before: always; }
+  ul { margin: 6px 0 10px; padding-left: 22px; }
+  li { margin: 3px 0; text-align: justify; }
+  code { font-family: Consolas, monospace; background: #ECEFF1; padding: 1px 4px;
+         border-radius: 3px; font-size: 9.5pt; }
+  .footer-note { font-size: 9pt; color: #78909C; margin-top: 30px;
+                 border-top: 1px solid #CFD8DC; padding-top: 6px; }
+</style>
+</head>
+<body>
+
+<!-- ======================= COVER ======================= -->
+<div class="cover">
+  <div class="uni">PROJECT PI &laquo; 3LBC-BIS &raquo; &mdash; Design and Development of a Mobile Application</div>
+  <div class="doctype">DETAILED DESIGN</div>
+  <div class="app">WattWise AI</div>
+  <div class="tagline">Use cases, class model, sequence diagrams and technical environment</div>
+
+  <table class="meta">
+    <tr><td>Project</td><td>WattWise AI &ndash; Android application for Tunisian households</td></tr>
+    <tr><td>Document</td><td>Detailed Design (Step 2 deliverable &ndash; SCRUM + technical environment + UML)</td></tr>
+    <tr><td>Supervisors</td><td>Sourour Belhadj Rhouma &ndash; Mohamed Amine Laribi &ndash; Abir ZAWALI</td></tr>
+    <tr><td>Group</td><td>Mohamed Amine Klila &ndash; Bara Whibi &ndash; Eya Rbaii &ndash; Nour Mediouni &ndash; Yasmine Mejri</td></tr>
+    <tr><td>Date</td><td>November 2026</td></tr>
+  </table>
+</div>
+
+<!-- ======================= 1. TECHNICAL ENVIRONMENT ======================= -->
+<h2>1. Technical Environment</h2>
+
+<p>The application is a single-module Android project written in pure Java, in the
+style of the course labs (Activities + XML layouts + <code>SQLiteOpenHelper</code>).
+A fresh clone opens and builds in Android Studio without any extra setup:</p>
+
+<table>
+  <tr><th style="width:30%">Tool / Library</th><th style="width:22%">Version</th><th>Role in the project</th></tr>
+  <tr><td>Android Studio</td><td>Latest stable (2026)</td><td>IDE used to open, build and run the project.</td></tr>
+  <tr><td>Android Gradle Plugin</td><td>9.4.1</td><td>Build system (Java 17, no separate language plugin).</td></tr>
+  <tr><td>Gradle</td><td>9.6.0 (wrapper)</td><td>Build runner, downloaded automatically on first build.</td></tr>
+  <tr><td>Java</td><td>17</td><td>Programming language of the whole application.</td></tr>
+  <tr><td>AndroidX AppCompat / Core / ConstraintLayout / RecyclerView</td><td>1.7.0 / 1.19.1 / 2.2.1 / 1.4.0</td><td>UI framework and lists.</td></tr>
+  <tr><td>Material Components</td><td>1.12.0</td><td>Material 3 look and feel (light theme).</td></tr>
+  <tr><td>ML Kit Text Recognition</td><td>16.0.1</td><td>OCR of appliance labels and bills, fully on-device.</td></tr>
+  <tr><td>WorkManager</td><td>2.10.0</td><td>Reliable scheduling of usage, maintenance, tip and bill reminders.</td></tr>
+  <tr><td>JUnit</td><td>4.13.2</td><td>Automatic unit tests of the calculation logic.</td></tr>
+  <tr><td>compileSdk / targetSdk</td><td>37 (Android 17)</td><td>Platform the app is compiled against.</td></tr>
+  <tr><td>minSdk</td><td>26 (Android 8.0)</td><td>Oldest supported version.</td></tr>
+</table>
+
+<h3>1.1 Architectural approach</h3>
+<p>We use a <strong>simple three-layer architecture</strong> without any framework
+beyond the standard Android libraries:</p>
+<ul>
+  <li><strong>View (Activities + XML layouts)</strong> &ndash; renders the state and
+      forwards user actions (programmatic cards like the labs).</li>
+  <li><strong>Data (<code>WattWiseDb</code> / <code>SQLiteOpenHelper</code>)</strong> &ndash;
+      all SQL for rooms, appliances, circuits, chat, bills, notifications,
+      usage sessions and maintenance reminders.</li>
+  <li><strong>Logic (pure Java objects)</strong> &ndash; <code>EnergyCalculator</code>,
+      <code>BillCalculator</code>, <code>OcrParser</code>, <code>CircuitCalculator</code>,
+      <code>RecommendationEngine</code>, <code>AssistantEngine</code>, <code>BillAnalyzer</code>,
+      <code>AiClient</code> (honest: not configured by default).</li>
+</ul>
+<p>No dependency-injection framework, no repository layer, no networking, no cloud: the shortest path that stays
+understandable for a three-week student project. Singletons (<code>TariffStore</code>,
+<code>AuthStore</code>, <code>NotificationPrefs</code>) are initialised in
+<code>WattWiseApplication</code>.</p>
+
+<div class="note"><strong>Why this matters for the presentation:</strong> every number the user
+sees can be traced in three steps &ndash; screen &rarr; <code>WattWiseDb</code> &rarr; calculator &ndash;
+which makes the live demo easy to explain.</div>
+
+<!-- ======================= 2. USE CASE ======================= -->
+<div class="pagebreak"></div>
+<h2>2. Use Case Diagram</h2>
+
+<div class="figure">
+  <img src="use_case_diagram.png" alt="Use case diagram">
+  <div class="caption">Figure 1 &ndash; Use case diagram of WattWise AI</div>
+</div>
+
+<table>
+  <tr><th style="width:22%">Use case</th><th style="width:26%">Actor</th><th>Main flow</th></tr>
+  <tr><td><strong>View dashboard with chart</strong></td><td>Household user</td>
+      <td>User opens the app &rarr; the dashboard shows total kWh, estimated bill, room/appliance
+          counts, the per-room bar chart and the tips. If data is empty, a friendly
+          empty state is shown (no crash).</td></tr>
+  <tr><td><strong>Manage rooms</strong></td><td>Household user</td>
+      <td>User opens <em>My Home</em> &rarr; adds / renames / deletes a room (delete asks
+          for confirmation and removes the appliances of the room) &rarr; cards
+          refresh automatically.</td></tr>
+  <tr><td><strong>Manage appliances</strong></td><td>Household user</td>
+      <td>User opens a room &rarr; adds / edits / deletes an appliance (name, power,
+          hours/day, days/month, or label kWh/day) &rarr; the room total and the
+          dashboard recalculate.</td></tr>
+  <tr><td><strong>Scan appliance label</strong></td>
+      <td>Household user + ML Kit OCR</td>
+      <td>User taps <em>Take photo</em> (or picks an image) &rarr; the system camera
+          saves the photo &rarr; ML Kit extracts the text on the device &rarr;
+          <code>OcrParser</code> suggests power / kWh / name &rarr; user reviews and
+          corrects the form &rarr; save inserts the appliance.</td></tr>
+  <tr><td><strong>Estimate electricity bill</strong></td><td>Household user</td>
+      <td>User enters (or imports) the monthly kWh &rarr; the app applies the
+          configured STEG tariff (fee + tranches) &rarr; the bill in TND and the
+          breakdown are displayed. With no configured rates the result is
+          0.000 TND and clearly flagged.</td></tr>
+  <tr><td><strong>Configure STEG tariff</strong></td><td>Household user</td>
+      <td>User opens the estimator &rarr; enters the subscription fee and the price
+          tranches from an official STEG source &rarr; <em>Save rates</em> persists them
+          in SharedPreferences.</td></tr>
+  <tr><td><strong>Get energy-saving tips</strong></td><td>Household user</td>
+      <td>Dashboard / Recommendations screen shows generic tips plus one dynamic tip
+          about the highest-consuming appliance.</td></tr>
+  <tr><td><strong>Check circuits (risk estimate)</strong></td><td>Household user</td>
+      <td>User creates circuits (name, voltage, breaker rating), assigns appliances,
+          and the app estimates current = total W &divide; V and compares it with the
+          breaker rating (software estimate, not an electrical inspection).</td></tr>
+  <tr><td><strong>Track usage sessions</strong></td><td>Household user</td>
+      <td>User opens an appliance &rarr; taps <em>Start Using</em> (optional duration)
+          &rarr; the app records start time &rarr; WorkManager fires a reminder when
+          the duration is reached &rarr; user taps <em>Stop Using</em> to finish and see
+          the estimated kWh.</td></tr>
+  <tr><td><strong>Manage notifications</strong></td><td>Household user</td>
+      <td>User opens the notification centre (bell icon) to review, mark as read or
+          delete notifications; opens settings to enable/disable each category and
+          configure bill-reminder day/time and tip frequency.</td></tr>
+</table>
+
+<p><strong>External system:</strong> the <em>ML Kit OCR</em> component runs on the device
+and never sends images to a server. The <em>WorkManager</em> component schedules
+background reminders reliably across app restarts.</p>
+
+<!-- ======================= 3. CLASS DIAGRAM ======================= -->
+<div class="pagebreak"></div>
+<h2>3. Class Diagram</h2>
+
+<div class="figure">
+  <img src="class_diagram.png" alt="Class diagram">
+  <div class="caption">Figure 2 &ndash; Class diagram of WattWise AI (three layers)</div>
+</div>
+
+<h3>3.1 Main classes explained</h3>
+<table>
+  <tr><th style="width:26%">Class</th><th style="width:14%">Layer</th><th>Responsibility</th></tr>
+  <tr><td><code>HomeRoom</code></td><td>Data (entity)</td>
+      <td>Table <code>rooms</code>: auto id + name. One room has many appliances.</td></tr>
+  <tr><td><code>Appliance</code></td><td>Data (entity)</td>
+      <td>Table <code>appliances</code>: name, power (W), hours/day, days/month,
+          optional label kWh/day, and the <code>roomId</code> foreign key.</td></tr>
+  <tr><td><code>WattWiseDb</code></td><td>Data</td>
+      <td><code>SQLiteOpenHelper</code>: tables rooms, appliances, circuits, chat,
+          bills, notifications, usage_sessions, maintenance_reminders; all CRUD.</td></tr>
+  <tr><td><code>EnergyCalculator</code></td><td>Logic (pure)</td>
+      <td>kWh formulas for one appliance, one room and the whole home.</td></tr>
+  <tr><td><code>BillCalculator</code> + <code>TariffConfig</code></td><td>Logic (pure)</td>
+      <td>Progressive-tranche bill estimation in TND + human-readable breakdown.</td></tr>
+  <tr><td><code>OcrParser</code></td><td>Logic (pure)</td>
+      <td>Extracts suggested power / kWh/day / name from raw OCR text (regex).</td></tr>
+  <tr><td><code>CircuitCalculator</code></td><td>Logic (pure)</td>
+      <td>Total watts, current (A) = W &divide; V, overload check vs breaker rating.</td></tr>
+  <tr><td><code>RecommendationEngine</code></td><td>Logic (pure)</td>
+      <td>Personalised energy-saving tips from the user's own data.</td></tr>
+  <tr><td><code>AssistantEngine</code> / <code>BillAnalyzer</code></td><td>Logic (pure)</td>
+      <td>Local rule-based AI assistant answers and bill-vs-estimate analysis.</td></tr>
+  <tr><td><code>TariffStore</code> / <code>AuthStore</code> / <code>NotificationPrefs</code></td><td>Data</td>
+      <td>SharedPreferences singletons: tariff, demo auth, notification settings.</td></tr>
+  <tr><td><code>NotificationChannels</code> / <code>NotificationHelper</code> / <code>OverloadNotifier</code></td><td>Notifications</td>
+      <td>Create the 5 channels, post notifications with PendingIntents, deduplicated
+          overload warnings.</td></tr>
+  <tr><td>Workers (<code>UsageSessionExpiryWorker</code>, <code>MaintenanceDueWorker</code>, <code>EnergyTipsWorker</code>, <code>BillReminderWorker</code>)</td><td>Notifications</td>
+      <td>WorkManager tasks: delayed usage reminder, maintenance due, daily tips,
+          daily bill reminder.</td></tr>
+  <tr><td>Activities (20)</td><td>Presentation</td>
+      <td>Screens: MainActivity, RoomDetail, ApplianceForm, Scanner, Estimator,
+          Assistant, Recommendations, Manual, Bill, Circuits, Settings, Admin,
+          NotificationCenter, NotificationSettings, Maintenance, plus Welcome/Login/
+          Register/ForgotPassword/EmailVerification.</td></tr>
+</table>
+
+<h3>3.2 Key relationships</h3>
+<ul>
+  <li><strong>Composition</strong> <code>HomeRoom 1 &nbsp;&#9670;&ndash;&nbsp; * Appliance</code> &ndash;
+      an appliance always belongs to exactly one room; deleting the room deletes its
+      appliances (done in Java, explicit transaction).</li>
+  <li><strong>Association</strong> <code>Circuit * &ndash;&ndash; * Appliance</code> &ndash;
+      appliances are assigned to a circuit through a CSV list of ids.</li>
+  <li><strong>Dependency (dashed)</strong> &ndash; Activities use <code>WattWiseDb</code> and the
+      pure calculators; <code>OverloadNotifier</code> reacts to appliance/circuit changes.</li>
+</ul>
+
+<!-- ======================= 4. SEQUENCE DIAGRAMS ======================= -->
+<div class="pagebreak"></div>
+<h2>4. Sequence Diagrams</h2>
+
+<h3>4.1 Adding an appliance</h3>
+<div class="figure">
+  <img src="sequence_add_appliance.png" alt="Sequence: add appliance">
+  <div class="caption">Figure 3 &ndash; Sequence diagram: adding an appliance</div>
+</div>
+<p>The user fills the form in the <em>Room Details</em> screen. The screen validates
+the fields, calls <code>WattWiseDb.insertAppliance()</code>, SQLite performs the
+<code>INSERT</code>, and <code>onResume()</code> refreshes the cards. Nothing blocks the UI thread
+(SQLite calls are short and run on the main thread in this lab style).</p>
+
+<div class="pagebreak"></div>
+<h3>4.2 Scanning an appliance label</h3>
+<div class="figure">
+  <img src="sequence_scan_label.png" alt="Sequence: scan label">
+  <div class="caption">Figure 4 &ndash; Sequence diagram: scanning an appliance label</div>
+</div>
+<p>The screen launches the <em>system camera</em> through an <code>ActivityResult</code>
+contract and a <code>FileProvider</code> URI. When the photo is returned, ML Kit
+processes the image on the device and gives back the recognised text.
+<code>OcrParser.parse()</code> suggests the power (W / kW), the daily consumption
+(kWh/24h or kWh/year) and a name. The user <strong>reviews and corrects</strong> the
+pre-filled form &mdash; OCR is only a suggestion &mdash; then saves the appliance into
+the selected room.</p>
+
+<div class="pagebreak"></div>
+<h3>4.3 Calculating electricity consumption</h3>
+<div class="figure">
+  <img src="sequence_calculate_consumption.png" alt="Sequence: calculate consumption">
+  <div class="caption">Figure 5 &ndash; Sequence diagram: calculating electricity consumption</div>
+</div>
+<p>Opening the dashboard reads the rooms and appliances from SQLite. The Activity
+asks <code>EnergyCalculator</code> for every appliance, sums per room and for the
+whole home, then asks <code>BillCalculator</code> for the bill in TND using the
+configured tariff. The result is rendered as cards and as the bar chart. Because
+the data is re-read in <code>onResume()</code>, adding or editing any appliance anywhere
+in the app refreshes the dashboard automatically.</p>
+
+<!-- ======================= 5. DATA MODEL ======================= -->
+<div class="pagebreak"></div>
+<h2>5. Data Model</h2>
+
+<h3>5.1 Table <code>rooms</code></h3>
+<table>
+  <tr><th style="width:24%">Column</th><th style="width:18%">Type</th><th>Constraints / meaning</th></tr>
+  <tr><td>id</td><td>INTEGER</td><td>Primary key, auto-increment.</td></tr>
+  <tr><td>name</td><td>TEXT</td><td>Room name (e.g. "Kitchen"), not blank.</td></tr>
+</table>
+
+<h3>5.2 Table <code>appliances</code></h3>
+<table>
+  <tr><th style="width:24%">Column</th><th style="width:18%">Type</th><th>Constraints / meaning</th></tr>
+  <tr><td>id</td><td>INTEGER</td><td>Primary key, auto-increment.</td></tr>
+  <tr><td>roomId</td><td>INTEGER</td><td>Foreign key &rarr; <code>rooms.id</code>; cascade delete done in Java.</td></tr>
+  <tr><td>name</td><td>TEXT</td><td>Appliance name.</td></tr>
+  <tr><td>powerWatts</td><td>REAL</td><td>Rated power in watts (&gt; 0 in power mode).</td></tr>
+  <tr><td>hoursPerDay</td><td>REAL</td><td>Usage hours per day (1&ndash;24).</td></tr>
+  <tr><td>daysPerMonth</td><td>REAL</td><td>Days per month (1&ndash;31, default 30).</td></tr>
+  <tr><td>useLabelConsumption</td><td>INTEGER</td><td>0/1 &ndash; use the label value instead of power &times; hours.</td></tr>
+  <tr><td>labelKwhPerDay</td><td>REAL</td><td>kWh/day printed on the label (e.g. fridge 0.95).</td></tr>
+  <tr><td>brand, model, category, voltage, current, frequency, purchaseDate, condition</td><td>TEXT/REAL</td><td>Optional label fields captured during registration.</td></tr>
+</table>
+
+<h3>5.3 Table <code>circuits</code></h3>
+<table>
+  <tr><th style="width:24%">Column</th><th style="width:18%">Type</th><th>Constraints / meaning</th></tr>
+  <tr><td>id</td><td>INTEGER</td><td>Primary key, auto-increment.</td></tr>
+  <tr><td>name</td><td>TEXT</td><td>Circuit name (e.g. "Kitchen").</td></tr>
+  <tr><td>voltage</td><td>REAL</td><td>Supply voltage (V), e.g. 230.</td></tr>
+  <tr><td>breakerRatingA</td><td>REAL</td><td>User-entered breaker rating (A).</td></tr>
+  <tr><td>applianceIds</td><td>TEXT</td><td>CSV of appliance ids assigned to this circuit.</td></tr>
+  <tr><td>overloadNotified</td><td>INTEGER</td><td>0/1 &ndash; deduplication flag for overload notifications.</td></tr>
+</table>
+
+<h3>5.4 Tables <code>chat</code>, <code>bills</code></h3>
+<table>
+  <tr><th style="width:24%">Table</th><th>Columns / meaning</th></tr>
+  <tr><td><code>chat</code></td><td>id, role, message, createdAt &ndash; assistant conversation history.</td></tr>
+  <tr><td><code>bills</code></td><td>id, billedKwh, note, createdAt &ndash; saved bill analyses.</td></tr>
+</table>
+
+<h3>5.5 Notification tables</h3>
+<table>
+  <tr><th style="width:24%">Table</th><th>Columns / meaning</th></tr>
+  <tr><td><code>notifications</code></td><td>id, category, title, message, createdAt, isRead, relatedType, relatedId &ndash; notification centre history.</td></tr>
+  <tr><td><code>usage_sessions</code></td><td>id, applianceId, startedAt, endedAt (0 while active), expectedMinutes &ndash; manual usage sessions.</td></tr>
+  <tr><td><code>maintenance_reminders</code></td><td>id, applianceId, task, description, dueDate, repeatDays, completed, completedAt, createdAt.</td></tr>
+</table>
+
+<h3>5.6 Tariff configuration (SharedPreferences)</h3>
+<table>
+  <tr><th style="width:34%">Key</th><th>Meaning</th></tr>
+  <tr><td><code>subscription_fee_tnd</code></td><td>Monthly fixed fee in TND.</td></tr>
+  <tr><td><code>tranches</code></td>
+      <td>Serialized list <code>limit:rate|limit:rate|inf:rate</code> &ndash; cumulative
+          kWh limits and TND/kWh prices; <code>inf</code> = unlimited last tranche.
+          <strong>Default: all zeros (tariff not configured).</strong></td></tr>
+  <tr><td><code>wattwise_notifications</code></td><td>Notification settings (per-category toggles, tip frequency, bill day/hour, last tip key/time, last bill month).</td></tr>
+  <tr><td><code>wattwise_demo_auth</code></td><td>Seeded demo/admin accounts (salted SHA-256, SharedPreferences).</td></tr>
+</table>
+
+<h3>5.7 Calculation rules</h3>
+<table>
+  <tr><th style="width:30%">Level</th><th>Rule</th></tr>
+  <tr><td>Appliance (power mode)</td><td><code>kWh/month = W &times; hours/day &times; days / 1000</code></td></tr>
+  <tr><td>Appliance (label mode)</td><td><code>kWh/month = label kWh/day &times; days</code></td></tr>
+  <tr><td>Room</td><td>Sum of its appliances.</td></tr>
+  <tr><td>Home</td><td>Sum of all appliances (= sum of the rooms).</td></tr>
+  <tr><td>Bill (TND)</td><td><code>fee + &Sigma; (kWh in tranche i &times; rate i)</code></td></tr>
+  <tr><td>Circuit (overload)</td><td><code>current (A) = total W &divide; V</code>; warning when it exceeds the breaker rating (estimate only).</td></tr>
+  <tr><td>Usage session</td><td><code>kWh = power (W) &times; hours / 1000</code> from the recorded duration.</td></tr>
+</table>
+
+<!-- ======================= 6. NAVIGATION ======================= -->
+<div class="pagebreak"></div>
+<h2>6. Navigation Map</h2>
+<table>
+  <tr><th style="width:26%">Screen</th><th style="width:26%">Reached from</th><th>Purpose</th></tr>
+  <tr><td>Dashboard (MainActivity)</td><td>Launcher</td><td>Totals, bill, room cards, quick actions, notification bell.</td></tr>
+  <tr><td>My Home (RoomDetailActivity)</td><td>Dashboard</td><td>Room cards, add/rename/delete rooms.</td></tr>
+  <tr><td>Room Details (RoomDetailActivity)</td><td>My Home</td><td>Appliances of a room, add/edit/delete.</td></tr>
+  <tr><td>Appliance Form (ApplianceFormActivity)</td><td>Room Details / Scanner</td><td>Add/edit appliance, usage session, maintenance entry.</td></tr>
+  <tr><td>AI Scanner (ScannerActivity)</td><td>Dashboard</td><td>Camera/gallery + ML Kit OCR &rarr; review form.</td></tr>
+  <tr><td>STEG Estimator (EstimatorActivity)</td><td>Dashboard</td><td>Consumption input, tariff config, bill estimate.</td></tr>
+  <tr><td>AI Assistant (AssistantActivity)</td><td>Dashboard</td><td>Local rule-based chat about consumption.</td></tr>
+  <tr><td>Recommendations (RecommendationsActivity)</td><td>Dashboard</td><td>Personalised energy-saving tips.</td></tr>
+  <tr><td>Appliance Guide (ManualActivity)</td><td>Dashboard</td><td>Explain an appliance's numbers and cost.</td></tr>
+  <tr><td>Bill Analysis (BillActivity)</td><td>Dashboard</td><td>Compare a billed kWh with the estimate.</td></tr>
+  <tr><td>Circuits (CircuitsActivity)</td><td>Dashboard</td><td>Create circuits, assign appliances, overload estimate.</td></tr>
+  <tr><td>Settings (SettingsActivity)</td><td>Dashboard</td><td>AI status, language, export, logout, notification settings.</td></tr>
+  <tr><td>Admin (AdminActivity)</td><td>Dashboard (admin only)</td><td>Demo accounts management.</td></tr>
+  <tr><td>Notification Centre (NotificationCenterActivity)</td><td>Bell icon</td><td>Review, mark read, delete notifications.</td></tr>
+  <tr><td>Notification Settings (NotificationSettingsActivity)</td><td>Settings</td><td>Per-category toggles, tip frequency, bill day/time.</td></tr>
+  <tr><td>Maintenance (MaintenanceActivity)</td><td>Appliance Form</td><td>Create/edit/complete maintenance reminders.</td></tr>
+  <tr><td>Welcome / Login / Register / ForgotPassword / EmailVerification</td><td>Launcher</td><td>Demo-mode authentication flow.</td></tr>
+</table>
+
+<!-- ======================= 7. ROLES & PERMISSIONS ======================= -->
+<div class="pagebreak"></div>
+<h2>7. Roles &amp; Permissions</h2>
+<p>The app has two roles. The role is checked before any privileged action and
+the AI assistant is told the role so its answers stay within scope.</p>
+<table>
+  <tr><th style="width:18%">Role</th><th style="width:40%">Can do</th><th>Cannot do</th></tr>
+  <tr><td><strong>User</strong></td>
+      <td>Manage rooms and appliances (add/edit/delete), scan labels, configure the
+          STEG tariff, estimate bills, create circuits, track usage sessions,
+          manage maintenance reminders, use the notification centre and settings,
+          use the AI assistant and recommendations, export data.</td>
+      <td>Open the Admin screen or manage demo accounts.</td></tr>
+  <tr><td><strong>Admin</strong></td>
+      <td>Everything a User can do, plus open the Admin screen and view/delete
+          the seeded demo accounts.</td>
+      <td>Delete the account currently signed in; change official STEG rates
+          (must come from an official source).</td></tr>
+</table>
+<p><strong>Enforcement:</strong> <code>AuthStore.getCurrentRole()</code> is checked before
+opening <code>AdminActivity</code>; the role is also passed to the AI assistant's
+prompt so answers are limited to that role's data.</p>
+
+<!-- ======================= 8. NOTIFICATION SUBSYSTEM ======================= -->
+<div class="pagebreak"></div>
+<h2>8. Notification Subsystem</h2>
+<p>The notification system (added to the Java version) uses <code>NotificationManager</code>
+with five channels (usage, safety, maintenance, tips, bill), <code>WorkManager</code>
+for reliable scheduling, and the three new SQLite tables above. <code>OverloadNotifier</code>
+deduplicates overload warnings per circuit using the <code>overloadNotified</code> flag.
+All notifications are also stored in the <code>notifications</code> table for the
+in-app notification centre, with read/unread state and deep links to the relevant
+screen.</p>
+
+<div class="footer-note">
+WattWise AI &ndash; Detailed Design &ndash; Step 2 deliverable (week of 09/11/2026)
+&ndash; PROJECT PI &laquo; 3LBC-BIS &raquo;
+</div>
+
+</body>
+</html>

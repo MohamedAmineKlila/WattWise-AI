@@ -295,9 +295,9 @@ public class ApplianceFormActivity extends AppCompatActivity {
         if (s == null) {
             txtSessionStatus.setText("No active session.");
         } else {
-            long mins = (System.currentTimeMillis() - s.startedAt) / 60000;
+            long mins = (System.currentTimeMillis() - s.getStartedAt()) / 60000;
             txtSessionStatus.setText("Active since " + mins + " min"
-                + (s.expectedMinutes > 0 ? " (reminder at " + s.expectedMinutes + " min)" : ""));
+                + (s.getExpectedMinutes() > 0 ? " (reminder at " + s.getExpectedMinutes() + " min)" : ""));
         }
     }
 
@@ -312,12 +312,12 @@ public class ApplianceFormActivity extends AppCompatActivity {
         // schedule expiry notification
         UsageSession s = db.getActiveSession(applianceId);
         if (s != null && expected > 0) {
-            Data data = new Data.Builder().putLong(UsageSessionExpiryWorker.KEY_SESSION_ID, s.id).build();
+            Data data = new Data.Builder().putLong(UsageSessionExpiryWorker.KEY_SESSION_ID, s.getId()).build();
             OneTimeWorkRequest req = new OneTimeWorkRequest.Builder(UsageSessionExpiryWorker.class)
                 .setInitialDelay(expected, TimeUnit.MINUTES)
                 .setInputData(data).build();
             WorkManager.getInstance(this).enqueueUniqueWork(
-                "usage_expiry_" + s.id, ExistingWorkPolicy.REPLACE, req);
+                "usage_expiry_" + s.getId(), ExistingWorkPolicy.REPLACE, req);
         }
         Toast.makeText(this, "Session started", Toast.LENGTH_SHORT).show();
         refreshSessionStatus();
@@ -330,10 +330,10 @@ public class ApplianceFormActivity extends AppCompatActivity {
             Toast.makeText(this, "No active session", Toast.LENGTH_SHORT).show();
             return;
         }
-        db.endSession(s.id);
-        WorkManager.getInstance(this).cancelUniqueWork("usage_expiry_" + s.id);
+        db.endSession(s.getId());
+        WorkManager.getInstance(this).cancelUniqueWork("usage_expiry_" + s.getId());
         // estimate energy from duration
-        long mins = (System.currentTimeMillis() - s.startedAt) / 60000;
+        long mins = (System.currentTimeMillis() - s.getStartedAt()) / 60000;
         Appliance a = db.getApplianceById(applianceId);
         if (a != null) {
             double hours = mins / 60.0;

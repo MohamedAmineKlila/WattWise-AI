@@ -39,23 +39,23 @@ public class UsageSessionExpiryWorker extends Worker {
         WattWiseDb db = new WattWiseDb(ctx);
         UsageSession s = null;
         for (UsageSession x : db.getAllSessions()) {
-            if (x.id == sessionId) { s = x; break; }
+            if (x.getId() == sessionId) { s = x; break; }
         }
         if (s == null) { db.close(); return Result.success(); }
         // only notify if still active
-        if (s.endedAt != 0) { db.close(); return Result.success(); }
+        if (s.getEndedAt() != 0) { db.close(); return Result.success(); }
 
-        Appliance a = db.getApplianceById(s.applianceId);
+        Appliance a = db.getApplianceById(s.getApplianceId());
         String name = (a != null) ? a.getName() : "appliance";
-        int hours = s.expectedMinutes / 60;
+        int hours = s.getExpectedMinutes() / 60;
         String dur = (hours > 0) ? (hours + " hour" + (hours > 1 ? "s" : ""))
-            : (s.expectedMinutes + " minutes");
+            : (s.getExpectedMinutes() + " minutes");
 
         String title = ctx.getString(R.string.notif_usage_title);
         String msg = ctx.getString(R.string.notif_usage_msg, name, dur);
 
         NotificationHelper.notify(ctx, NotificationChannels.CH_USAGE, "usage",
-            title, msg, "appliance", s.applianceId, null);
+            title, msg, "appliance", s.getApplianceId(), null);
 
         db.close();
         return Result.success();
