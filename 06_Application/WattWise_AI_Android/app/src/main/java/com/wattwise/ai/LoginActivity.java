@@ -44,6 +44,11 @@ public class LoginActivity extends AppCompatActivity {
         txtError = findViewById(R.id.txtError);
 
         findViewById(R.id.btnLogin).setOnClickListener(v -> login());
+        // Top-left return: back to the Welcome screen (or exit if we are root).
+        findViewById(R.id.btnBack).setOnClickListener(v -> {
+            if (isTaskRoot()) startActivity(new Intent(this, WelcomeActivity.class));
+            finish();
+        });
         findViewById(R.id.btnForgot).setOnClickListener(v ->
             startActivity(new Intent(this, ForgotPasswordActivity.class)));
         findViewById(R.id.btnGoRegister).setOnClickListener(v -> {

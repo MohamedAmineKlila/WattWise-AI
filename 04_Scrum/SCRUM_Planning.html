@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WattWise AI - SCRUM Planning</title>
+<style>
+  @page { size: A4; margin: 2.5cm 2.5cm 2.5cm 3cm; }
+  * { box-sizing: border-box; }
+  body { font-family: Calibri, "Segoe UI", Arial, sans-serif; color: #263238;
+         font-size: 11pt; line-height: 1.15; margin: 0; }
+  h1 { font-size: 18pt; color: #4f81bd; margin: 0 0 6px; }
+  h2 { font-size: 14pt; color: #4f81bd; border-bottom: 2px solid #4f81bd;
+       padding-bottom: 4px; margin-top: 26px; }
+  h3 { font-size: 12pt; color: #4f81bd; margin-top: 18px; }
+  p { margin: 8px 0; text-align: justify; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 9.4pt; }
+  th { background: #4f81bd; color: white; padding: 7px 8px; text-align: left;
+       border: 1px solid #bfbfbf; }
+  td { padding: 6px 8px; border: 1px solid #bfbfbf; vertical-align: top; }
+  tr:nth-child(even) td { background: #E8EFF7; }
+  .cover { text-align: center; padding-top: 60px; page-break-after: always; }
+  .cover .logo { font-size: 44pt; }
+  .cover .uni { font-size: 13pt; color: #455A64; margin-bottom: 50px; letter-spacing: 1px; }
+  .cover .doctype { display: inline-block; background: #4f81bd; color: white;
+                    padding: 8px 26px; font-size: 15pt; letter-spacing: 2px;
+                    border-radius: 4px; margin: 26px 0 10px; }
+  .cover .app { font-size: 26pt; font-weight: bold; color: #4f81bd; margin: 18px 0 4px; }
+  .cover .tagline { font-size: 12.5pt; color: #546E7A; font-style: italic; }
+  .cover table.meta { margin: 60px auto 0; width: 78%; font-size: 11pt; }
+  .cover table.meta td { border: none; border-bottom: 1px solid #CFD8DC;
+                         padding: 9px 10px; text-align: left; }
+  .cover table.meta td:first-child { font-weight: bold; color: #37474F; width: 38%; }
+  .cover table.meta tr:nth-child(even) td { background: transparent; }
+  .figure { text-align: center; margin: 14px 0 4px; page-break-inside: avoid; }
+  .figure img { max-width: 100%; border: 1px solid #CFD8DC; }
+  .caption { font-size: 9.5pt; color: #546E7A; font-style: italic;
+             text-align: center; margin-bottom: 14px; }
+  .note { background: #F2F6FB; border-left: 4px solid #4f81bd; padding: 8px 12px;
+          font-size: 10pt; margin: 12px 0; }
+  .sprintbox { border: 1.5px solid #4f81bd; border-radius: 6px; padding: 4px 14px 12px;
+               margin: 16px 0; page-break-inside: avoid; }
+  .sprintbox h3 { background: #4f81bd; color: white; margin: -4px -14px 10px;
+                  padding: 8px 12px; border-radius: 4px 4px 0 0; font-size: 12.5pt; }
+  .pagebreak { page-break-before: always; }
+  ul { margin: 6px 0 10px; padding-left: 22px; }
+  li { margin: 3px 0; text-align: justify; }
+  code { font-family: Consolas, monospace; background: #ECEFF1; padding: 1px 4px;
+         border-radius: 3px; font-size: 9.5pt; }
+  .badge { display: inline-block; background: #E8EFF7; border: 1px solid #bfbfbf;
+           border-radius: 10px; padding: 1px 9px; font-size: 8.8pt; margin-right: 4px; }
+  .badge.must { background: #FFEBEE; border-color: #EF9A9A; }
+  .badge.should { background: #FFF3E0; border-color: #FFCC80; }
+  .footer-note { font-size: 9pt; color: #78909C; margin-top: 30px;
+                 border-top: 1px solid #CFD8DC; padding-top: 6px; }
+</style>
+</head>
+<body>
+
+<!-- ======================= COVER ======================= -->
+<div class="cover">
+  <div class="uni">PROJECT PI &laquo; 3LBC-BIS &raquo; &mdash; Design and Development of a Mobile Application</div>
+  <div class="doctype">SCRUM &amp; SPRINT PLANNING</div>
+  <div class="app">WattWise AI</div>
+  <div class="tagline">Product backlog, three sprints and the task board</div>
+
+  <table class="meta">
+    <tr><td>Project</td><td>WattWise AI &ndash; Android application for Tunisian households</td></tr>
+    <tr><td>Document</td><td>SCRUM &amp; Sprint Planning (Step 3 deliverable)</td></tr>
+    <tr><td>Supervisors</td><td>Sourour Belhadj Rhouma &ndash; Mohamed Amine Laribi &ndash; Abir ZAWALI</td></tr>
+    <tr><td>Group</td><td>Mohamed Amine Klila &ndash; Bara Whibi &ndash; Yasmine Mejri &ndash; Nour Mediouni &ndash; Eya Rbaii</td></tr>
+    <tr><td>Development window</td><td>16 &ndash; 30 November 2026 (3 sprints)</td></tr>
+    <tr><td>Date</td><td>November 2026</td></tr>
+  </table>
+</div>
+
+<!-- ======================= 1. ROLES ======================= -->
+<h2>1. Team &amp; SCRUM Roles</h2>
+
+<p>The group of five students shares the SCRUM roles as follows. The roles
+are <strong>fixed for the whole project</strong>: the Product Owner, the Scrum Master
+and the three Developers stay the same from Sprint 1 to Sprint 3, so that
+each member owns a consistent responsibility.</p>
+
+<table>
+  <tr><th style="width:22%">Member</th><th style="width:18%">Role</th>
+      <th>Main contribution</th></tr>
+  <tr><td>Mohamed Amine Klila</td><td><strong>Product Owner</strong></td>
+      <td>Requirements, user stories, prioritisation, estimator screen</td></tr>
+  <tr><td>Bara Whibi</td><td><strong>Scrum Master</strong></td>
+      <td>Process, meetings, documentation, tips screen</td></tr>
+  <tr><td>Yasmine Mejri</td><td>Developer</td>
+      <td>Project setup, My Home and Dashboard screens (Java + XML)</td></tr>
+  <tr><td>Nour Mediouni</td><td>Developer</td>
+      <td>Data layer, calculations, unit tests</td></tr>
+  <tr><td>Eya Rbaii</td><td>Developer</td>
+      <td>Room detail screen, OCR scanner, diagrams</td></tr>
+</table>
+
+<h3>1.1 Ceremonies (fixed rhythm)</h3>
+<ul>
+  <li><strong>Sprint Planning</strong> &ndash; first meeting of the sprint: choose the stories and split them into tasks.</li>
+  <li><strong>Daily Scrum</strong> &ndash; 15 minutes each working day (3 questions: yesterday / today / blockers).</li>
+  <li><strong>Sprint Review</strong> &ndash; at the end of the sprint: show the <em>working</em> increment.</li>
+  <li><strong>Retrospective</strong> &ndash; what went well, what to improve for the next sprint.</li>
+</ul>
+
+<div class="figure">
+  <img src="scrum_cycle.png" alt="SCRUM cycle">
+  <div class="caption">Figure 1 &ndash; The SCRUM cycle used by the team</div>
+</div>
+
+<!-- ======================= 2. PRODUCT BACKLOG ======================= -->
+<div class="pagebreak"></div>
+<h2>2. Product Backlog (user stories)</h2>
+
+<p>Ordered by priority. Each story carries an acceptance criterion that makes
+it verifiable at the Sprint Review; ownership and scheduling are handled in
+the sprint planning of Section 3.</p>
+
+<table>
+  <tr><th style="width:7%">ID</th><th style="width:40%">User story</th>
+      <th style="width:13%">Priority</th>
+      <th>Acceptance criterion</th></tr>
+  <tr><td colspan="4" style="background:#E8F5E9;font-weight:bold;color:#1B5E20;">Must have (core)</td></tr>
+  <tr><td>US-01</td>
+      <td>As a household user, I want to <strong>create the rooms of my home</strong>
+          (Kitchen, Living room, Bedroom&hellip;) so that I can organise my appliances.</td>
+      <td><span class="badge must">Must</span></td>
+      <td>Add / rename / delete a room; the card list updates immediately and survives a restart.</td></tr>
+  <tr><td>US-02</td>
+      <td>As a user, I want to <strong>add an appliance</strong> (manual entry, label scan or
+          catalogue search) so that its consumption can be estimated.</td>
+      <td><span class="badge must">Must</span></td>
+      <td>Form validated (name required, power &gt; 0, hours 1&ndash;24) and the appliance appears in the room.</td></tr>
+  <tr><td>US-03</td>
+      <td>As a user, I want to <strong>see the estimated monthly consumption</strong>
+          of each appliance, each room and the whole home in kWh so that I know how much energy I use.</td>
+      <td><span class="badge must">Must</span></td>
+      <td>kWh = W &times; h/day &times; days &divide; 1000; totals update automatically after any change.</td></tr>
+  <tr><td>US-04</td>
+      <td>As a user, I want a <strong>dashboard with a bar chart</strong> of the
+          consumption per room so that I immediately see the biggest consumer.</td>
+      <td><span class="badge must">Must</span></td>
+      <td>Chart rendered for the rooms; empty state shown when there is no data (no crash).</td></tr>
+  <tr><td>US-05</td>
+      <td>As a user, I want to <strong>scan the technical label</strong> of an
+          appliance with my camera so that I don&rsquo;t type the power myself.</td>
+      <td><span class="badge must">Must</span></td>
+      <td>Photo taken or picked &rarr; text extracted on-device &rarr; form pre-filled &rarr; user reviews &rarr; saved.</td></tr>
+  <tr><td>US-06</td>
+      <td>As a user, I want to <strong>configure the STEG tariff</strong>
+          (subscription fee + price tranches) so that my consumption becomes a bill in TND.</td>
+      <td><span class="badge must">Must</span></td>
+      <td>Rates saved and reloaded after restart; default = 0 with a visible &ldquo;not configured&rdquo; warning.</td></tr>
+  <tr><td>US-07</td>
+      <td>As a user, I want to <strong>estimate my monthly bill in TND</strong>
+          from my kWh, with a per-tranche breakdown, so that I understand my cost.</td>
+      <td><span class="badge must">Must</span></td>
+      <td>Bill = fee + &Sigma; (kWh in tranche &times; rate); breakdown displayed line by line.</td></tr>
+  <tr><td>US-08</td>
+      <td>As a user, I want to <strong>edit and delete</strong> rooms and
+          appliances (with a confirmation) so that mistakes can be corrected.</td>
+      <td><span class="badge must">Must</span></td>
+      <td>Delete asks for confirmation; deleting a room removes its appliances too.</td></tr>
+  <tr><td>US-13</td>
+      <td>As a user, I want to <strong>create circuits and check the estimated current</strong>
+          (W &divide; V) against the breaker rating so that I can spot a potential overload (estimate only).</td>
+      <td><span class="badge must">Must</span></td>
+      <td>Current = total W &divide; V; warning when it exceeds the breaker; no fault diagnosis claimed.</td></tr>
+  <tr><td>US-16</td>
+      <td>As a team, we want a <strong>local demo login with an admin role</strong>
+          so that the admin screen is gated.</td>
+      <td><span class="badge must">Must</span></td>
+      <td>Seeded accounts; admin button visible only for the admin role.</td></tr>
+  <tr><td>US-18</td>
+      <td>As a user, I want a <strong>potential overload warning</strong> when the estimated
+          current of a circuit exceeds its breaker rating so that I can review the assigned appliances.</td>
+      <td><span class="badge must">Must</span></td>
+      <td>Current = total W &divide; V; warning sent once on entering the warning state; resets when it returns to safe.</td></tr>
+  <tr><td colspan="4" style="background:#FFF3E0;font-weight:bold;color:#EF6C00;">Should have (enhancements)</td></tr>
+  <tr><td>US-09</td>
+      <td>As a user, I want to <strong>use label-based consumption</strong>
+          (kWh/day, e.g. fridge 0.95 kWh/24h) for appliances that cycle on and off so that they are estimated accurately.</td>
+      <td><span class="badge should">Should</span></td>
+      <td>Toggle in the form; monthly kWh = label value &times; days.</td></tr>
+  <tr><td>US-10</td>
+      <td>As a user, I want <strong>energy-saving tips</strong> on the dashboard,
+          including a tip about my highest-consuming appliance, so that I can reduce consumption.</td>
+      <td><span class="badge should">Should</span></td>
+      <td>Static tips + one dynamic tip naming the top appliance.</td></tr>
+  <!-- US-11 (offline operation) is a non-functional requirement (NFR-01),
+       not a user story - see the Requirements specification. -->
+  <tr><td>US-11</td>
+      <td>As a user, I want the app in <strong>English and French with a consistent Material
+          design</strong> so that I can use it in my language.</td>
+      <td><span class="badge should">Should</span></td>
+      <td>All labels translated (<code>values</code> + <code>values-fr</code>); consistent colors and typography.</td></tr>
+  <tr><td>US-12</td>
+      <td>As a team, we want <strong>automatic unit tests</strong> for the
+          calculation and parsing logic so that the formulas stay correct.</td>
+      <td><span class="badge should">Should</span></td>
+      <td><code>gradlew testDebugUnitTest</code> runs green with tests covering kWh, bill, OCR parsing, export and circuits.</td></tr>
+  <tr><td>US-14</td>
+      <td>As a user, I want to <strong>ask the AI assistant questions</strong> about my
+          consumption so that I get answers in plain language (local mode if no API key).</td>
+      <td><span class="badge should">Should</span></td>
+      <td>Answers computed from the user&rsquo;s own data; honest &ldquo;local mode&rdquo; label.</td></tr>
+  <tr><td>US-15</td>
+      <td>As a user, I want to <strong>export my data to a TXT file</strong> so that I keep
+          a copy of my estimates.</td>
+      <td><span class="badge should">Should</span></td>
+      <td>TXT file written in the app folder; numbers match the screens.</td></tr>
+  <tr><td>US-17</td>
+      <td>As a user, I want to <strong>start and stop appliance usage sessions</strong>
+          manually so that I can track how long an appliance runs and get a reminder when a chosen duration is reached.</td>
+      <td><span class="badge should">Should</span></td>
+      <td>Start/stop recorded with timestamps; duration computed; reminder fired by WorkManager; energy estimated from the duration.</td></tr>
+  <tr><td>US-19</td>
+      <td>As a user, I want <strong>maintenance reminders</strong> for my appliances so
+          that I don&rsquo;t forget filter cleaning or inspections.</td>
+      <td><span class="badge should">Should</span></td>
+      <td>One-time or recurring reminders; editable, completable, reschedulable; persisted across restarts.</td></tr>
+  <tr><td>US-20</td>
+      <td>As a user, I want <strong>personalised energy-saving tip notifications</strong>
+          so that I receive relevant advice based on my data.</td>
+      <td><span class="badge should">Should</span></td>
+      <td>Tips generated from RecommendationEngine; configurable frequency; duplicates avoided.</td></tr>
+  <tr><td>US-21</td>
+      <td>As a user, I want a <strong>monthly electricity bill reminder</strong> so that I
+          remember to upload or review my bill.</td>
+      <td><span class="badge should">Should</span></td>
+      <td>Configurable day and time; at most one notification per month.</td></tr>
+  <tr><td>US-22</td>
+      <td>As a user, I want a <strong>notification centre and notification settings</strong>
+          so that I can review, manage and configure all notifications.</td>
+      <td><span class="badge should">Should</span></td>
+      <td>Bell icon with unread count; list with read/unread, mark-all, delete; per-category toggles.</td></tr>
+</table>
+
+<p><strong>Twenty-two stories</strong> are ordered Must first, then Should. With five
+members and 15 calendar days (11 working days), the plan reserves roughly
+<strong>60&nbsp;% of the time for development</strong>, 20&nbsp;% for testing and
+integration and 20&nbsp;% for documentation, meetings and the presentation.</p>
+
+<!-- ======================= 3. SPRINTS ======================= -->
+<div class="pagebreak"></div>
+<h2>3. Sprint Plan</h2>
+
+<div class="sprintbox">
+  <h3>Sprint 1 &mdash; 16 to 22 November 2026 &nbsp;|&nbsp; "Skeleton &amp; Home"</h3>
+  <p><strong>Sprint goal:</strong> an Android project that opens in Android Studio,
+  navigates between screens and stores rooms and appliances locally.</p>
+  <table>
+    <tr><th style="width:7%">Task</th><th>Description</th><th style="width:16%">Owner</th>
+        <th style="width:10%">Story</th><th style="width:12%">Status</th></tr>
+    <tr><td>T1.1</td><td>Project setup: Gradle, dependencies, manifest, theme, navigation shell (auth screens + 5 main routes + bottom bar)</td><td>Yasmine Mejri</td><td>US-11, US-16</td><td>Done</td></tr>
+    <tr><td>T1.2</td><td>Local database: WattWiseDb (SQLiteOpenHelper), rooms and appliances tables, plain SQL, cascade delete</td><td>Nour Mediouni</td><td>US-01, US-02</td><td>Done</td></tr>
+    <tr><td>T1.3</td><td>My Home screen: room cards, add / rename / delete with confirmation</td><td>Yasmine Mejri</td><td>US-01, US-08</td><td>Done</td></tr>
+    <tr><td>T1.4</td><td>Room Details screen: appliance list + add / edit / delete + form validation</td><td>Eya Rbaii</td><td>US-02, US-08</td><td>Done</td></tr>
+    <tr><td>T1.5</td><td>EnergyCalculator + first unit tests</td><td>Nour Mediouni</td><td>US-03, US-12</td><td>Done</td></tr>
+    <tr><td>T1.6</td><td>Requirements specification document</td><td>Mohamed Amine Klila, Bara Whibi</td><td>&mdash;</td><td>Done</td></tr>
+    <tr><td colspan="5"><strong>Deliverable:</strong> Step 1 (Requirements PDF) + app skeleton that compiles and stores data.</td></tr>
+  </table>
+</div>
+
+<div class="sprintbox">
+  <h3>Sprint 2 &mdash; 23 to 26 November 2026 &nbsp;|&nbsp; "Consumption &amp; Bill"</h3>
+  <p><strong>Sprint goal:</strong> every number is computed and visible: totals,
+  chart, and the STEG bill estimate.</p>
+  <table>
+    <tr><th style="width:7%">Task</th><th>Description</th><th style="width:16%">Owner</th>
+        <th style="width:10%">Story</th><th style="width:12%">Status</th></tr>
+    <tr><td>T2.1</td><td>Dashboard: totals (kWh, TND), counts, per-room bar chart, empty state</td><td>Yasmine Mejri</td><td>US-04</td><td>Done</td></tr>
+    <tr><td>T2.2</td><td>Energy-saving tips incl. the top-consuming appliance</td><td>Bara Whibi</td><td>US-10</td><td>Done</td></tr>
+    <tr><td>T2.3</td><td>Tariff model + BillCalculator (progressive tranches, fee) + tests</td><td>Nour Mediouni</td><td>US-07, US-12</td><td>Done</td></tr>
+    <tr><td>T2.4</td><td>STEG Estimator screen: tariff form (save/reset, validation), result + breakdown, "not configured" warning</td><td>Mohamed Amine Klila</td><td>US-06, US-07</td><td>Done</td></tr>
+    <tr><td>T2.5</td><td>Label-based consumption (kWh/day mode) in the appliance form</td><td>Eya Rbaii</td><td>US-09</td><td>Done</td></tr>
+    <tr><td>T2.6</td><td>Detailed design document + UML diagrams (use case, class, sequence)</td><td>Bara Whibi, Eya Rbaii</td><td>&mdash;</td><td>Done</td></tr>
+    <tr><td>T2.7</td><td>AI Energy Assistant, recommendations and circuits screens (local engines + estimated-current risk check)</td><td>All members</td><td>US-13, US-14, US-18</td><td>Done</td></tr>
+    <tr><td colspan="5"><strong>Deliverable:</strong> Step 2 (SCRUM + technical environment + UML PDF) + working dashboard/estimator.</td></tr>
+  </table>
+</div>
+
+<div class="sprintbox">
+  <h3>Sprint 3 &mdash; 27 to 30 November 2026 &nbsp;|&nbsp; "AI Scanner &amp; Delivery"</h3>
+  <p><strong>Sprint goal:</strong> the OCR feature, end-to-end testing, and every
+  final deliverable ready for the validation week (07/12/2026).</p>
+  <table>
+    <tr><th style="width:7%">Task</th><th>Description</th><th style="width:16%">Owner</th>
+        <th style="width:10%">Story</th><th style="width:12%">Status</th></tr>
+    <tr><td>T3.1</td><td>AI Scanner: camera/gallery intents + FileProvider + ML Kit OCR pipeline</td><td>Eya Rbaii</td><td>US-05</td><td>Done</td></tr>
+    <tr><td>T3.2</td><td>OcrParser heuristics (W, kW, Wh ignored, kWh/24h, kWh/an, name) + tests</td><td>Nour Mediouni</td><td>US-05, US-12</td><td>Done</td></tr>
+    <tr><td>T3.3</td><td>Review step + manual-entry fallback + room selection before saving</td><td>Yasmine Mejri</td><td>US-05</td><td>Done</td></tr>
+    <tr><td>T3.4</td><td>Full regression: build, all unit tests, empty states, export check</td><td>All members</td><td>US-12, US-15</td><td>Done</td></tr>
+    <tr><td>T3.5</td><td>Final report + presentation slides + README + project archive</td><td>Mohamed Amine Klila, Bara Whibi</td><td>&mdash;</td><td>Done</td></tr>
+    <tr><td>T3.6</td><td>Mock-up of app screenshots &amp; rehearsal of the demo</td><td>All members</td><td>&mdash;</td><td>Done</td></tr>
+    <tr><td>T3.7</td><td>Smart notification subsystem: 5 channels, Notification Centre + settings, WorkManager workers</td><td>All members</td><td>US-17, US-19&ndash;US-22</td><td>Done</td></tr>
+    <tr><td>T3.8</td><td>Cloud-AI slot: AiClient with honest local fallback and role-aware answers</td><td>All members</td><td>US-14</td><td>Done</td></tr>
+    <tr><td colspan="5"><strong>Deliverable:</strong> app archive + final report + slides (validation week of 07/12/2026).</td></tr>
+  </table>
+</div>
+
+<div class="note"><strong>Tracking:</strong> every planned story reached <em>Done</em> in the
+sprint it was planned for. Work that risked slipping was explicitly
+re-ordered into the next sprint at the Daily Scrum &mdash; we prefer a
+smaller working increment over a big broken one.</div>
+
+<!-- ======================= 4. DEFINITION OF DONE ======================= -->
+<div class="pagebreak"></div>
+<h2>4. Definition of Done</h2>
+
+<p>A user story is only "Done" when <strong>all</strong> of the following are true:</p>
+<ul>
+  <li>The code compiles: <code>gradlew assembleDebug</code> finishes with <strong>BUILD SUCCESSFUL</strong>.</li>
+  <li>The related unit tests pass: <code>gradlew testDebugUnitTest</code> is green.</li>
+  <li>The feature works on an emulator or a real phone, including the <strong>empty state</strong>.</li>
+  <li>Inputs are validated and destructive actions ask for confirmation.</li>
+  <li>The code is committed with a message referencing the story ID (e.g. <code>US-05: OCR scan screen</code>).</li>
+  <li>The story is demonstrated at the Sprint Review (no "it should work" &ndash; we show it).</li>
+</ul>
+
+<h2>5. Risks &amp; Mitigations</h2>
+<table>
+  <tr><th style="width:30%">Risk</th><th style="width:12%">Impact</th><th>Mitigation</th></tr>
+  <tr><td>ML Kit OCR reads poorly on small or blurry labels</td><td>Medium</td>
+      <td>OCR is only a <em>suggestion</em>: the review step and the manual form guarantee the feature never blocks the user (US-05 acceptance criterion).</td></tr>
+  <tr><td>Official STEG rates unknown / change over time</td><td>High</td>
+      <td>We ship <strong>no prices</strong>: all rates default to 0 and the UI shows a "not configured" warning until verified rates are entered from an official source.</td></tr>
+  <tr><td>Gradle / dependency version conflicts on the lab machines</td><td>Medium</td>
+      <td>Wrapper pinned (Gradle 9.6.0), all versions fixed in <code>build.gradle.kts</code>, <code>local.properties</code> documented in the README.</td></tr>
+  <tr><td>Time lost between sprints (courses, exams)</td><td>Medium</td>
+      <td>Small stories with a single owner, parallel work by 5 members, and a working increment at the end of every sprint.</td></tr>
+  <tr><td>Scope creep (floor plans, accounts, cloud&hellip;)</td><td>High</td>
+      <td>Explicit non-goals in the Requirements; the Product Owner rejects anything not in the backlog.</td></tr>
+</table>
+
+<h2>6. Sprint Progress Tracking</h2>
+<p>The detailed task board &mdash; per story, per member, with dates, statuses
+and comments &mdash; is maintained in the companion Excel file:</p>
+<p style="text-align:center"><code>Sprint_Progress_Tracker.xlsx</code> (same folder)</p>
+<p>Sheets: <strong>Product Backlog</strong>, <strong>Sprint 1</strong>,
+<strong>Sprint 2</strong>, <strong>Sprint 3</strong>,
+<strong>Team &amp; Roles</strong>.</p>
+
+<div class="footer-note">
+WattWise AI &ndash; SCRUM &amp; Sprint Planning &ndash; Step 3 deliverable (16&ndash;30/11/2026)
+&ndash; PROJECT PI &laquo; 3LBC-BIS &raquo;
+</div>
+
+</body>
+</html>

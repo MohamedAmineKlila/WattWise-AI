@@ -25,16 +25,16 @@ import java.util.concurrent.Executors;
  *
  * HOW TO ENABLE (see AI_SETUP.md):
  *   1. Create local.properties in the app module folder (git-ignored).
- *   2. Add: AI_API_KEY=sk-...  (your OpenAI key)
+ *   2. Add: AI_API_KEY=sk-...  (your OpenRouter/OpenAI-compatible key)
  *   3. Rebuild. AiClient.isConfigured() becomes true automatically.
  *
  * No key is ever hardcoded here.
  */
 public final class AiClient {
 
-    /** OpenAI Chat Completions endpoint (change if you use another provider). */
-    private static final String ENDPOINT = "https://api.openai.com/v1/chat/completions";
-    private static final String MODEL = "gpt-4o-mini";
+    /** OpenAI-compatible Chat Completions endpoint (change per provider). */
+    private static final String ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
+    private static final String MODEL = "meta-llama/llama-3.3-70b-instruct";
 
     private static final ExecutorService IO = Executors.newSingleThreadExecutor();
     private static final Handler MAIN = new Handler(Looper.getMainLooper());

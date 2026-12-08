@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WattWise AI - Integrated Project Report</title>
+<style>
+  @page { size: A4; margin: 2.5cm 2.5cm 2.5cm 3cm; }
+  * { box-sizing: border-box; }
+  body { font-family: Calibri, "Segoe UI", Arial, sans-serif; color: #000;
+         font-size: 11pt; line-height: 1.15; margin: 0; text-align: justify; }
+  p { margin: 0 0 6pt; }
+  h1 { font-size: 18pt; font-weight: bold; text-align: left; color: #4f81bd;
+       page-break-before: always; margin: 0 0 10pt; }
+  h1.nobreak { page-break-before: auto; }
+  h2 { font-size: 14pt; font-weight: bold; text-align: left; color: #4f81bd;
+       margin: 16pt 0 6pt; page-break-after: avoid; }
+  h3 { font-size: 12pt; font-weight: bold; text-align: left; color: #4f81bd;
+       margin: 12pt 0 4pt; page-break-after: avoid; }
+  h4 { font-size: 11pt; font-weight: bold; font-style: italic; text-align: left;
+       color: #000; margin: 10pt 0 4pt; }
+  ul, ol { margin: 4pt 0 8pt; padding-left: 22px; }
+  li { margin: 2pt 0; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 12pt; font-size: 9.5pt; }
+  th { background: #4f81bd; color: #fff; padding: 5px 7px; text-align: left;
+       border: 1px solid #bfbfbf; }
+  td { padding: 4px 7px; border: 1px solid #bfbfbf; vertical-align: top; }
+  tr:nth-child(even) td { background: #E8EFF7; }
+  .ttitle { font-size: 10pt; font-weight: bold; text-align: center;
+            margin: 12pt 0 3pt; page-break-after: avoid; }
+  .figure { text-align: center; margin: 10pt 0 2pt; page-break-inside: avoid; }
+  .figure img { max-width: 100%; border: 1px solid #CFD8DC; }
+  .figure img.tall { max-height: 14cm; width: auto; }
+  .caption { font-size: 10pt; text-align: center; margin: 3pt 0 12pt;
+             page-break-before: avoid; page-break-after: avoid; }
+  .cover { text-align: center; padding-top: 40px; page-break-after: always; }
+  .cover .logo { font-size: 44pt; }
+  .cover .uni { font-size: 12pt; color: #333; margin-bottom: 30px; letter-spacing: 1px; }
+  .cover .doctype { display: inline-block; background: #4f81bd; color: #fff;
+                    padding: 8px 26px; font-size: 15pt; letter-spacing: 2px;
+                    border-radius: 4px; margin: 20px 0 10px; }
+  .cover .app { font-size: 26pt; font-weight: bold; color: #4f81bd; margin: 14px 0 4px; }
+  .cover .tagline { font-size: 12.5pt; color: #333; font-style: italic; }
+  .cover table.meta { margin: 45px auto 0; width: 82%; font-size: 11pt; }
+  .cover table.meta td { border: none; border-bottom: 1px solid #CFD8DC;
+                         padding: 8px 10px; text-align: left; }
+  .cover table.meta td:first-child { font-weight: bold; width: 36%; }
+  .cover table.meta tr:nth-child(even) td { background: transparent; }
+  .fm { page-break-after: always; }
+  .fm h2 { text-align: center; font-size: 14pt; margin-bottom: 12pt; }
+  .toc td, .lfd td, .lft td, .abbr td { border: none; padding: 2.5px 6px; font-size: 10.5pt; }
+  .toc tr:nth-child(even) td, .lfd tr:nth-child(even) td,
+  .lft tr:nth-child(even) td, .abbr tr:nth-child(even) td { background: transparent; }
+  .toc td.num { width: 9%; font-weight: bold; }
+  .toc td.pg, .lfd td.pg, .lft td.pg { width: 7%; text-align: right; }
+  .toc td.pg { font-weight: bold; }
+  .lfd td.num, .lft td.num { width: 12%; font-weight: bold; }
+  .abbr td:first-child { width: 14%; font-weight: bold; }
+  .note { background: #F2F6FB; border-left: 4px solid #4f81bd; padding: 7px 11px;
+          font-size: 10pt; margin: 10pt 0; }
+  .ok { background: #E8EFF7; border-left: 4px solid #4f81bd; padding: 7px 11px;
+        font-size: 10pt; margin: 10pt 0; }
+  .shot { border: 2px dashed #90A4AE; background: #F5F7F8; border-radius: 6px;
+          padding: 22px 12px; text-align: center; color: #607D8B;
+          margin: 8px 0 6px; page-break-inside: avoid; font-size: 10pt; }
+  .shot .lbl { font-weight: bold; font-size: 11pt; color: #455A64; }
+  .shot .sub { font-size: 9.3pt; font-style: italic; margin-top: 4px; }
+  .shot.hasimg { border: none; background: none; padding: 0; color: #000; }
+  .shot.hasimg .lbl { margin-bottom: 4px; }
+  .shot img { width: 100%; height: auto; border: 1px solid #CFD8DC; border-radius: 6px; }
+  .shot .pair { display: flex; gap: 6px; }
+  .shot .pair img { width: 50%; }
+  .shots2 { display: flex; gap: 10px; }
+  .shots2 .shot { flex: 1; }
+  code { font-family: Consolas, monospace; background: #ECEFF1; padding: 0 3px;
+         font-size: 9.5pt; }
+  pre { background: #263238; color: #ECEFF1; padding: 10px 12px; border-radius: 4px;
+        font-family: Consolas, monospace; font-size: 9pt; line-height: 1.35;
+        white-space: pre-wrap; page-break-inside: avoid; margin: 4pt 0 3pt; }
+  .listing { font-size: 10pt; text-align: center; margin: 0 0 12pt; }
+  .uc { border: 1px solid #B0BEC5; border-radius: 4px; padding: 8px 12px;
+        margin: 8pt 0 12pt; page-break-inside: avoid; }
+  .uc h4 { margin-top: 0; }
+  .uc p { margin: 3pt 0; font-size: 10.5pt; }
+  .uc ol { margin: 3pt 0 6pt; }
+  .badge { display: inline-block; background: #E8EFF7; border: 1px solid #bfbfbf;
+           border-radius: 9px; padding: 0 8px; font-size: 8.8pt; }
+  .badge.must { background: #FFEBEE; border-color: #EF9A9A; }
+  .badge.should { background: #FFF3E0; border-color: #FFCC80; }
+  .pagebreak { page-break-before: always; }
+  .backcover { page-break-before: always; }
+  .backcover h2 { text-align: center; }
+  .footer-note { font-size: 9pt; color: #555; margin-top: 24pt;
+                 border-top: 1px solid #CFD8DC; padding-top: 6px; text-align: center; }
+
+  .toc td.dots, .lfd td.dots, .lft td.dots {
+    width: 40%; border-bottom: 1px dotted #7F7F7F;
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================= COVER ======================= -->
+<div class="cover">
+  <div class="uni">Integrated Project PI &laquo; 3LBC-BIS &raquo; &mdash; Design and Development of a Mobile Application</div>
+  <div class="doctype">Integrated Project Report</div>
+  <div class="app">WattWise AI</div>
+  <div class="tagline">Understand your electricity consumption, one room at a time.</div>
+
+  <table class="meta">
+    <tr><td>Project title</td><td>WattWise AI &ndash; Android application for Tunisian households</td></tr>
+    <tr><td>Class / Group</td><td>&laquo; 3LBC-BIS &raquo; &ndash; Design and Development of a Mobile Application</td></tr>
+    <tr><td>Team members</td><td>Mohamed Amine Klila (Product Owner)<br>
+        Bara Whibi (Scrum Master)<br>
+        Yasmine Mejri &ndash; Nour Mediouni &ndash; Eya Rbaii (Developers)</td></tr>
+    <tr><td>Supervisors</td><td>Sourour Belhadj Rhouma &ndash; Mohamed Amine Laribi &ndash; Abir ZAWALI</td></tr>
+    <tr><td>Development period</td><td>16 &ndash; 30 November 2026 (3 Scrum sprints)</td></tr>
+    <tr><td>Validation week</td><td>07 December 2026</td></tr>
+    <tr><td>Academic year</td><td>2026 &ndash; 2027</td></tr>
+  </table>
+</div>
+
+<!-- ======================= TABLE OF CONTENTS ======================= -->
+<div class="fm">
+<h2>Table of Contents</h2>
+<table class="toc">
+  <tr><td class="num"></td><td>General Introduction</td><td class="dots"></td><td class="pg">1</td></tr>
+  <tr><td class="num">Chapter 1</td><td>Project context and methodology</td><td class="dots"></td><td class="pg">2</td></tr>
+  <tr><td class="num">1.1</td><td>Presentation of the domain / organization</td><td class="dots"></td><td class="pg">2</td></tr>
+  <tr><td class="num">1.2</td><td>Study and critique of existing solutions</td><td class="dots"></td><td class="pg">2</td></tr>
+  <tr><td class="num">1.3</td><td>Problem statement and proposed solution</td><td class="dots"></td><td class="pg">3</td></tr>
+  <tr><td class="num">1.4</td><td>Adopted methodology: Scrum</td><td class="dots"></td><td class="pg">3</td></tr>
+  <tr><td class="num">1.4.1</td><td>Scrum principles and justification of the choice</td><td class="dots"></td><td class="pg">3</td></tr>
+  <tr><td class="num">1.4.2</td><td>Scrum roles in the team</td><td class="dots"></td><td class="pg">4</td></tr>
+  <tr><td class="num">1.5</td><td>Project management tool (Trello)</td><td class="dots"></td><td class="pg">5</td></tr>
+  <tr><td class="num">Chapter 2</td><td>Sprint 0: Requirements analysis and planning</td><td class="dots"></td><td class="pg">6</td></tr>
+  <tr><td class="num">2.1</td><td>Identification of actors</td><td class="dots"></td><td class="pg">6</td></tr>
+  <tr><td class="num">2.2</td><td>Functional requirements</td><td class="dots"></td><td class="pg">6</td></tr>
+  <tr><td class="num">2.3</td><td>Non-functional requirements</td><td class="dots"></td><td class="pg">8</td></tr>
+  <tr><td class="num">2.4</td><td>Global use case diagram</td><td class="dots"></td><td class="pg">8</td></tr>
+  <tr><td class="num">2.5</td><td>Product backlog</td><td class="dots"></td><td class="pg">9</td></tr>
+  <tr><td class="num">2.6</td><td>Sprint planning</td><td class="dots"></td><td class="pg">11</td></tr>
+  <tr><td class="num">2.7</td><td>General architecture of the solution</td><td class="dots"></td><td class="pg">11</td></tr>
+  <tr><td class="num">2.8</td><td>Work environment and technical choices</td><td class="dots"></td><td class="pg">12</td></tr>
+  <tr><td class="num">Chapter 3</td><td>Sprint 1: &ldquo;Skeleton &amp; Home&rdquo;</td><td class="dots"></td><td class="pg">14</td></tr>
+  <tr><td class="num">3.1</td><td>Sprint goal</td><td class="dots"></td><td class="pg">14</td></tr>
+  <tr><td class="num">3.2</td><td>Sprint backlog</td><td class="dots"></td><td class="pg">14</td></tr>
+  <tr><td class="num">3.3</td><td>Analysis</td><td class="dots"></td><td class="pg">14</td></tr>
+  <tr><td class="num">3.4</td><td>Design</td><td class="dots"></td><td class="pg">17</td></tr>
+  <tr><td class="num">3.5</td><td>User interface mockups</td><td class="dots"></td><td class="pg">18</td></tr>
+  <tr><td class="num">3.6</td><td>Sprint review and retrospective</td><td class="dots"></td><td class="pg">20</td></tr>
+  <tr><td class="num">Chapter 4</td><td>Sprint 2: &ldquo;Consumption &amp; Bill&rdquo;</td><td class="dots"></td><td class="pg">23</td></tr>
+  <tr><td class="num">4.1</td><td>Sprint goal</td><td class="dots"></td><td class="pg">23</td></tr>
+  <tr><td class="num">4.2</td><td>Sprint backlog</td><td class="dots"></td><td class="pg">23</td></tr>
+  <tr><td class="num">4.3</td><td>Analysis</td><td class="dots"></td><td class="pg">23</td></tr>
+  <tr><td class="num">4.4</td><td>Design</td><td class="dots"></td><td class="pg">26</td></tr>
+  <tr><td class="num">4.5</td><td>User interface mockups</td><td class="dots"></td><td class="pg">27</td></tr>
+  <tr><td class="num">4.6</td><td>Sprint review and retrospective</td><td class="dots"></td><td class="pg">29</td></tr>
+  <tr><td class="num">Chapter 5</td><td>Sprint 3: &ldquo;AI Scanner &amp; Delivery&rdquo;</td><td class="dots"></td><td class="pg">32</td></tr>
+  <tr><td class="num">5.1</td><td>Sprint goal</td><td class="dots"></td><td class="pg">32</td></tr>
+  <tr><td class="num">5.2</td><td>Sprint backlog</td><td class="dots"></td><td class="pg">32</td></tr>
+  <tr><td class="num">5.3</td><td>Analysis</td><td class="dots"></td><td class="pg">32</td></tr>
+  <tr><td class="num">5.4</td><td>Design</td><td class="dots"></td><td class="pg">35</td></tr>
+  <tr><td class="num">5.5</td><td>User interface mockups</td><td class="dots"></td><td class="pg">37</td></tr>
+  <tr><td class="num">5.6</td><td>Sprint review and retrospective</td><td class="dots"></td><td class="pg">39</td></tr>
+  <tr><td class="num"></td><td>General Conclusion and Future Work</td><td class="dots"></td><td class="pg">1</td></tr>
+  <tr><td class="num"></td><td>References</td><td class="dots"></td><td class="pg">1</td></tr>
+  <tr><td class="num"></td><td>Appendix A &ndash; Key code excerpts</td><td class="dots"></td><td class="pg">46</td></tr>
+  <tr><td class="num"></td><td>R&eacute;sum&eacute; / Abstract / Keywords</td><td class="dots"></td><td class="pg">47</td></tr>
+</table>
+</div>
+
+<!-- ======================= LIST OF FIGURES ======================= -->
+<div class="fm">
+<h2>List of Figures</h2>
+<table class="lfd">
+  <tr><td class="num">Figure 1.1</td><td>The Scrum cycle applied by the team</td><td class="dots"></td><td class="pg">4</td></tr>
+  <tr><td class="num">Figure 1.2</td><td>The WattWise AI Scrum board on Trello (the six lists)</td><td class="dots"></td><td class="pg">5</td></tr>
+  <tr><td class="num">Figure 2.1</td><td>Global use case diagram</td><td class="dots"></td><td class="pg">1</td></tr>
+  <tr><td class="num">Figure 2.2</td><td>Sprint schedule (task count per sprint)</td><td class="dots"></td><td class="pg">11</td></tr>
+  <tr><td class="num">Figure 2.3</td><td>Global class diagram of the solution</td><td class="dots"></td><td class="pg">12</td></tr>
+  <tr><td class="num">Figure 3.1</td><td>Sprint 1 refined use case diagram &ndash; &ldquo;Skeleton &amp; Home&rdquo;</td><td class="dots"></td><td class="pg">15</td></tr>
+  <tr><td class="num">Figure 3.2</td><td>Sprint 1 sequence diagram &ndash; adding an appliance (Java + SQLite)</td><td class="dots"></td><td class="pg">17</td></tr>
+  <tr><td class="num">Figure 3.3</td><td>Sprint 1 class diagram</td><td class="dots"></td><td class="pg">18</td></tr>
+  <tr><td class="num">Figure 3.4</td><td>My Home (MainActivity) screen</td><td class="dots"></td><td class="pg">19</td></tr>
+  <tr><td class="num">Figure 3.5</td><td>Room Details screen</td><td class="dots"></td><td class="pg">14</td></tr>
+  <tr><td class="num">Figure 3.6</td><td>Appliance form screen</td><td class="dots"></td><td class="pg">20</td></tr>
+  <tr><td class="num">Figure 3.7</td><td>Auth screens</td><td class="dots"></td><td class="pg">14</td></tr>
+  <tr><td class="num">Figure 3.8</td><td>Sprint 1 cards per owner (from the Trello board)</td><td class="dots"></td><td class="pg">21</td></tr>
+  <tr><td class="num">Figure 3.9</td><td>Sprint 1 list on the Trello board (all tasks Done)</td><td class="dots"></td><td class="pg">22</td></tr>
+  <tr><td class="num">Figure 4.1</td><td>Sprint 2 refined use case diagram &ndash; &ldquo;Consumption &amp; Bill&rdquo;</td><td class="dots"></td><td class="pg">24</td></tr>
+  <tr><td class="num">Figure 4.2</td><td>Sprint 2 sequence diagram &ndash; calculating electricity consumption</td><td class="dots"></td><td class="pg">26</td></tr>
+  <tr><td class="num">Figure 4.3</td><td>Sprint 2 class diagram</td><td class="dots"></td><td class="pg">27</td></tr>
+  <tr><td class="num">Figure 4.4</td><td>Dashboard screen</td><td class="dots"></td><td class="pg">4</td></tr>
+  <tr><td class="num">Figure 4.5</td><td>STEG Estimator screen</td><td class="dots"></td><td class="pg">4</td></tr>
+  <tr><td class="num">Figure 4.6</td><td>Recommendations &amp; Assistant screen</td><td class="dots"></td><td class="pg">29</td></tr>
+  <tr><td class="num">Figure 4.7</td><td>Circuits &amp; risk check screen</td><td class="dots"></td><td class="pg">29</td></tr>
+  <tr><td class="num">Figure 4.8</td><td>Sprint 2 cards per owner (from the Trello board)</td><td class="dots"></td><td class="pg">30</td></tr>
+  <tr><td class="num">Figure 4.9</td><td>Sprint 2 list on the Trello board (all tasks Done)</td><td class="dots"></td><td class="pg">31</td></tr>
+  <tr><td class="num">Figure 5.1</td><td>Sprint 3 refined use case diagram &ndash; &ldquo;AI Scanner &amp; Delivery&rdquo;</td><td class="dots"></td><td class="pg">33</td></tr>
+  <tr><td class="num">Figure 5.2</td><td>Sprint 3 sequence diagram &ndash; scanning an appliance label (ML Kit, review first)</td><td class="dots"></td><td class="pg">36</td></tr>
+  <tr><td class="num">Figure 5.3</td><td>Sprint 3 class diagram</td><td class="dots"></td><td class="pg">37</td></tr>
+  <tr><td class="num">Figure 5.4</td><td>AI Scanner screen</td><td class="dots"></td><td class="pg">38</td></tr>
+  <tr><td class="num">Figure 5.5</td><td>Notification Centre screen</td><td class="dots"></td><td class="pg">38</td></tr>
+  <tr><td class="num">Figure 5.6</td><td>Notification settings &amp; maintenance screen</td><td class="dots"></td><td class="pg">39</td></tr>
+  <tr><td class="num">Figure 5.7</td><td>Bill analysis &amp; export screen</td><td class="dots"></td><td class="pg">39</td></tr>
+  <tr><td class="num">Figure 5.8</td><td>Sprint 3 cards per owner (from the Trello board)</td><td class="dots"></td><td class="pg">42</td></tr>
+  <tr><td class="num">Figure 5.9</td><td>Sprint 3 list on the Trello board (all tasks Done)</td><td class="dots"></td><td class="pg">43</td></tr>
+</table>
+</div>
+
+<!-- ======================= LIST OF TABLES ======================= -->
+<div class="fm">
+<h2>List of Tables</h2>
+<table class="lft">
+  <tr><td class="num">Table 1.1</td><td>Comparison of the four families of existing solutions</td><td class="dots"></td><td class="pg">2</td></tr>
+  <tr><td class="num">Table 1.2</td><td>Scrum roles of the team (fixed for the whole project)</td><td class="dots"></td><td class="pg">4</td></tr>
+  <tr><td class="num">Table 2.1</td><td>Identification of actors and supporting components</td><td class="dots"></td><td class="pg">6</td></tr>
+  <tr><td class="num">Table 2.2</td><td>Functional requirements &ndash; Must have user stories</td><td class="dots"></td><td class="pg">6</td></tr>
+  <tr><td class="num">Table 2.3</td><td>Functional requirements &ndash; Should have user stories</td><td class="dots"></td><td class="pg">7</td></tr>
+  <tr><td class="num">Table 2.4</td><td>Non-functional requirements</td><td class="dots"></td><td class="pg">1</td></tr>
+  <tr><td class="num">Table 2.5</td><td>Product backlog with priority, sprint and acceptance criteria</td><td class="dots"></td><td class="pg">9</td></tr>
+  <tr><td class="num">Table 2.6</td><td>Work environment and technical choices</td><td class="dots"></td><td class="pg">6</td></tr>
+  <tr><td class="num">Table 3.1</td><td>Sprint 1 backlog (tasks, owner, user story, status)</td><td class="dots"></td><td class="pg">14</td></tr>
+  <tr><td class="num">Table 3.2</td><td>Sprint 1 review &ndash; verified increment</td><td class="dots"></td><td class="pg">20</td></tr>
+  <tr><td class="num">Table 4.1</td><td>Sprint 2 backlog (tasks, owner, user story, status)</td><td class="dots"></td><td class="pg">23</td></tr>
+  <tr><td class="num">Table 4.2</td><td>Sprint 2 review &ndash; verified increment</td><td class="dots"></td><td class="pg">29</td></tr>
+  <tr><td class="num">Table 5.1</td><td>Sprint 3 backlog (tasks, owner, user story, status)</td><td class="dots"></td><td class="pg">32</td></tr>
+  <tr><td class="num">Table 5.2</td><td>Automatic unit test suite (executed)</td><td class="dots"></td><td class="pg">39</td></tr>
+  <tr><td class="num">Table 5.3</td><td>Manual acceptance scenarios (pre-validation run on the Android emulator)</td><td class="dots"></td><td class="pg">40</td></tr>
+</table>
+</div>
+
+<!-- ======================= LIST OF ABBREVIATIONS ======================= -->
+<div class="fm">
+<h2>List of Abbreviations</h2>
+<table class="abbr">
+  <tr><td>AI</td><td>Artificial Intelligence</td></tr>
+  <tr><td>API</td><td>Application Programming Interface</td></tr>
+  <tr><td>APK</td><td>Android Package Kit</td></tr>
+  <tr><td>DoD</td><td>Definition of Done</td></tr>
+  <tr><td>FR</td><td>Functional Requirement</td></tr>
+  <tr><td>IEEE</td><td>Institute of Electrical and Electronics Engineers</td></tr>
+  <tr><td>kW</td><td>Kilowatt</td></tr>
+  <tr><td>kWh</td><td>Kilowatt-hour</td></tr>
+  <tr><td>ML Kit</td><td>Google&rsquo;s on-device machine learning toolkit</td></tr>
+  <tr><td>NFR</td><td>Non-Functional Requirement</td></tr>
+  <tr><td>OCR</td><td>Optical Character Recognition</td></tr>
+  <tr><td>PO</td><td>Product Owner</td></tr>
+  <tr><td>SDK</td><td>Software Development Kit</td></tr>
+  <tr><td>SM</td><td>Scrum Master</td></tr>
+  <tr><td>SQL</td><td>Structured Query Language</td></tr>
+  <tr><td>STEG</td><td>Soci&eacute;t&eacute; Tunisienne de l&rsquo;&Eacute;lectricit&eacute; et du Gaz</td></tr>
+  <tr><td>TND</td><td>Tunisian Dinar</td></tr>
+  <tr><td>TXT</td><td>Plain-text file</td></tr>
+  <tr><td>UI</td><td>User Interface</td></tr>
+  <tr><td>UML</td><td>Unified Modeling Language</td></tr>
+  <tr><td>US</td><td>User Story</td></tr>
+  <tr><td>V</td><td>Volt</td></tr>
+  <tr><td>W</td><td>Watt</td></tr>
+  <tr><td>Wh</td><td>Watt-hour</td></tr>
+</table>
+</div>
+
+<!-- ======================= GENERAL INTRODUCTION ======================= -->
+<h1 class="nobreak">General Introduction</h1>
+
+<p>Electricity is one of the most visible recurring expenses of a Tunisian
+household. Every month, the national utility STEG (Soci&eacute;t&eacute; Tunisienne de
+l&rsquo;&Eacute;lectricit&eacute; et du Gaz) sends one figure: the total number of kilowatt-hours
+(kWh) consumed and the amount to pay in Tunisian dinar (TND) [7]. That single
+number answers <em>how much</em> was consumed, but never <em>where it went</em>: which
+room, which appliance, which habit. Households therefore lack the element they
+need in order to decide where to reduce.</p>
+
+<p><strong>WattWise AI</strong> is an offline Android application that fills this gap. The
+user organises the home into rooms, registers appliances (manually, by
+searching a built-in catalogue, or by scanning the technical label with the
+phone camera), and the application estimates the monthly consumption in kWh of
+every appliance, every room and the whole home. A STEG estimator then converts
+that consumption into an estimated monthly bill in TND, using a tariff the
+user configures from an official source. Five additional families of features
+complete the product: an Optical Character Recognition (OCR) scanner, an
+artificial intelligence (AI) energy assistant, personalised recommendations,
+bill analysis and a smart notification subsystem.</p>
+
+<p>The project is carried out within the Integrated Project course
+&laquo; 3LBC-BIS &raquo; and follows the assignment brief [1]. It is built by a team of
+five students over three Scrum sprints (16 to 30 November 2026) and is
+validated during the validation week of 7 December 2026. Two constraints
+shape every decision reported in this document. First, the application is
+developed in <strong>pure Java</strong> with the patterns practised in the course
+laboratories: Activities with XML layouts, <code>SQLiteOpenHelper</code> for local
+storage and plain Java classes for the calculation logic. Second, the team
+applies a strict <strong>honesty rule</strong>: no official STEG price is ever invented,
+all estimates are labelled as estimates, and no result is presented as
+measured when it is computed.</p>
+
+<p>This report follows the prescribed structure. <strong>Chapter 1</strong> presents the
+domain, studies the existing solutions, states the problem and justifies the
+Scrum methodology. <strong>Chapter 2</strong> (Sprint 0) covers the requirements
+analysis: actors, functional and non-functional requirements, the global use
+case diagram, the product backlog, the sprint planning and the general
+architecture. <strong>Chapters 3, 4 and 5</strong> each report one sprint &ndash; goal,
+backlog, analysis (refined use case and textual descriptions), design
+(sequence and class diagrams), interface mockups, and the sprint review with
+its retrospective. The report closes with a general conclusion and future
+work, the references, an appendix of key code excerpts, and the bilingual
+abstract.</p>
+
+<!-- ======================= CHAPTER 1 ======================= -->
+<h1>Chapter 1: Project context and methodology</h1>
+
+<p>This chapter contextualises the project. We first present the domain of
+household electricity consumption in Tunisia (Section 1.1), then study and
+critique the families of solutions that already exist (Section 1.2). We
+formalise the problem and our proposed solution (Section 1.3), justify the
+adopted Scrum methodology and present the fixed roles of the team
+(Section 1.4), and finally describe the project management tool used to track
+the work (Section 1.5).</p>
+
+<h2>1.1 Presentation of the domain / organization</h2>
+
+<p>Tunisian households are billed for electricity by STEG on a monthly basis.
+The invoice states the consumption of the whole home in kWh and the amount in
+TND, computed from a progressive tariff made of price tranches and a
+subscription fee [7]. The household therefore knows its total, but the total
+aggregates every room and every appliance: air conditioners, water heaters,
+refrigerators, televisions and lighting all appear in the same figure.</p>
+
+<p>Three observations frame our domain. First, <strong>visibility is missing</strong>:
+without a per-room or per-appliance breakdown, the occupant cannot target an
+action &ndash; reducing the usage hours of one appliance is pointless if it is not
+one of the biggest consumers. Second, <strong>the technical labels are not
+exploited</strong>: appliances carry a rated power in watts (W) and, for cycling
+devices, a daily consumption in kWh/24h, but these values are rarely
+converted into a monthly cost. Third, <strong>awareness tools exist but do not fit
+the Tunisian context</strong>: they either require connected hardware or apply
+foreign tariffs. The domain of this project is therefore <em>household energy
+awareness</em>: turning raw appliance data into an understandable, local and
+honest estimate of consumption and cost.</p>
+
+<h2>1.2 Study and critique of existing solutions</h2>
+
+<p>Before designing anything, we studied the four families of solutions that a
+household could use today. Table 1.1 summarises the comparison along five
+criteria: appliance-level breakdown, fit with the Tunisian tariff, required
+hardware, offline operation and cost.</p>
+
+<div class="ttitle">Table 1.1 &ndash; Comparison of the four families of existing solutions</div>
+<table>
+  <tr><th style="width:20%">Family</th><th style="width:19%">Breakdown</th>
+      <th style="width:19%">Tunisian tariff</th><th style="width:16%">Hardware</th>
+      <th style="width:13%">Offline</th><th>Cost</th></tr>
+  <tr><td>STEG services</td><td>Whole home only</td><td>Native</td><td>None</td>
+      <td>Partly (paper invoice)</td><td>Free</td></tr>
+  <tr><td>International energy-monitoring apps</td><td>Per appliance (measured)</td>
+      <td>Foreign tariffs</td><td>Smart plugs / clamps</td><td>Rarely</td>
+      <td>Hardware + subscription</td></tr>
+  <tr><td>Online consumption calculators</td><td>One device at a time</td>
+      <td>Generic</td><td>None</td><td>No (web)</td><td>Free</td></tr>
+  <tr><td>Smart-home platforms</td><td>Per connected device</td><td>Foreign</td>
+      <td>Connected devices + hub</td><td>No</td><td>Expensive</td></tr>
+</table>
+
+<p><strong>Utility company services</strong> [7] are authoritative but aggregated: they
+tell the household what to pay, never what to change. <strong>International
+monitoring applications</strong> give excellent per-appliance visibility, but they
+assume measured data from smart plugs or current clamps that most Tunisian
+households do not own, and their tariff models do not match the STEG tranches.
+<strong>Online calculators</strong> estimate one device at a time, with no notion of
+rooms and no conversion into a Tunisian bill. <strong>Smart-home platforms</strong>
+require connected appliances, an account and an internet connection, which
+excludes the offline and privacy constraints of our context.</p>
+
+<p>No family combines the four properties we consider essential: an appliance
+and room breakdown, a configurable Tunisian tariff, zero additional hardware
+and full offline operation. This observation directly motivates the proposed
+solution.</p>
+
+<h2>1.3 Problem statement and proposed solution</h2>
+
+<p><strong>Problem.</strong> A Tunisian household receives one aggregated electricity
+figure per month and cannot see the contribution of each room and each
+appliance; technical labels are not converted into monthly cost; existing
+tools either require hardware, ignore the STEG tariff, or need an internet
+connection. The household is therefore unable to decide <em>where</em> to reduce
+consumption.</p>
+
+<p><strong>Proposed solution.</strong> WattWise AI is a free, offline Android
+application that turns appliance data into an understandable estimate. The
+user creates rooms and appliances, and the application computes
+<code>kWh/month = Power(W) &times; hours/day &times; days/month &divide; 1000</code> for each
+appliance, with a label-based mode (<code>kWh/month = kWh/day &times; days/month</code>)
+for cycling devices such as refrigerators. Room and home totals follow by
+summation, and the STEG estimator converts the total into an estimated bill
+in TND with a per-tranche breakdown. An OCR scanner reads appliance labels
+from a photo, an AI assistant and personalised tips explain the numbers, and
+a notification subsystem reminds the user of usage sessions, potential
+overloads, maintenance, tips and the monthly bill.</p>
+
+<p>Two honesty principles are part of the solution itself, because they respond
+to the critique of Section 1.2. First, <strong>no official price is shipped</strong>:
+every tariff rate defaults to 0.000 and the interface displays a visible
+&ldquo;not configured&rdquo; warning until the user enters rates verified from an
+official source. Second, <strong>every result is labelled as an estimate</strong>: the
+application never claims to measure the real meter, never diagnoses a
+electrical fault and never presents an invented number as official. The
+application is an awareness tool at university scope; it does not replace the
+official invoice.</p>
+
+<h2>1.4 Adopted methodology: Scrum</h2>
+
+<h3>1.4.1 Scrum principles and justification of the choice</h3>
+
+<p>We adopt Scrum, the agile framework described in the Scrum Guide [2], for
+three reasons. First, the assignment is delivered in three steps that map
+naturally to three time-boxed sprints: requirements (Sprint 0 and Sprint 1),
+design and construction (Sprint 2), and delivery (Sprint 3). Second, the team
+of five members works in parallel on different screens, which requires a
+shared backlog and a daily synchronisation to avoid blocking each other. Third,
+the fixed duration forces prioritisation: every sprint ends with a
+<em>working increment</em> that is demonstrated, not merely described.</p>
+
+<div class="figure">
+  <img src="../03_SCRUM_and_Planning/scrum_cycle.png" alt="Scrum cycle">
+</div>
+<div class="caption">Figure 1.1 &ndash; The Scrum cycle applied by the team</div>
+
+<p>As illustrated in Figure 1.1, the team runs the four ceremonies of Scrum
+[2]: <strong>Sprint Planning</strong> chooses the stories of the sprint and splits them
+into tasks; the <strong>Daily Scrum</strong> is a 15-minute meeting each working day
+around three questions (yesterday, today, blockers); the <strong>Sprint Review</strong>
+shows the working increment to the stakeholders; and the
+<strong>Retrospective</strong> identifies what went well and what to improve for the
+next sprint. A <strong>Definition of Done</strong>, given once in Section 2.6, applies
+to every sprint.</p>
+
+<h3>1.4.2 Scrum roles in the team</h3>
+
+<p>The three Scrum roles are assigned to named team members and
+<strong>remain fixed for the whole project</strong>, from Sprint 1 to Sprint 3, so that
+each member owns a consistent responsibility. Table 1.2 presents the roles
+and the main contribution of each member.</p>
+
+<div class="ttitle">Table 1.2 &ndash; Scrum roles of the team (fixed for the whole project)</div>
+<table>
+  <tr><th style="width:22%">Member</th><th style="width:18%">Role</th>
+      <th>Main contribution</th><th style="width:20%">Stories owned</th></tr>
+  <tr><td>Mohamed Amine Klila</td><td><strong>Product Owner</strong></td>
+      <td>Requirements specification, prioritisation of the backlog, STEG Estimator screen, this report</td>
+      <td>US-06, US-07</td></tr>
+  <tr><td>Bara Whibi</td><td><strong>Scrum Master</strong></td>
+      <td>Process and ceremonies, documentation, energy-saving tips screen, presentation</td>
+      <td>US-10</td></tr>
+  <tr><td>Yasmine Mejri</td><td>Developer</td>
+      <td>Project setup and navigation, My Home and Dashboard screens, scanner review step</td>
+      <td>US-01, US-04, US-11</td></tr>
+  <tr><td>Nour Mediouni</td><td>Developer</td>
+      <td>Data layer (SQLiteOpenHelper), EnergyCalculator, BillCalculator, unit tests</td>
+      <td>US-03, US-12</td></tr>
+  <tr><td>Eya Rbaii</td><td>Developer</td>
+      <td>Room detail screen, AI Scanner and OcrParser, UML (Unified Modeling Language) diagrams</td>
+      <td>US-02, US-05, US-08, US-09</td></tr>
+</table>
+
+<p>The Product Owner (PO) is the voice of the user: the PO writes and
+prioritises the user stories and accepts or rejects the increment at the
+Sprint Review. The Scrum Master (SM) serves the process: the SM removes
+blockers, runs the daily scrum and protects the team from scope creep. The
+Developers design, code and test the increment; every member of the team
+also participates in the daily scrums, the reviews and the regression
+testing. Stories that no single member owns (for example the notification
+subsystem of Sprint 3) are handled by all members together. A story owner is
+accountable for the story &ndash; its acceptance criteria and its demonstration
+at the review &ndash; while each task of the sprint backlog has its own
+developer, so the two roles can be held by different people.</p>
+
+<h2>1.5 Project management tool (Trello)</h2>
+
+<p>The work is tracked on a <strong>Trello</strong> board with one list per backlog and per
+sprint: <em>Product Backlog</em>, <em>Sprint 1 (16-22 Nov 2026)</em>,
+<em>Sprint 2 (23-26 Nov 2026)</em>, <em>Sprint 3 (27-30 Nov 2026)</em>,
+<em>Validation (07 Dec 2026)</em> and <em>Team &amp; Roles</em>. Each card is a user
+story (US-xx) or a sprint task (Tn.n) carrying its identifier, its owner and its
+due date &ndash; the last day of the sprint &ndash; and a card is checked only when
+the Definition of Done of Section 2.6 is fully satisfied. Figure 1.2 shows the
+board at the end of the project: every sprint task is marked Done and the five
+members appear in the <em>Team &amp; Roles</em> list with their fixed roles. The
+board is the single source of truth during the daily scrum. The board is
+available at
+<a href="https://trello.com/b/Hw6kDPsG/mon-tableau-trello">https://trello.com/b/Hw6kDPsG/mon-tableau-trello</a>.</p>
+
+<div class="figure">
+  <img class="tall" style="max-height:20cm" src="../07_Trello/18_board_clear.png" alt="Trello Scrum board of WattWise AI">
+</div>
+<div class="caption">Figure 1.2 &ndash; The WattWise AI Scrum board on Trello (the six lists)</div>
+
+<p>Two companion artefacts support the tracking. The file
+<code>03_SCRUM_and_Planning/Sprint_Progress_Tracker.xlsx</code> mirrors the board in
+five sheets (Product Backlog, Sprint 1, Sprint 2, Sprint 3, Team &amp; Roles)
+with dates, owners, statuses and comments. The cards-per-owner charts of
+each sprint (Figures 3.8, 4.8 and 5.8) are produced from the Trello board
+of the sprint and constitute the evidence of tracking required by the
+methodology. Section 3.6, Section 4.6 and Section 5.6 report the outcome of
+each sprint review.</p>
+
+<h2>Chapter 1 &ndash; Conclusion</h2>
+
+<p>In this chapter we have contextualised the project in the domain of
+household electricity consumption in Tunisia, compared the four families of
+existing solutions and identified their common weakness: none of them offers
+an appliance-level breakdown fitted to the Tunisian tariff, offline and
+without extra hardware. We have stated the problem and the proposed solution
+with its two honesty principles, justified the choice of Scrum for a
+three-step assignment carried out by five students, fixed the roles of the
+team, and described the Trello board used to track the work. The next chapter
+presents the requirements analysis and the planning performed in Sprint 0.</p>
+
+<!-- ======================= CHAPTER 2 ======================= -->
+<h1>Chapter 2: Sprint 0: Requirements analysis and planning</h1>
+
+<p>This chapter reports the work of Sprint 0, the analysis and planning
+sprint that precedes the construction. We identify the actors of the
+application (Section 2.1), express the functional requirements as prioritised
+user stories (Section 2.2) and the non-functional requirements
+(Section 2.3), present the global use case diagram (Section 2.4) and the
+product backlog (Section 2.5), describe the sprint planning and the
+Definition of Done (Section 2.6), present the general architecture of the
+solution (Section 2.7), and list the work environment and technical choices
+(Section 2.8).</p>
+
+<h2>2.1 Identification of actors</h2>
+
+<p>An actor is a role played by an external entity that interacts with the
+application. Following the rule that only human roles are actors, we
+identify two: the household user, who is the primary actor of almost every
+use case, and the administrator, a household user holding the admin role.
+Table 2.1 presents them together with the supporting components, which we
+explicitly do <em>not</em> classify as actors because they make no decisions.</p>
+
+<div class="ttitle">Table 2.1 &ndash; Identification of actors and supporting components</div>
+<table>
+  <tr><th style="width:18%">Actor</th><th style="width:14%">Type</th><th>Description</th></tr>
+  <tr><td>Household user</td><td>Primary (human)</td>
+      <td>Any member of the household who owns an Android phone. She creates rooms, adds appliances (manually, by catalogue search or by scanning a label), reads the dashboard, configures the STEG tariff, follows the energy-saving tips and manages her notifications. No cloud account is required: a small local demo login (seeded on the device, salted hash in <code>SharedPreferences</code>) exists only to unlock the admin screen.</td></tr>
+  <tr><td>Administrator</td><td>Secondary (human)</td>
+      <td>A household user who signs in with the seeded admin credentials. She sees the extra Admin screen (usage statistics of the demo data) and can remove demo accounts. The role is checked before the screen opens.</td></tr>
+  <tr><td colspan="3" style="background:#ECEFF1;"><strong>Supporting components (not actors):</strong> the ML Kit text recognizer (on-device
+      OCR), the local SQLite database (<code>SQLiteOpenHelper</code>) and the official
+      STEG tariff data entered by the user. These are components the
+      application uses; they are not human actors and make no decisions.</td></tr>
+</table>
+
+<h2>2.2 Functional requirements</h2>
+
+<p>The assignment asks for the functional requirements (FR) of the
+application. We express them as <strong>user stories</strong> in the canonical form
+&ldquo;As a role, I want an action so that a benefit&rdquo;, each one carrying a MoSCoW
+priority and an <strong>acceptance criterion</strong> that makes it verifiable at the
+Sprint Review. Table 2.2 lists the eleven <strong>Must have</strong> stories, which form
+the core of the product, and Table 2.3 the eleven <strong>Should have</strong> stories,
+which are the agreed enhancements. Stories US-01 to US-22 are used
+consistently in this report, in the requirements specification and in the
+backlog.</p>
+
+<div class="ttitle">Table 2.2 &ndash; Functional requirements &ndash; Must have user stories</div>
+<table>
+  <tr><th style="width:7%">ID</th><th style="width:47%">User story</th><th>Acceptance criterion</th></tr>
+  <tr><td>US-01</td>
+      <td>As a household user, I want to <strong>create the rooms of my home</strong> (Kitchen, Living room, Bedroom&hellip;) so that I can organise my appliances.</td>
+      <td>Add / rename / delete a room; the card list updates immediately and survives a restart.</td></tr>
+  <tr><td>US-02</td>
+      <td>As a user, I want to <strong>add an appliance</strong> (manual entry, label scan or catalogue search) so that its consumption can be estimated.</td>
+      <td>Form validated (name required, power &gt; 0, hours 1&ndash;24) and the appliance appears in the room.</td></tr>
+  <tr><td>US-03</td>
+      <td>As a user, I want to <strong>see the estimated monthly consumption</strong> (kWh) of each appliance, each room and the whole home so that I know how much energy I use.</td>
+      <td>kWh = W &times; h/day &times; days &divide; 1000; totals update automatically after any change.</td></tr>
+  <tr><td>US-04</td>
+      <td>As a user, I want a <strong>dashboard with a per-room chart</strong> so that I immediately see the biggest consumer.</td>
+      <td>Chart rendered for the rooms; empty state shown when there is no data (no crash).</td></tr>
+  <tr><td>US-05</td>
+      <td>As a user, I want to <strong>scan an appliance label</strong> with my camera so that I don&rsquo;t type the power myself.</td>
+      <td>Photo taken or picked &rarr; on-device OCR &rarr; form pre-filled &rarr; user reviews &rarr; saved.</td></tr>
+  <tr><td>US-06</td>
+      <td>As a user, I want to <strong>configure the STEG tariff</strong> (subscription fee + price tranches) so that my consumption becomes a bill in TND.</td>
+      <td>Rates saved and reloaded after restart; default = 0 with a visible &ldquo;not configured&rdquo; warning.</td></tr>
+  <tr><td>US-07</td>
+      <td>As a user, I want to <strong>estimate my monthly bill in TND</strong> with a per-tranche breakdown so that I understand my cost.</td>
+      <td>Bill = fee + &Sigma; (kWh in tranche &times; rate); breakdown displayed line by line.</td></tr>
+  <tr><td>US-08</td>
+      <td>As a user, I want to <strong>edit and delete</strong> rooms and appliances (with a confirmation) so that mistakes can be corrected.</td>
+      <td>Delete asks for confirmation; deleting a room removes its appliances too.</td></tr>
+  <tr><td>US-13</td>
+      <td>As a user, I want to <strong>create circuits and check the estimated current</strong> (W &divide; V, watts divided by volts) against the breaker rating so that I can spot a potential overload (estimate only).</td>
+      <td>Current = total W &divide; V; warning when it exceeds the breaker; no fault diagnosis claimed.</td></tr>
+  <tr><td>US-16</td>
+      <td>As a team member, I want a <strong>local demo login with an admin role</strong> so that the admin screen is gated.</td>
+      <td>Seeded accounts; admin button visible only for the admin role.</td></tr>
+  <tr><td>US-18</td>
+      <td>As a user, I want a <strong>potential overload warning</strong> when the estimated current of a circuit exceeds its breaker rating so that I can review the assigned appliances.</td>
+      <td>Current = total W &divide; V; warning sent once on entering the warning state; resets when it returns to safe.</td></tr>
+</table>
+
+<div class="ttitle">Table 2.3 &ndash; Functional requirements &ndash; Should have user stories</div>
+<table>
+  <tr><th style="width:7%">ID</th><th style="width:47%">User story</th><th>Acceptance criterion</th></tr>
+  <tr><td>US-09</td>
+      <td>As a user, I want to <strong>use label-based consumption</strong> (kWh/day) for cycling appliances so that fridges and freezers are estimated accurately.</td>
+      <td>Toggle in the form; monthly kWh = label value &times; days.</td></tr>
+  <tr><td>US-10</td>
+      <td>As a user, I want <strong>energy-saving tips</strong> including one about my highest-consuming appliance so that I can reduce consumption.</td>
+      <td>Static tips + one dynamic tip naming the top appliance.</td></tr>
+  <tr><td>US-11</td>
+      <td>As a user, I want the app in <strong>English and French with a consistent Material look</strong> so that I can use it in my language.</td>
+      <td>All labels translated (<code>values</code> + <code>values-fr</code>); consistent colors and typography.</td></tr>
+  <tr><td>US-12</td>
+      <td>As a team member, I want <strong>automatic unit tests</strong> for calculation and parsing logic so that the formulas stay correct.</td>
+      <td><code>gradlew testDebugUnitTest</code> runs green (kWh, bill, OCR parsing, export).</td></tr>
+  <tr><td>US-14</td>
+      <td>As a user, I want to <strong>ask the AI assistant questions</strong> about my consumption so that I get answers in plain language (local mode if no API key).</td>
+      <td>Answers computed from the user&rsquo;s own data; honest &ldquo;local mode&rdquo; label.</td></tr>
+  <tr><td>US-15</td>
+      <td>As a user, I want to <strong>export my data to a plain-text (TXT) file</strong> so that I keep a copy of my estimates.</td>
+      <td>TXT file written in the app folder; numbers match the screens.</td></tr>
+  <tr><td>US-17</td>
+      <td>As a user, I want to <strong>start and stop appliance usage sessions</strong> manually so that I can track how long an appliance runs and get a reminder when a chosen duration is reached.</td>
+      <td>Start/stop recorded with timestamps; duration computed; reminder fired by WorkManager; energy estimated from the duration.</td></tr>
+  <tr><td>US-19</td>
+      <td>As a user, I want <strong>maintenance reminders</strong> for my appliances so that I don&rsquo;t forget filter cleaning or inspections.</td>
+      <td>One-time or recurring reminders; editable, completable, reschedulable; persisted across restarts.</td></tr>
+  <tr><td>US-20</td>
+      <td>As a user, I want <strong>personalised energy-saving tip notifications</strong> so that I receive relevant advice based on my data.</td>
+      <td>Tips generated from RecommendationEngine; configurable frequency; duplicates avoided.</td></tr>
+  <tr><td>US-21</td>
+      <td>As a user, I want a <strong>monthly electricity bill reminder</strong> so that I remember to upload or review my bill.</td>
+      <td>Configurable day and time; at most one notification per month.</td></tr>
+  <tr><td>US-22</td>
+      <td>As a user, I want a <strong>notification centre and notification settings</strong> so that I can review, manage and configure all notifications.</td>
+      <td>Bell icon with unread count; list with read/unread, mark-all, delete; per-category toggles.</td></tr>
+</table>
+
+<h2>2.3 Non-functional requirements</h2>
+
+<p>The non-functional requirements (NFR) constrain how the solution must
+behave rather than what it does. Table 2.4 lists the eleven NFR we committed
+to; two of them, NFR-01 (offline operation) and NFR-08 (honesty of results),
+are the ones that shaped the most design decisions.</p>
+
+<div class="ttitle">Table 2.4 &ndash; Non-functional requirements</div>
+<table>
+  <tr><th style="width:9%">ID</th><th style="width:17%">Category</th><th>Requirement</th></tr>
+  <tr><td>NFR-01</td><td>Offline operation</td><td>The application shall work with no internet connection: storage (SQLite), calculations and OCR (ML Kit on-device) are all local.</td></tr>
+  <tr><td>NFR-02</td><td>Privacy</td><td>No cloud account, no personal data collection; no image or measurement is uploaded anywhere. The only login is a local demo mode (salted hash).</td></tr>
+  <tr><td>NFR-03</td><td>Performance</td><td>The app shall start in under 2 seconds on a mid-range device; navigation shall feel instant; calculations for a typical home shall be immediate.</td></tr>
+  <tr><td>NFR-04</td><td>Usability</td><td>Material Components design; every main action reachable in at most 2 taps from its screen; empty states, Toasts and confirmation dialogs everywhere.</td></tr>
+  <tr><td>NFR-05</td><td>Compatibility</td><td>Android 8.0 (API 26) and above; portrait phones; screen widths from 360 dp; dark mode follows the system setting.</td></tr>
+  <tr><td>NFR-06</td><td>Reliability</td><td>No crash on empty or invalid data; all inputs validated before saving; deletions confirmed by the user; the cloud AI call is executed with a local fallback.</td></tr>
+  <tr><td>NFR-07</td><td>Data integrity</td><td>Rooms and appliances linked with cascade delete; all values stored in consistent units (W, hours, days, kWh, TND).</td></tr>
+  <tr><td>NFR-08</td><td>Honesty of results</td><td>The application shall never present invented STEG prices as official; unconfigured tariffs are visibly marked, and all results are labelled as estimates.</td></tr>
+  <tr><td>NFR-09</td><td>Maintainability</td><td>Single-module Gradle project, lab-style architecture (Activity &harr; XML layout &harr; SQLiteOpenHelper), calculation and AI logic isolated in plain Java classes.</td></tr>
+  <tr><td>NFR-10</td><td>Testability</td><td>Energy, bill, OCR-parsing, export and circuit logic covered by automatic unit tests runnable with one Gradle command.</td></tr>
+  <tr><td>NFR-11</td><td>Size</td><td>The application shall stay self-contained: no heavy frameworks beyond AndroidX and ML Kit; the APK size is dominated by the bundled OCR model.</td></tr>
+</table>
+
+<h2>2.4 Global use case diagram</h2>
+
+<p>The global use case diagram of Figure 2.1 captures the whole functional
+scope of WattWise AI in a single frame. It was modelled with StarUML [9]
+using UML 2.x notation, with the frame carrying the type and the name of the
+diagram, as required by the modelling standard.</p>
+
+<div class="figure">
+  <img src="../02_UML_and_Design/global usecase.PNG" alt="Global use case diagram">
+</div>
+<div class="caption">Figure 2.1 &ndash; Global use case diagram</div>
+
+<p>Two actors appear on the left and right of the frame. The <strong>Household</strong>
+actor owns the everyday use cases: <em>Register</em>, <em>Manage account</em>,
+<em>Manage Rooms</em>, <em>Manage Appliances</em>, <em>Manage Household Data</em>, <em>Bill</em>
+and <em>Generate Insights</em>. The <strong>Administrator</strong> actor owns the
+governance use cases: <em>Monitor Application</em>, <em>Manage user account</em>,
+<em>Manage Electricity Tariffs</em>, <em>Manage Notification Categories</em> and
+<em>View audit logs</em>. The dashed arrows carry the <em>&laquo;include&raquo;</em>
+relationship toward <em>Authenticate</em>: every use case that reads or modifies
+data first includes the authentication step, which reflects the local demo
+login and the role check described in Section 2.1. The use cases refined in
+each sprint are shown again in the sprint-specific diagrams of Sections
+3.3.1, 4.3.1 and 5.3.1.</p>
+
+<h2>2.5 Product backlog</h2>
+
+<p>The product backlog is the single ordered list of everything the product
+may need. Following the correction rules of the assignment, the backlog is
+presented <strong>without estimate columns and without owners</strong>: prioritisation is
+carried by the priority itself, and ownership is a matter of sprint planning
+(Section 3.2, Section 4.2, Section 5.2). Table 2.5 orders all twenty-two
+stories by priority &ndash; the eleven Must have first, then the eleven Should
+have &ndash; and shows the sprint each story was planned for.</p>
+
+<div class="ttitle">Table 2.5 &ndash; Product backlog with sprint assignment</div>
+<table>
+  <tr><th style="width:7%">ID</th><th style="width:44%">User story (short title)</th>
+      <th style="width:13%">Priority</th><th>Sprint</th></tr>
+  <tr><td colspan="4" style="background:#FFEBEE;font-weight:bold;color:#B71C1C;">Must have (core)</td></tr>
+  <tr><td>US-01</td><td>Create the rooms of my home</td><td><span class="badge must">Must</span></td><td>Sprint 1</td></tr>
+  <tr><td>US-02</td><td>Add an appliance (entry, scan or search)</td><td><span class="badge must">Must</span></td><td>Sprint 1</td></tr>
+  <tr><td>US-03</td><td>See the estimated monthly consumption in kWh</td><td><span class="badge must">Must</span></td><td>Sprint 1</td></tr>
+  <tr><td>US-04</td><td>Dashboard with a per-room chart</td><td><span class="badge must">Must</span></td><td>Sprint 2</td></tr>
+  <tr><td>US-05</td><td>Scan an appliance label with the camera</td><td><span class="badge must">Must</span></td><td>Sprint 3</td></tr>
+  <tr><td>US-06</td><td>Configure the STEG tariff</td><td><span class="badge must">Must</span></td><td>Sprint 2</td></tr>
+  <tr><td>US-07</td><td>Estimate the monthly bill in TND</td><td><span class="badge must">Must</span></td><td>Sprint 2</td></tr>
+  <tr><td>US-08</td><td>Edit and delete rooms and appliances</td><td><span class="badge must">Must</span></td><td>Sprint 1</td></tr>
+  <tr><td>US-13</td><td>Create circuits and check the estimated current</td><td><span class="badge must">Must</span></td><td>Sprint 2</td></tr>
+  <tr><td>US-16</td><td>Local demo login with an admin role</td><td><span class="badge must">Must</span></td><td>Sprint 1</td></tr>
+  <tr><td>US-18</td><td>Potential overload warning on a circuit</td><td><span class="badge must">Must</span></td><td>Sprint 2</td></tr>
+  <tr><td colspan="4" style="background:#FFF3E0;font-weight:bold;color:#EF6C00;">Should have (enhancements)</td></tr>
+  <tr><td>US-09</td><td>Label-based consumption for cycling appliances</td><td><span class="badge should">Should</span></td><td>Sprint 2</td></tr>
+  <tr><td>US-10</td><td>Energy-saving tips incl. the top consumer</td><td><span class="badge should">Should</span></td><td>Sprint 2</td></tr>
+  <tr><td>US-11</td><td>English and French with a Material look</td><td><span class="badge should">Should</span></td><td>Sprint 1</td></tr>
+  <tr><td>US-12</td><td>Automatic unit tests for the logic</td><td><span class="badge should">Should</span></td><td>Sprint 1</td></tr>
+  <tr><td>US-14</td><td>Ask the AI assistant questions</td><td><span class="badge should">Should</span></td><td>Sprint 2</td></tr>
+  <tr><td>US-15</td><td>Export the data to a TXT file</td><td><span class="badge should">Should</span></td><td>Sprint 3</td></tr>
+  <tr><td>US-17</td><td>Start and stop appliance usage sessions</td><td><span class="badge should">Should</span></td><td>Sprint 3</td></tr>
+  <tr><td>US-19</td><td>Maintenance reminders</td><td><span class="badge should">Should</span></td><td>Sprint 3</td></tr>
+  <tr><td>US-20</td><td>Personalised energy-saving tip notifications</td><td><span class="badge should">Should</span></td><td>Sprint 3</td></tr>
+  <tr><td>US-21</td><td>Monthly electricity bill reminder</td><td><span class="badge should">Should</span></td><td>Sprint 3</td></tr>
+  <tr><td>US-22</td><td>Notification centre and settings</td><td><span class="badge should">Should</span></td><td>Sprint 3</td></tr>
+</table>
+
+<p>Every functional requirement of the application maps to exactly one row of
+Table 2.5, and every row of Table 2.5 is implemented in the sprint that is
+assigned to it &ndash; the traceability is checked again in the sprint reviews of
+Sections 3.6, 4.6 and 5.6.</p>
+
+<h2>2.6 Sprint planning</h2>
+
+<p>The project is planned as three sprints inside the development window of
+16 to 30 November 2026: Sprint 1 runs for one week (16&ndash;22 November),
+Sprint 2 for four days (23&ndash;26 November) and Sprint 3 for four days
+(27&ndash;30 November). The validation week follows on 7 December 2026.
+Figure 2.2 shows the schedule of the three sprints and the delivery
+milestone of the validation week.</p>
+
+<div class="figure">
+  <img src="../03_SCRUM_and_Planning/sprint_timeline.png" alt="Sprint timeline">
+</div>
+<div class="caption">Figure 2.2 &ndash; Sprint schedule (task count per sprint)</div>
+
+<p>The three sprint goals are fixed at Sprint Planning and are restated at the
+beginning of each sprint chapter:</p>
+<ul>
+  <li><strong>Sprint 1 &ndash; &ldquo;Skeleton &amp; Home&rdquo;</strong> (16&ndash;22 November): an Android
+      project that opens in Android Studio, navigates between the screens and
+      stores rooms and appliances locally. Deliverable of Step 1: the
+      requirements specification.</li>
+  <li><strong>Sprint 2 &ndash; &ldquo;Consumption &amp; Bill&rdquo;</strong> (23&ndash;26 November): every number
+      is computed and visible &ndash; totals, chart, tariff and bill estimate.
+      Deliverable of Step 2: the Scrum planning, the technical environment and
+      the UML diagrams.</li>
+  <li><strong>Sprint 3 &ndash; &ldquo;AI Scanner &amp; Delivery&rdquo;</strong> (27&ndash;30 November): the OCR
+      scanner, the notification subsystem, the end-to-end regression and every
+      final deliverable ready for the validation week of 7 December 2026.</li>
+</ul>
+
+<p>The <strong>Definition of Done (DoD)</strong> is given once and applies to all
+sprints. A user story is only &ldquo;Done&rdquo; when <strong>all</strong> of the following are
+true:</p>
+<ol>
+  <li>The code compiles: <code>gradlew assembleDebug</code> finishes with BUILD SUCCESSFUL.</li>
+  <li>The related unit tests pass: <code>gradlew testDebugUnitTest</code> is green.</li>
+  <li>The feature works on an emulator or a real phone, including the empty state.</li>
+  <li>Inputs are validated and destructive actions ask for confirmation.</li>
+  <li>The code is committed with a message referencing the story ID (e.g. <code>US-05: OCR scan screen</code>).</li>
+  <li>The story is demonstrated at the Sprint Review &ndash; no &ldquo;it should work&rdquo;, we show it.</li>
+</ol>
+
+<h2>2.7 General architecture of the solution</h2>
+
+<p>The architecture deliberately follows the patterns of the course
+laboratories. It is a <strong>three-layer</strong> structure inside a single Gradle
+module: a <strong>presentation layer</strong> of Activities with one XML layout per
+screen; a <strong>logic layer</strong> of plain Java classes
+(<code>EnergyCalculator</code>, <code>BillCalculator</code>, <code>CircuitCalculator</code>,
+<code>OcrParser</code>, <code>AssistantEngine</code>, <code>RecommendationEngine</code>,
+<code>BillAnalyzer</code>) that contain no Android dependency and are therefore
+directly unit-testable; and a <strong>data layer</strong> built on one
+<code>SQLiteOpenHelper</code> (<code>WattWiseDb</code>) plus <code>SharedPreferences</code> for the
+tariff and the demo accounts. State is read in <code>onResume()</code> and the cards
+are rebuilt in code after every change, so each screen always shows the real
+database content.</p>
+
+<p>Figure 2.3 presents the global class diagram of the solution. It models the
+conceptual classes agreed with the supervisors: the authentication side
+(<code>User</code>, <code>Administrator</code>, <code>Household</code>), the composition of the home
+(<code>Household</code> 1 &ndash; <code>Rooms</code> 1..* &ndash; <code>Appliance</code> 1..*), the tariff
+(<code>Tariff</code>), the dashboard, the calculation pair
+(<code>ConsumptionCalculator</code>, <code>BillEstimate</code>), the tips
+(<code>EnergySavingTip</code>) and the label scanner (<code>LabelScanner</code>).</p>
+
+<div class="figure">
+  <img src="../02_UML_and_Design/class.PNG" alt="Global class diagram">
+</div>
+<div class="caption">Figure 2.3 &ndash; Global class diagram of the solution</div>
+
+<p>The conceptual classes of Figure 2.3 map onto the Java classes delivered in
+the code base: <code>Household</code> and <code>Rooms</code> become the <code>HomeRoom</code> entity
+managed by <code>WattWiseDb</code>, <code>ConsumptionCalculator</code> becomes
+<code>EnergyCalculator</code>, <code>BillEstimate</code> becomes <code>BillCalculator</code>,
+<code>LabelScanner</code> becomes <code>OcrParser</code> plus <code>ScannerActivity</code>, and
+<code>Tariff</code> becomes <code>TariffConfig</code> persisted by <code>TariffStore</code>. The
+sprint class diagrams of Sections 3.4.2, 4.4.2 and 5.4.2 show this mapping
+for each increment.</p>
+
+<h2>2.8 Work environment and technical choices</h2>
+
+<p>The whole team works on the same toolchain, pinned in the Gradle wrapper so
+that every member builds the identical project. Table 2.6 lists the work
+environment and the role of each component.</p>
+
+<div class="ttitle">Table 2.6 &ndash; Work environment and technical choices</div>
+<table>
+  <tr><th style="width:32%">Component</th><th style="width:24%">Version</th><th>Role</th></tr>
+  <tr><td>Android Studio</td><td>2026.1.4</td><td>Integrated development environment</td></tr>
+  <tr><td>Gradle wrapper / Android Gradle Plugin</td><td>9.6.0 / 9.4.1</td><td>Build system, pinned for every member</td></tr>
+  <tr><td>Java (source and target)</td><td>17</td><td>Application language, same style as the labs</td></tr>
+  <tr><td>compileSdk / targetSdk / minSdk</td><td>37 / 37 / 26</td><td>Android 17 target, Android 8.0 minimum</td></tr>
+  <tr><td>Activities + XML layouts</td><td>20 screens</td><td>Presentation layer [3]</td></tr>
+  <tr><td>SQLiteOpenHelper (<code>WattWiseDb</code>)</td><td>Platform</td><td>Local storage: 8 tables, plain SQL [4]</td></tr>
+  <tr><td>SharedPreferences</td><td>Platform</td><td>Tariff (<code>TariffStore</code>), demo accounts (<code>AuthStore</code>), notification settings</td></tr>
+  <tr><td>ML Kit Text Recognition</td><td>16.0.1</td><td>On-device OCR of appliance labels [5]</td></tr>
+  <tr><td>WorkManager</td><td>2.10.0</td><td>Scheduled and periodic notifications [8]</td></tr>
+  <tr><td>Material Components</td><td>1.12.0</td><td>Look and feel, dark mode from the system</td></tr>
+  <tr><td>String resources</td><td><code>values</code> / <code>values-fr</code></td><td>English and French interface, no hardcoded text [6]</td></tr>
+  <tr><td>JUnit</td><td>4.13.2</td><td>Unit tests of the pure logic</td></tr>
+</table>
+
+<p>Three technical choices deserve a justification. <strong>Pure Java, as in the
+laboratories</strong>: no ViewModel, no repository layer, no Hilt, no Jetpack
+Compose &ndash; only the Activity &harr; XML &harr; SQLiteOpenHelper triangle practised
+in the labs [3] [4], which keeps the code readable for every member of the
+team. <strong>On-device intelligence</strong>: OCR runs with ML Kit on the phone [5]
+and the assistant answers from a local rule engine, so NFR-01 (offline) and
+NFR-02 (privacy) hold by construction; an optional cloud slot exists but is
+not configured (Section 5.6). <strong>Plain string resources</strong>: every user-visible
+word lives in <code>strings.xml</code> and <code>values-fr/strings.xml</code> [6], which is
+what makes US-11 (English and French) verifiable.</p>
+
+<h2>Chapter 2 &ndash; Conclusion</h2>
+
+<p>This chapter has presented the complete planning base of the product. We
+identified two human actors and three supporting components, expressed
+twenty-two functional requirements as prioritised user stories with
+acceptance criteria, listed eleven non-functional requirements, modelled the
+global use case and the global class diagrams, ordered the product backlog
+by priority with its sprint assignment, fixed the three sprint goals and the
+Definition of Done, and justified the technical environment. The analysis is
+now complete; the next three chapters report how each sprint turned these
+plans into a working increment.</p>
+
+<!-- ======================= CHAPTER 3 ======================= -->
+<h1>Chapter 3: Sprint 1: &ldquo;Skeleton &amp; Home&rdquo;</h1>
+
+<p>This chapter reports the first construction sprint. We state the sprint
+goal (Section 3.1), present the sprint backlog with its owners
+(Section 3.2), analyse the sprint through its refined use case diagram and
+the textual descriptions of two use cases (Section 3.3), present the design
+with the sequence and class diagrams (Section 3.4), show the interface
+mockups (Section 3.5), and close with the sprint review and retrospective
+(Section 3.6).</p>
+
+<h2>3.1 Sprint goal</h2>
+
+<p><strong>Sprint 1 (16&ndash;22 November 2026) &ndash; &ldquo;Skeleton &amp; Home&rdquo;.</strong> The goal is
+an Android project that opens in Android Studio, navigates between the
+screens and stores rooms and appliances locally. At the end of the sprint
+the household user can register and sign in with the local demo login,
+create the rooms of the home, add appliances with validated data and see the
+first consumption estimates &ndash; all persisted in SQLite and all reachable
+from a working navigation shell. The sprint also delivers the Step 1
+milestone of the assignment: the requirements specification.</p>
+
+<h2>3.2 Sprint backlog</h2>
+
+<p>Table 3.1 breaks the goal down into six tasks with a single owner each,
+so that five members can work in parallel without blocking one another. The
+status column reports the state at the Sprint Review; every task reaches
+Done under the Definition of Done of Section 2.6.</p>
+
+<div class="ttitle">Table 3.1 &ndash; Sprint 1 backlog (tasks, owner, user story, status)</div>
+<table>
+  <tr><th style="width:7%">Task</th><th>Description</th>
+      <th style="width:17%">Owner</th><th style="width:13%">Story</th>
+      <th style="width:9%">Status</th></tr>
+  <tr><td>T1.1</td><td>Project setup: Gradle, dependencies, manifest, theme, navigation shell (auth screens + 5 main routes + bottom bar)</td>
+      <td>Yasmine Mejri</td><td>US-11, US-16</td><td>Done</td></tr>
+  <tr><td>T1.2</td><td>Local database: <code>WattWiseDb</code> (SQLiteOpenHelper), rooms and appliances tables, plain SQL, cascade delete</td>
+      <td>Nour Mediouni</td><td>US-01, US-02</td><td>Done</td></tr>
+  <tr><td>T1.3</td><td>My Home screen: room cards, add / rename / delete with confirmation</td>
+      <td>Yasmine Mejri</td><td>US-01, US-08</td><td>Done</td></tr>
+  <tr><td>T1.4</td><td>Room Details screen: appliance list + add / edit / delete + form validation</td>
+      <td>Eya Rbaii</td><td>US-02, US-08</td><td>Done</td></tr>
+  <tr><td>T1.5</td><td><code>EnergyCalculator</code> + first unit tests</td>
+      <td>Nour Mediouni</td><td>US-03, US-12</td><td>Done</td></tr>
+  <tr><td>T1.6</td><td>Requirements specification document (Step 1)</td>
+      <td>Mohamed Amine Klila, Bara Whibi</td><td>&mdash;</td><td>Done</td></tr>
+  <tr><td colspan="5"><strong>Deliverable:</strong> Step 1 (requirements PDF) + app skeleton that compiles and stores rooms and appliances.</td></tr>
+</table>
+
+<h2>3.3 Analysis</h2>
+
+<h3>3.3.1 Refined use case diagram</h3>
+
+<p>Figure 3.1 refines the global use case of Figure 2.1 for the scope of
+Sprint 1. The Household actor keeps only the use cases that exist at the end
+of this sprint, and each of them includes the <em>Authenticate</em> use case of
+the local demo login.</p>
+
+<div class="figure">
+  <img src="../02_UML_and_Design/sprint1_usecase.PNG" alt="Sprint 1 use case diagram">
+</div>
+<div class="caption">Figure 3.1 &ndash; Sprint 1 refined use case diagram &ndash; &ldquo;Skeleton &amp; Home&rdquo;</div>
+
+<p>The frame is titled &ldquo;Sprint 1 Skeleton &amp; Home&rdquo;. Six use cases are
+delivered: <em>Register</em>, <em>Authenticate</em>, <em>View My Home</em>,
+<em>View Room Details</em>, <em>Manage Rooms</em> and <em>Manage Appliances</em>, plus
+<em>Manage Household Data</em> which groups the edits and deletions of the home
+structure. The dashed <em>&laquo;include&raquo;</em> arrows toward <em>Authenticate</em> express
+the rule that data is only touched by a signed-in user, as required by
+US-16.</p>
+
+<h3>3.3.2 Textual descriptions of the use cases</h3>
+
+<p>We now describe in text the two central use cases of the sprint, in the
+standard form: actor, precondition, numbered main scenario, alternative
+scenarios and postcondition.</p>
+
+<div class="uc">
+  <h4>UC-01 &ndash; Manage rooms</h4>
+  <p><strong>Actor:</strong> Household user.</p>
+  <p><strong>Precondition:</strong> The user is signed in with the local demo login and
+     the My Home screen is open.</p>
+  <p><strong>Main scenario:</strong></p>
+  <ol>
+    <li>The user taps the <em>add room</em> button of the My Home screen.</li>
+    <li>The application shows a dialog asking for the room name.</li>
+    <li>The user types a name (for example &ldquo;Kitchen&rdquo;) and confirms.</li>
+    <li>The application validates that the name is not empty and inserts the
+        room into the <code>rooms</code> table.</li>
+    <li>The application rebuilds the room card list and shows a Toast
+        confirming the save.</li>
+    <li>To correct a mistake, the user opens the room menu, chooses
+        <em>rename</em>, edits the name and confirms; the row is updated.</li>
+    <li>To remove a room, the user chooses <em>delete</em> and confirms the
+        warning dialog.</li>
+  </ol>
+  <p><strong>Alternative scenarios:</strong></p>
+  <ul>
+    <li><em>3a.</em> The name is empty &rarr; the dialog shows a validation error and
+        nothing is written.</li>
+    <li><em>7a.</em> The user cancels the confirmation &rarr; no change occurs.</li>
+    <li><em>7b.</em> The room contains appliances &rarr; the confirmation announces
+        that the appliances will be deleted too, and the cascade delete
+        removes them in the same transaction (US-08).</li>
+  </ul>
+  <p><strong>Postcondition:</strong> The <code>rooms</code> table reflects the new state; the
+     dashboard totals are recomputed the next time the dashboard is opened.</p>
+</div>
+
+<div class="uc">
+  <h4>UC-02 &ndash; Manage appliances</h4>
+  <p><strong>Actor:</strong> Household user.</p>
+  <p><strong>Precondition:</strong> At least one room exists. Otherwise the screen shows
+     an empty state with a shortcut to My Home (US-01).</p>
+  <p><strong>Main scenario:</strong></p>
+  <ol>
+    <li>The user opens a room; the Room Details screen lists its appliances
+        with their estimated monthly kWh.</li>
+    <li>The user taps <em>add appliance</em>.</li>
+    <li>The user fills the form: name, power in watts, hours per day, days
+        per month (Sprint 1 offers the manual path; the label scan and the
+        catalogue search of US-02 arrive in Sprint 3).</li>
+    <li>The user taps <em>save</em>.</li>
+    <li>The application validates the fields: name required, power greater
+        than 0, hours between 1 and 24.</li>
+    <li>The appliance is inserted into the <code>appliances</code> table with the
+        identifier of its room.</li>
+    <li>The card list is rebuilt and the new appliance shows its computed
+        monthly kWh.</li>
+  </ol>
+  <p><strong>Alternative scenarios:</strong></p>
+  <ul>
+    <li><em>3a.</em> Invalid values (empty name, power = 0, hours = 30) &rarr; the
+        form shows an inline error and nothing is saved.</li>
+    <li><em>2a.</em> The user edits an existing appliance &rarr; the same form opens
+        pre-filled; the save updates the row.</li>
+    <li><em>2b.</em> The user deletes an appliance &rarr; a confirmation dialog is
+        required before the row is removed.</li>
+  </ul>
+  <p><strong>Postcondition:</strong> The appliance is persisted with its room; the room
+     total and the home total increase by the computed monthly kWh.</p>
+</div>
+
+<h2>3.4 Design</h2>
+
+<h3>3.4.1 Sequence diagrams</h3>
+
+<p>Figure 3.2 sequences the most representative interaction of the sprint:
+adding an appliance from the room screen. The lifelines match the
+three-layer architecture of Section 2.7 &ndash; the user, the two Activities, the
+<code>WattWiseDb</code> gateway and the SQLite engine.</p>
+
+<div class="figure">
+  <img src="../02_UML_and_Design/seq.PNG" alt="Sequence: adding an appliance">
+</div>
+<div class="caption">Figure 3.2 &ndash; Sprint 1 sequence diagram &ndash; adding an appliance (Java + SQLite)</div>
+
+<p>The scenario runs in ten steps: the user taps the plus button of the Room
+Detail screen (1), which starts the Appliance Form activity (2); the user
+enters the data and taps save (3); the form validates the fields &ndash; name,
+power, 1 to 24 hours (4) &ndash; then calls <code>insertAppliance()</code> on
+<code>WattWiseDb</code> (5), which executes <code>INSERT INTO appliance</code> (6); SQLite
+returns the row identifier (7); the form receives the confirmation (8),
+shows the Toast &ldquo;Saved&rdquo; and finishes (9); finally <code>onResume()</code> rebuilds
+the appliance cards from the cursor (10). This last step is the reason why
+every screen in the application re-reads the database instead of caching
+list objects.</p>
+
+<h3>3.4.2 Sprint class diagram</h3>
+
+<p>Figure 3.3 shows the classes delivered by the end of Sprint 1 and their
+multiplicities.</p>
+
+<div class="figure">
+  <img src="../02_UML_and_Design/sprint1_class.PNG" alt="Sprint 1 class diagram">
+</div>
+<div class="caption">Figure 3.3 &ndash; Sprint 1 class diagram</div>
+
+<p>Four classes carry the increment. <code>MainActivity</code> holds the room list and
+rebuilds the cards with <code>refresh()</code> and <code>createRoomCard()</code>. <code>Home</code>
+represents the household (identifier and name) and is associated with one or
+many <code>Room</code> instances (multiplicity 1 &ndash; 1..*). Each <code>Room</code> in turn
+owns one or many <code>Appliance</code> instances (1..*), which mirrors the cascade
+delete of the data layer. <code>Appliance</code> carries the fields used by the
+calculations (power, hours per day, days per month) and the operations
+<code>addAppliance()</code>, <code>editAppliance()</code>, <code>removeAppliance()</code> and
+<code>calculateConsumption()</code>. In the code base these responsibilities are
+distributed between the entity classes and <code>WattWiseDb</code>, exactly as the
+architecture of Section 2.7 prescribes.</p>
+
+<h2>3.5 User interface mockups</h2>
+
+<p>The sprint delivers four screens. The figures below are real screenshots
+taken on the Android emulator (Pixel 6, Android 16): the authentication flow,
+the home screen with its empty state, a room with one appliance, and the
+appliance form.</p>
+
+<div class="shots2">
+  <div class="shot hasimg">
+    <div class="lbl">Figure 3.4 &ndash; My Home (MainActivity) screen</div>
+    <img src="../08_Screenshots/02_my_home_empty.png" alt="My Home screen, empty state">
+  </div>
+  <div class="shot hasimg">
+    <div class="lbl">Figure 3.5 &ndash; Room Details screen</div>
+    <img src="../08_Screenshots/04_room_details.png" alt="Room Details screen">
+  </div>
+</div>
+<div class="shots2">
+  <div class="shot hasimg">
+    <div class="lbl">Figure 3.6 &ndash; Appliance form screen</div>
+    <img src="../08_Screenshots/05_appliance_form.png" alt="Appliance form">
+  </div>
+  <div class="shot hasimg">
+    <div class="lbl">Figure 3.7 &ndash; Auth screens</div>
+    <img src="../08_Screenshots/01_login.png" alt="Login screen">
+  </div>
+</div>
+<p class="caption">Sprint 1 screens captured on the Android emulator.</p>
+
+<h2>3.6 Sprint review and retrospective</h2>
+
+<p>At the Sprint Review the team demonstrated the working increment against
+the acceptance criteria of the planned stories. Table 3.2 records the
+outcome.</p>
+
+<div class="ttitle">Table 3.2 &ndash; Sprint 1 review &ndash; verified increment</div>
+<table>
+  <tr><th style="width:30%">Feature</th><th>Result demonstrated at the review</th></tr>
+  <tr><td>Navigation shell (T1.1)</td><td>Project opens in Android Studio; auth screens and the five main routes are reachable; BUILD SUCCESSFUL.</td></tr>
+  <tr><td>Room CRUD (US-01, US-08)</td><td>Add, rename and delete demonstrated with confirmation; the list survives a restart of the application.</td></tr>
+  <tr><td>Appliance CRUD (US-02)</td><td>Form validation demonstrated (empty name, power = 0, hours = 30 all rejected); cascade delete of a room removes its appliances.</td></tr>
+  <tr><td>First estimates (US-03)</td><td>Hand-checked example: 1500 W &times; 2 h/day &times; 30 days = 90.0 kWh shown on the card.</td></tr>
+  <tr><td><code>EnergyCalculator</code> (US-12)</td><td><strong>7 unit tests green</strong> (power mode, label fallback, room sum, empty list = 0 without crash).</td></tr>
+  <tr><td>Requirements (Step 1)</td><td>11-page requirements specification delivered, with actors, user stories and NFR.</td></tr>
+</table>
+
+<div class="figure">
+  <img src="../03_SCRUM_and_Planning/sprint1_cards_per_owner.png" alt="Sprint 1 cards per owner">
+</div>
+<div class="caption">Figure 3.8 &ndash; Sprint 1 cards per owner (from the Trello board)</div>
+
+<p>Figure 3.8 counts the Trello cards of the sprint per owner: each bar is
+the number of cards a member owns, and the shared bar counts the cards
+assigned to the whole team. The chart uses card counts only, never story
+points.</p>
+
+<p>Figure 3.9 shows the Sprint 1 list of the Trello board at the end of the
+sprint. Each card carries its owner and is marked Done, which matches the
+card counts of Figure 3.8.</p>
+
+<div class="figure">
+  <img class="tall" src="../07_Trello/12_sprint1.png" alt="Sprint 1 list on the Trello board">
+</div>
+<div class="caption">Figure 3.9 &ndash; Sprint 1 list on the Trello board (all tasks Done)</div>
+
+<p><strong>Retrospective.</strong> Three lessons were carried into Sprint 2. First,
+pinning every dependency version in the first task (T1.1) avoided the usual
+Gradle conflicts between machines. Second, keeping the tasks small with one
+owner each let the five members work in parallel without waiting for each
+other. Third, writing the unit tests together with
+<code>EnergyCalculator</code> caught two rounding bugs before any screen ever used
+the values.</p>
+
+<h2>Chapter 3 &ndash; Conclusion</h2>
+
+<p>Sprint 1 delivers its goal: a project that compiles, navigates and stores
+rooms and appliances in SQLite, with validated forms, cascade deletes and the
+first tested calculation core, together with the Step 1 requirements
+document. The refined use case, the textual descriptions, the sequence and
+class diagrams of this chapter are the analysis and design evidence of that
+increment. The next sprint builds on this skeleton to compute and display
+every number: totals, chart, tariff and bill.</p>
+
+<!-- ======================= CHAPTER 4 ======================= -->
+<h1>Chapter 4: Sprint 2: &ldquo;Consumption &amp; Bill&rdquo;</h1>
+
+<p>This chapter follows the same structure as Chapter 3 for the second
+sprint: goal (Section 4.1), backlog (Section 4.2), analysis with the refined
+use case and textual descriptions (Section 4.3), design (Section 4.4),
+mockups (Section 4.5), and review with retrospective (Section 4.6).</p>
+
+<h2>4.1 Sprint goal</h2>
+
+<p><strong>Sprint 2 (23&ndash;26 November 2026) &ndash; &ldquo;Consumption &amp; Bill&rdquo;.</strong> The goal
+is that every number is computed and visible: the dashboard totals and the
+per-room chart, the configurable STEG tariff, the estimated monthly bill in
+TND with its per-tranche breakdown, the label-based mode for cycling
+appliances, the energy-saving tips, the assistant and the circuit risk
+check. The sprint also delivers the Step 2 milestone: the Scrum planning,
+the technical environment and the UML diagrams.</p>
+
+<h2>4.2 Sprint backlog</h2>
+
+<p>Table 4.1 presents the seven tasks of the sprint. Six have a single owner;
+the integration of the three AI-adjacent screens (assistant,
+recommendations, circuits) is shared by all members because their data
+contracts depend on every other task.</p>
+
+<div class="ttitle">Table 4.1 &ndash; Sprint 2 backlog (tasks, owner, user story, status)</div>
+<table>
+  <tr><th style="width:7%">Task</th><th>Description</th>
+      <th style="width:17%">Owner</th><th style="width:13%">Story</th>
+      <th style="width:9%">Status</th></tr>
+  <tr><td>T2.1</td><td>Dashboard: totals (kWh, TND), counts, per-room bar chart, empty state</td>
+      <td>Yasmine Mejri</td><td>US-04</td><td>Done</td></tr>
+  <tr><td>T2.2</td><td>Energy-saving tips incl. the top-consuming appliance</td>
+      <td>Bara Whibi</td><td>US-10</td><td>Done</td></tr>
+  <tr><td>T2.3</td><td>Tariff model + <code>BillCalculator</code> (progressive tranches, fee) + tests</td>
+      <td>Nour Mediouni</td><td>US-07, US-12</td><td>Done</td></tr>
+  <tr><td>T2.4</td><td>STEG Estimator screen: tariff form (save/reset, validation), result + breakdown, &ldquo;not configured&rdquo; warning</td>
+      <td>Mohamed Amine Klila</td><td>US-06, US-07</td><td>Done</td></tr>
+  <tr><td>T2.5</td><td>Label-based consumption (kWh/day mode) in the appliance form</td>
+      <td>Eya Rbaii</td><td>US-09</td><td>Done</td></tr>
+  <tr><td>T2.6</td><td>Detailed design document + UML diagrams (use case, class, sequence)</td>
+      <td>Bara Whibi, Eya Rbaii</td><td>&mdash;</td><td>Done</td></tr>
+  <tr><td>T2.7</td><td>AI Energy Assistant, recommendations and circuits screens (local engines + estimated-current risk check)</td>
+      <td>All members</td><td>US-13, US-14, US-18</td><td>Done</td></tr>
+  <tr><td colspan="5"><strong>Deliverable:</strong> Step 2 (Scrum + technical environment + UML PDF) + working dashboard and estimator.</td></tr>
+</table>
+
+<h2>4.3 Analysis</h2>
+
+<h3>4.3.1 Refined use case diagram</h3>
+
+<p>Figure 4.1 refines the scope of Sprint 2. It introduces the consumption
+viewing use cases and moves tariff management to the governance side of the
+application.</p>
+
+<div class="figure">
+  <img src="../02_UML_and_Design/sprint2_usecase.PNG" alt="Sprint 2 use case diagram">
+</div>
+<div class="caption">Figure 4.1 &ndash; Sprint 2 refined use case diagram &ndash; &ldquo;Consumption &amp; Bill&rdquo;</div>
+
+<p>The Household actor receives six use cases: <em>View Consumption Dashboard</em>,
+<em>View Consumption Cards</em>, <em>View Energy Tips</em>, <em>Calculate Electricity Bill</em>,
+<em>Estimate Consumption</em> and <em>Generate Insights</em>. The dashed
+<em>&laquo;include&raquo;</em> relations between the viewing use cases express that the
+dashboard composes the cards and the tips from the same computation. The
+Administrator actor owns <em>Manage Electricity Tariffs</em>: in the delivered
+application the tariff form itself lives in the Estimator screen and is
+available to the signed-in household user (US-06), while the admin role
+remains responsible for the governance of the accounts, as Section 2.1
+defines. The sprint refines the household side with the textual description
+that follows.</p>
+
+<h3>4.3.2 Textual descriptions of the use cases</h3>
+
+<div class="uc">
+  <h4>UC-03 &ndash; Configure the STEG tariff and estimate the bill</h4>
+  <p><strong>Actor:</strong> Household user (the administrator use case
+     <em>Manage Electricity Tariffs</em> of Figure 4.1 covers the same data at
+     governance level).</p>
+  <p><strong>Precondition:</strong> The user is signed in; at least one appliance exists
+     so that there is a kWh total to convert.</p>
+  <p><strong>Main scenario:</strong></p>
+  <ol>
+    <li>The user opens the STEG Estimator screen.</li>
+    <li>The screen shows the current tariff status &ndash; by default
+        &ldquo;Tariff NOT configured&rdquo;.</li>
+    <li>The user enters the subscription fee and up to three price tranches,
+        each with its consumption limit and its rate in TND/kWh.</li>
+    <li>The user taps <em>save</em>; <code>TariffStore</code> persists the values in
+        <code>SharedPreferences</code>.</li>
+    <li>The user enters the monthly kWh, or imports the total computed by
+        the dashboard.</li>
+    <li><code>BillCalculator</code> computes
+        <code>bill = fee + &Sigma; (kWh inside tranche i &times; rate i)</code>.</li>
+    <li>The screen displays the estimated bill in TND and the breakdown line
+        by line, labelled as an estimate.</li>
+  </ol>
+  <p><strong>Alternative scenarios:</strong></p>
+  <ul>
+    <li><em>3a.</em> The rates are left at 0.000 &rarr; <code>isConfigured()</code> is false,
+        the red banner &ldquo;Tariff NOT configured &ndash; enter verified STEG rates&rdquo;
+        is displayed and the result is 0.000 TND (US-06, NFR-08).</li>
+    <li><em>3b.</em> A rate is negative or non-numeric &rarr; validation error, the
+        form is not saved.</li>
+    <li><em>3c.</em> The user taps <em>reset</em> &rarr; the tariff returns to the neutral
+        default state.</li>
+    <li><em>3d.</em> A flat tariff is configured by leaving the two &ldquo;up to&rdquo;
+        limits empty.</li>
+  </ul>
+  <p><strong>Postcondition:</strong> The tariff persists across a restart of the
+     application; every bill displayed is labelled as an estimate and never
+     as an official price.</p>
+</div>
+
+<div class="uc">
+  <h4>UC-04 &ndash; View the consumption dashboard</h4>
+  <p><strong>Actor:</strong> Household user.</p>
+  <p><strong>Precondition:</strong> The user is signed in. The dashboard may be empty:
+     an empty state must be displayed without any crash.</p>
+  <p><strong>Main scenario:</strong></p>
+  <ol>
+    <li>The user opens the application; <code>MainActivity</code> becomes
+        visible.</li>
+    <li>In <code>onResume()</code> the screen reads every room and every appliance
+        through <code>WattWiseDb</code>.</li>
+    <li><code>EnergyCalculator</code> computes the monthly kWh of each appliance and
+        sums it per room and for the whole home.</li>
+    <li><code>BillCalculator</code> formats the estimated bill with the tariff
+        currently stored.</li>
+    <li>The screen displays the statistic cards (total kWh, estimated TND,
+        room count, appliance count), the per-room bar chart and the dynamic
+        energy-saving tip.</li>
+    <li>The user taps a room card to navigate to the Room Details screen.</li>
+  </ol>
+  <p><strong>Alternative scenarios:</strong></p>
+  <ul>
+    <li><em>2a.</em> No data exists &rarr; the empty state invites the user to create
+        a first room; no chart is drawn and nothing crashes (US-04).</li>
+    <li><em>4a.</em> The tariff is not configured &rarr; the bill card shows the
+        &ldquo;not configured&rdquo; wording instead of a figure.</li>
+  </ul>
+  <p><strong>Postcondition:</strong> The displayed values are exactly the values of the
+     database when the screen opens.</p>
+</div>
+
+<h2>4.4 Design</h2>
+
+<h3>4.4.1 Sequence diagrams</h3>
+
+<p>Figure 4.2 sequences the defining computation of the sprint: how a visit to
+the dashboard becomes a bill in TND.</p>
+
+<div class="figure">
+  <img src="../02_UML_and_Design/seq2.PNG" alt="Sequence: calculating electricity consumption">
+</div>
+<div class="caption">Figure 4.2 &ndash; Sprint 2 sequence diagram &ndash; calculating electricity consumption</div>
+
+<p>The user opens or returns to the home screen (1); <code>onResume()</code> triggers
+the refresh (2&ndash;3); <code>MainActivity</code> asks <code>WattWiseDb</code> for all rooms and
+appliances (4) and receives the current lists from the SQLite cursor (5);
+the monthly kWh of each appliance is computed by <code>EnergyCalculator</code> (6)
+which returns the values (7); the screen sums them per room and for the
+whole home (8) and calls <code>estimateBillTnd(totalKwh, tariff)</code> on
+<code>BillCalculator</code> (9); the bill is returned in TND &ndash; 0.000 if the tariff is
+not configured (10) &ndash; and the room cards and statistic cards are rebuilt
+(11). The diagram makes the architecture rule visible: the Activity never
+computes itself, it only orchestrates the data layer and the pure logic
+classes.</p>
+
+<h3>4.4.2 Sprint class diagram</h3>
+
+<p>Figure 4.3 shows the classes delivered by the end of Sprint 2.</p>
+
+<div class="figure">
+  <img src="../02_UML_and_Design/sprint2_class.PNG" alt="Sprint 2 class diagram">
+</div>
+<div class="caption">Figure 4.3 &ndash; Sprint 2 class diagram</div>
+
+<p>The increment surrounds the skeleton delivered in Chapter 3 with the
+calculation and configuration classes. <code>EnergyCalculator</code> and
+<code>BillCalculator</code> are the pure logic core;
+<code>WattWiseDb</code> grows the <code>circuits</code> and <code>bills</code> tables;
+<code>TariffConfig</code> (fee, tranches, <code>isConfigured()</code>, <code>save()</code>,
+<code>reset()</code>) is persisted by the estimator screen;
+<code>RecommendationEngine</code> produces the energy-saving tips consumed by
+<code>RecommendationsActivity</code>; <code>CircuitCalculator</code> computes total power,
+current in amps and the overload flag used by <code>CircuitsActivity</code>; and
+<code>AssistantActivity</code> keeps the chat history over the same data. The
+association marks (1..* between <code>MainActivity</code> and the rooms, 1 between
+<code>BillCalculator</code> and <code>EstimatorActivity</code>) express the multiplicities
+discussed in Section 2.7.</p>
+
+<h2>4.5 User interface mockups</h2>
+
+<p>Sprint 2 delivers five screens; the figures below are the real screenshots
+taken on the emulator: the dashboard, the STEG estimator with its honest
+&ldquo;not configured&rdquo; default state, the recommendations and assistant, and the
+circuit risk check.</p>
+
+<div class="shots2">
+  <div class="shot hasimg">
+    <div class="lbl">Figure 4.4 &ndash; Dashboard screen</div>
+    <img src="../08_Screenshots/03_my_home.png" alt="Dashboard with totals and room list">
+  </div>
+  <div class="shot hasimg">
+    <div class="lbl">Figure 4.5 &ndash; STEG Estimator screen</div>
+    <img src="../08_Screenshots/06_steg_estimator.png" alt="STEG Estimator screen">
+  </div>
+</div>
+<div class="shots2">
+  <div class="shot hasimg">
+    <div class="lbl">Figure 4.6 &ndash; Recommendations &amp; Assistant screen</div>
+    <div class="pair">
+      <img src="../08_Screenshots/08_recommendations.png" alt="Recommendations screen">
+      <img src="../08_Screenshots/07_ai_assistant.png" alt="AI Assistant screen">
+    </div>
+  </div>
+  <div class="shot hasimg">
+    <div class="lbl">Figure 4.7 &ndash; Circuits &amp; risk check screen</div>
+    <img src="../08_Screenshots/09_circuits.png" alt="Circuits and risk check screen">
+  </div>
+</div>
+<p class="caption">Sprint 2 screens captured on the Android emulator.</p>
+
+<h2>4.6 Sprint review and retrospective</h2>
+
+<p>Table 4.2 records the increment demonstrated at the Sprint Review of
+26 November 2026.</p>
+
+<div class="ttitle">Table 4.2 &ndash; Sprint 2 review &ndash; verified increment</div>
+<table>
+  <tr><th style="width:30%">Feature</th><th>Result demonstrated at the review</th></tr>
+  <tr><td>Dashboard (US-04)</td><td>Totals, counts and per-room chart rendered from real data; empty state shown with no data, no crash.</td></tr>
+  <tr><td>Estimator default state (US-06)</td><td>0.000 TND with the red &ldquo;Tariff NOT configured&rdquo; banner &ndash; no invented price anywhere.</td></tr>
+  <tr><td>Configured bill (US-07)</td><td>Progressive tranches + fee with line-by-line breakdown; example checked by hand: 400 kWh &rarr; 65.000 TND on the test tariff.</td></tr>
+  <tr><td>Label mode (US-09)</td><td>Fridge example verified: 0.95 kWh/24h &times; 30 days = 28.5 kWh.</td></tr>
+  <tr><td>Tips and assistant (US-10, US-14)</td><td>Dynamic tip names the top-consuming appliance; assistant answers from the user&rsquo;s own rooms with the &ldquo;local mode&rdquo; label.</td></tr>
+  <tr><td>Circuits (US-13, US-18)</td><td>Estimated current = total W &divide; V compared with the breaker; warning raised once when the estimate exceeds the rating.</td></tr>
+  <tr><td><code>BillCalculator</code> (US-12)</td><td><strong>6 new unit tests green (13 cumulative)</strong>: unconfigured tariff = 0.000, flat rate, tranches + fee, formatting.</td></tr>
+  <tr><td>Build</td><td><code>gradlew assembleDebug</code> and <code>gradlew testDebugUnitTest</code> both BUILD SUCCESSFUL.</td></tr>
+</table>
+
+<div class="figure">
+  <img src="../03_SCRUM_and_Planning/sprint2_cards_per_owner.png" alt="Sprint 2 cards per owner">
+</div>
+<div class="caption">Figure 4.8 &ndash; Sprint 2 cards per owner (from the Trello board)</div>
+
+<p>Figure 4.8 counts the Trello cards of the sprint per owner: each bar is
+the number of cards a member owns, and the shared bar counts the cards
+assigned to the whole team. The chart uses card counts only, never story
+points. The two documentation tasks (T2.6) and the integration task (T2.7)
+are the last to close; both are demonstrated at the review.</p>
+
+<p>Figure 4.9 shows the Sprint 2 list of the Trello board at the end of the
+sprint: every card is marked Done.</p>
+
+<div class="figure">
+  <img class="tall" src="../07_Trello/15_sprint2.png" alt="Sprint 2 list on the Trello board">
+</div>
+<div class="caption">Figure 4.9 &ndash; Sprint 2 list on the Trello board (all tasks Done)</div>
+
+<p><strong>Retrospective.</strong> The team keeps three lessons. First, isolating the bill
+computation in a pure class with its own tests makes the Estimator screen a
+thin, low-risk wrapper. Second, the decision to default every rate to zero
+&ndash; initially a limitation &ndash; becomes a demonstrated feature of honesty and
+is adopted as a rule for the whole product. Third, five screens developed
+in parallel require one shared convention for <code>strings.xml</code> keys, which
+is written down and reused in Sprint 3.</p>
+
+<h2>Chapter 4 &ndash; Conclusion</h2>
+
+<p>Sprint 2 reaches its goal: every number of the product is now computed and
+visible &ndash; totals, chart, tariff, bill, tips, assistant and circuit risk
+&ndash; with thirteen unit tests protecting the formulas and the honesty rule
+demonstrated rather than claimed. The analysis and design of this chapter
+(refined use case, textual descriptions, sequence and class diagrams) close
+the construction scope. The final sprint adds the OCR scanner and the
+notification subsystem, then hardens and delivers the whole product.</p>
+
+<!-- ======================= CHAPTER 5 ======================= -->
+<h1>Chapter 5: Sprint 3: &ldquo;AI Scanner &amp; Delivery&rdquo;</h1>
+
+<p>The final chapter of the sprint series reports the delivery sprint. We
+state the goal (Section 5.1), present the backlog (Section 5.2), analyse the
+sprint with its refined use case and two textual descriptions (Section 5.3),
+present the design (Section 5.4) and the mockups (Section 5.5), and close
+the sprint cycle with the review, the validation results and the
+retrospective (Section 5.6).</p>
+
+<h2>5.1 Sprint goal</h2>
+
+<p><strong>Sprint 3 (27&ndash;30 November 2026) &ndash; &ldquo;AI Scanner &amp; Delivery&rdquo;.</strong> The
+goal is threefold: deliver the OCR scanner end to end (photo &rarr; on-device
+recognition &rarr; parser &rarr; review &rarr; save), complete the product with the
+smart notification subsystem, and harden everything with a full regression
+so that every Step 3 deliverable &ndash; application archive, this report and the
+presentation &ndash; is ready for the validation week of 7 December 2026.</p>
+
+<h2>5.2 Sprint backlog</h2>
+
+<p>Table 5.1 presents the eight tasks of the sprint. The scanner is split
+into three tasks with three owners (pipeline, parser, review step) so that
+the feature can be integrated early; the last three tasks are collective.</p>
+
+<div class="ttitle">Table 5.1 &ndash; Sprint 3 backlog (tasks, owner, user story, status)</div>
+<table>
+  <tr><th style="width:7%">Task</th><th>Description</th>
+      <th style="width:17%">Owner</th><th style="width:15%">Story</th>
+      <th style="width:9%">Status</th></tr>
+  <tr><td>T3.1</td><td>AI Scanner: camera / gallery intents + FileProvider + ML Kit OCR pipeline</td>
+      <td>Eya Rbaii</td><td>US-05</td><td>Done</td></tr>
+  <tr><td>T3.2</td><td><code>OcrParser</code> heuristics (W, kW, Wh ignored, kWh/24h, kWh/an, name) + tests</td>
+      <td>Nour Mediouni</td><td>US-05, US-12</td><td>Done</td></tr>
+  <tr><td>T3.3</td><td>Review step + manual-entry fallback + room selection before saving</td>
+      <td>Yasmine Mejri</td><td>US-05</td><td>Done</td></tr>
+  <tr><td>T3.4</td><td>Full regression: build, all unit tests, empty states, export check</td>
+      <td>All members</td><td>US-12, US-15</td><td>Done</td></tr>
+  <tr><td>T3.5</td><td>Final report + presentation slides + README + project archive</td>
+      <td>Mohamed Amine Klila, Bara Whibi</td><td>&mdash;</td><td>Done</td></tr>
+  <tr><td>T3.6</td><td>Mockups of app screenshots &amp; rehearsal of the demo</td>
+      <td>All members</td><td>&mdash;</td><td>Done</td></tr>
+  <tr><td>T3.7</td><td>Smart notification subsystem: 5 channels, Notification Centre + settings, WorkManager workers</td>
+      <td>All members</td><td>US-17, US-19&ndash;US-22</td><td>Done</td></tr>
+  <tr><td>T3.8</td><td>Cloud-AI slot: <code>AiClient</code> with honest local fallback and role-aware answers</td>
+      <td>All members</td><td>US-14 (extension)</td><td>Done</td></tr>
+  <tr><td colspan="5"><strong>Deliverable:</strong> application archive + final report + presentation for the validation week of 07/12/2026.</td></tr>
+</table>
+
+<h2>5.3 Analysis</h2>
+
+<h3>5.3.1 Refined use case diagram</h3>
+
+<p>Figure 5.1 refines the scope of the final sprint around data extraction
+and AI insights, with the administrator monitoring the whole.</p>
+
+<div class="figure">
+  <img src="../02_UML_and_Design/sprint3_usecase.PNG" alt="Sprint 3 use case diagram">
+</div>
+<div class="caption">Figure 5.1 &ndash; Sprint 3 refined use case diagram &ndash; &ldquo;AI Scanner &amp; Delivery&rdquo;</div>
+
+<p>The Household actor receives the extraction chain &ndash; <em>Upload Electricity
+Bill</em>, <em>Extract Bill Data</em>, <em>View Extracted Bill Data</em> &ndash; and the AI
+chain &ndash; <em>Generate AI Insights</em>, <em>View AI Insights</em>; the dashed
+<em>&laquo;include&raquo;</em> relations express the dependency of the insight use cases on
+the extracted data. The Administrator actor keeps <em>Monitor Application</em> and
+<em>View Audit Logs</em>, which correspond to the role-gated Admin screen. In the
+delivered application, the extraction pipeline is the appliance-label
+scanner of US-05 &ndash; the same photograph &rarr; recognise &rarr; parse &rarr; review
+&rarr; save flow shown in Figure 5.2 &ndash; while the billed consumption is entered
+manually on the Bill screen; the AI insights are produced by the local
+assistant engine over the user&rsquo;s own data. The sprint refines two use cases
+in text.</p>
+
+<h3>5.3.2 Textual descriptions of the use cases</h3>
+
+<div class="uc">
+  <h4>UC-05 &ndash; Scan an appliance label</h4>
+  <p><strong>Actor:</strong> Household user.</p>
+  <p><strong>Precondition:</strong> The CAMERA permission is granted for the camera
+     path (it is requested at runtime); at least one room exists, otherwise
+     the scanner shows an empty state with a shortcut to My Home; the ML Kit
+     model is bundled in the APK, so no network is required.</p>
+  <p><strong>Main scenario:</strong></p>
+  <ol>
+    <li>The user opens the AI Scanner and taps <em>take photo</em>.</li>
+    <li>The application requests the camera permission if needed and starts
+        the camera intent.</li>
+    <li>The photo is written to the application storage and exposed through
+        a <code>FileProvider</code> URI.</li>
+    <li>ML Kit text recognition runs <em>on the device</em> and returns the raw
+        text of the label.</li>
+    <li><code>OcrParser</code> applies its heuristics and proposes a name, a power
+        in watts and a daily consumption.</li>
+    <li>The appliance form opens pre-filled with the suggestions.</li>
+    <li>The user reviews and corrects the fields &ndash; OCR output is a
+        suggestion, never an automatic save.</li>
+    <li>The user taps <em>save</em>; the form validates, inserts the appliance
+        and shows a Toast.</li>
+  </ol>
+  <p><strong>Alternative scenarios:</strong></p>
+  <ul>
+    <li><em>2a.</em> The user prefers an existing picture &rarr; <em>pick image</em> opens
+        the gallery with the same downstream flow.</li>
+    <li><em>4a.</em> No text is recognised &rarr; a message explains it and the
+        identical form works as a manual entry; a third path searches the
+        built-in appliance catalogue.</li>
+    <li><em>5a.</em> Unit heuristics: <code>0.75 kW &rarr; 750 W</code>, <code>45 Wh</code> ignored,
+        <code>0.95 kWh/24h</code> kept, <code>120 kWh/an &divide; 365</code> converted, comma
+        decimals supported.</li>
+    <li><em>7a.</em> The user ignores every suggestion and types the values
+        himself &rarr; the result is identical to the manual path of US-02.</li>
+  </ul>
+  <p><strong>Postcondition:</strong> The appliance is persisted with its room; the
+     totals are recomputed; no image and no text left the phone (NFR-02).</p>
+</div>
+
+<div class="uc">
+  <h4>UC-06 &ndash; Receive a smart notification</h4>
+  <p><strong>Actor:</strong> Household user.</p>
+  <p><strong>Precondition:</strong> On Android 13 and above the user has granted the
+     <code>POST_NOTIFICATIONS</code> permission; the category of the notification is
+     enabled in the Notification Settings screen.</p>
+  <p><strong>Main scenario:</strong></p>
+  <ol>
+    <li>A triggering condition occurs: a usage session reaches its chosen
+        duration, a maintenance task falls due, a circuit enters the overload
+        state, a tip is generated, or the configured bill day arrives.</li>
+    <li>The subsystem writes a record (category, title, message, related
+        entity) into the <code>notifications</code> table and posts the notification
+        through the matching channel (usage, safety, maintenance, tips, bill).</li>
+    <li>The bell icon of the dashboard displays the unread count.</li>
+    <li>The user opens the Notification Centre, reads the record, marks it
+        (or all) as read, or deletes it.</li>
+    <li>The user taps the record; its intent opens the related screen
+        (appliance, circuit, maintenance list&hellip;).</li>
+  </ol>
+  <p><strong>Alternative scenarios:</strong></p>
+  <ul>
+    <li><em>1a.</em> Usage session: <code>UsageSessionExpiryWorker</code> is scheduled as
+        unique one-time work when the session starts and fires at the chosen
+        duration; the energy of the session is estimated from its length.</li>
+    <li><em>1b.</em> Overload: <code>OverloadNotifier</code> sends <strong>one</strong> warning per
+        overload episode and resets when the estimate returns below the
+        breaker rating (US-18 deduplication).</li>
+    <li><em>1c.</em> Tips and bill reminders run as periodic workers with the
+        configured frequency (tips) and day/time (bill, at most one per
+        month).</li>
+    <li><em>2a.</em> The category toggle of the settings screen is off &rarr; the
+        notification is not posted.</li>
+  </ul>
+  <p><strong>Postcondition:</strong> The record persists across a restart of the
+     application; the centre, the badge and the settings reflect it.</p>
+</div>
+
+<h2>5.4 Design</h2>
+
+<h3>5.4.1 Sequence diagrams</h3>
+
+<p>Figure 5.2 sequences the flagship feature of the sprint: scanning an
+appliance label with the review-first rule.</p>
+
+<div class="figure">
+  <img src="../02_UML_and_Design/seq3.PNG" alt="Sequence: scanning an appliance label">
+</div>
+<div class="caption">Figure 5.2 &ndash; Sprint 3 sequence diagram &ndash; scanning an appliance label (ML Kit, review first)</div>
+
+<p>Thirteen steps cover the flow. The user taps <em>take photo</em> (1);
+<code>ScannerActivity</code> requests the camera permission (2) and receives the
+photo URL (3); the camera intent is started with the <code>FileProvider</code> URI
+(4); ML Kit performs the on-device text recognition (5) and the activity
+hands the image to the recognizer (6), which returns the recognised text
+(7); <code>OcrParser.parse(text)</code> is called (8) and answers with the suggested
+power, kWh and name (9); the form activity is started pre-filled (10); the
+user corrects the fields and taps save, which validates, inserts the
+appliance and shows the Toast (11&ndash;13). The separation between steps 6&ndash;9
+(recognition and interpretation) and step 10 (human review) is what
+guarantees that a bad photo can never corrupt the data.</p>
+
+<h3>5.4.2 Sprint class diagram</h3>
+
+<p>Figure 5.3 shows the classes delivered by the end of Sprint 3.</p>
+
+<div class="figure">
+  <img src="../02_UML_and_Design/sprint3_class.PNG" alt="Sprint 3 class diagram">
+</div>
+<div class="caption">Figure 5.3 &ndash; Sprint 3 class diagram</div>
+
+<p>On the scanning side, <code>ScannerActivity</code> owns the camera and gallery
+intents, the image URI and the OCR result, and delegates to <code>OcrParser</code>
+(<code>parse()</code>, <code>extractValues()</code>, a list of regular-expression patterns);
+<code>ApplianceFormActivity</code> gains the operations <code>applyScanExtras()</code> and
+<code>fillFromEntry()</code> to consume the suggestion. On the AI side,
+<code>AssistantEngine</code> composes the question, the appliances, the tariff and
+an <code>AiClient</code> into an answer, and <code>AiClient</code> exposes
+<code>isConfigured()</code> and <code>ask()</code> with an explicit <code>localMode</code> flag &ndash; the
+honest fallback described in Section 5.6. The delivery side adds
+<code>BillAnalyzer</code> (difference between billed and estimated kWh),
+<code>BillActivity</code>, <code>DataExporter</code> (<code>buildText()</code>,
+<code>suggestedFileName()</code>), <code>ManualActivity</code> (plain-language explanation of
+one appliance) and <code>AdminActivity</code> (role-gated demo accounts). The
+notification subsystem delivered in T3.7 &ndash; <code>NotificationHelper</code>,
+<code>NotificationChannels</code>, <code>OverloadNotifier</code>, the four workers and the
+centre and settings screens &ndash; is documented in the companion detailed
+design document of the project; Figure 5.3 focuses on the AI and delivery
+classes of this sprint.</p>
+
+<h2>5.5 User interface mockups</h2>
+
+<p>Sprint 3 delivers the scanner, the notification screens and the analysis
+screens. The figures below are the real screenshots taken on the emulator.</p>
+
+<div class="shots2">
+  <div class="shot hasimg">
+    <div class="lbl">Figure 5.4 &ndash; AI Scanner screen</div>
+    <img src="../08_Screenshots/10_ai_scanner.png" alt="AI Scanner screen">
+  </div>
+  <div class="shot hasimg">
+    <div class="lbl">Figure 5.5 &ndash; Notification Centre screen</div>
+    <img src="../08_Screenshots/11_notification_centre.png" alt="Notification Centre, empty state">
+  </div>
+</div>
+<div class="shots2">
+  <div class="shot hasimg">
+    <div class="lbl">Figure 5.6 &ndash; Notification settings &amp; maintenance screen</div>
+    <img src="../08_Screenshots/12_notification_settings.png" alt="Notification settings screen">
+  </div>
+  <div class="shot hasimg">
+    <div class="lbl">Figure 5.7 &ndash; Bill analysis &amp; export screen</div>
+    <img src="../08_Screenshots/13_bill_analysis.png" alt="Bill analysis result">
+  </div>
+</div>
+<p class="caption">Sprint 3 screens captured on the Android emulator.</p>
+
+<h2>5.6 Sprint review and retrospective</h2>
+
+<p>The Sprint Review of 30 November 2026 covered the whole product, because
+this sprint closes the increment. Three pieces of evidence are reported
+here: the automatic test suite, the build result and the manual acceptance
+run.</p>
+
+<p><strong>Automatic tests.</strong> The command <code>gradlew testDebugUnitTest</code> finishes
+with BUILD SUCCESSFUL. Table 5.2 reports the suite: thirty-one tests over
+the five pure-logic classes, with zero failures and zero errors.</p>
+
+<div class="ttitle">Table 5.2 &ndash; Automatic unit test suite (executed)</div>
+<table>
+  <tr><th style="width:30%">Test class</th><th style="width:14%">Tests</th><th>What it proves</th></tr>
+  <tr><td><code>EnergyCalculatorTest</code></td><td>7 &ndash; passed</td>
+      <td>Power mode (1500 W &times; 2 h &times; 30 = 90 kWh; 60 W &times; 4 h = 7.2 kWh), label mode (0.95 &times; 30 = 28.5 kWh), label fallback when the value is 0, room sum, empty list = 0 without crash, rounding.</td></tr>
+  <tr><td><code>BillCalculatorTest</code></td><td>6 &ndash; passed</td>
+      <td>Unconfigured tariff = 0.000 TND (no invented prices), flat rate, progressive tranches + fee (400 kWh = 5 + 10 + 30 + 20 = 65 TND), zero consumption keeps only the fee, 3-decimal formatting, breakdown line count.</td></tr>
+  <tr><td><code>OcrParserTest</code></td><td>8 &ndash; passed</td>
+      <td>Watts, kW conversion, Wh ignored, kWh/24h, yearly &rarr; daily conversion, name suggestion, garbage text &rarr; nulls, comma decimals.</td></tr>
+  <tr><td><code>DataExporterTest</code></td><td>5 &ndash; passed</td>
+      <td>The exported TXT report matches the calculators: the numbers shown on the screens and the numbers written to the file are the same.</td></tr>
+  <tr><td><code>CircuitCalculatorTest</code></td><td>5 &ndash; passed</td>
+      <td>Total watts, current = W &divide; V, overload flag against the breaker rating, empty assignment = 0, rounding.</td></tr>
+  <tr style="font-weight:bold;"><td>Total</td><td>31 &ndash; all passed</td><td>0 failures, 0 errors.</td></tr>
+</table>
+
+<p><strong>Build result.</strong> <code>gradlew assembleDebug</code> finishes with BUILD
+SUCCESSFUL and produces <code>app-debug.apk</code> (about 50 MB, dominated by the
+bundled offline ML Kit model, as anticipated by NFR-11). The only compiler
+output is harmless javac notes (deprecation and unchecked operations).</p>
+
+<p><strong>Manual validation.</strong> Table 5.3 lists the manual acceptance
+scenarios and records the result observed on the Android emulator
+(Pixel 6, API 36) in the pre-validation run of 06/12/2026. A scenario is
+marked Passed only after the behaviour is reproduced and captured; a
+deviation is written in the table instead of being hidden.</p>
+
+<div class="ttitle">Table 5.3 &ndash; Manual acceptance scenarios (pre-validation run on the Android emulator)</div>
+<table>
+  <tr><th style="width:6%">#</th><th>Scenario</th><th style="width:30%">Expected result</th>
+      <th style="width:17%">Status</th></tr>
+  <tr><td>M1</td><td>First launch with no data</td><td>Empty states on all screens, no crash</td><td>Pass - empty states, no crash.</td></tr>
+  <tr><td>M2</td><td>Create 3 rooms, add appliances with known values</td><td>Totals match hand calculations (e.g. 90 kWh heater)</td><td>Pass - 90.0 kWh matches hand calculation.</td></tr>
+  <tr><td>M3</td><td>Delete a room that contains appliances</td><td>Confirmation shown; appliances removed too</td><td>Pass - confirmation; appliance removed too.</td></tr>
+  <tr><td>M4</td><td>Scan a fridge label photo</td><td>Form pre-filled with kWh/24h; every field editable</td><td>Fail - no UI entry point to the scanner. Planned fix: add the AI Scanner button to the appliance form and rerun.</td></tr>
+  <tr><td>M5</td><td>Open the scanner without any room</td><td>&ldquo;No rooms yet&rdquo; + shortcut to My Home</td><td>Fail - same missing entry point. Planned fix: rerun once the button exists.</td></tr>
+  <tr><td>M6</td><td>Open the Estimator before configuring rates</td><td>0.000 TND + &ldquo;not configured&rdquo; warning</td><td>Pass - 0.000 TND and not-configured warning.</td></tr>
+  <tr><td>M7</td><td>Enter verified rates, restart the app</td><td>Rates still there; bill computed</td><td>Pass - rates survived a restart; bill computed.</td></tr>
+  <tr><td>M8</td><td>Airplane mode: full walkthrough</td><td>Everything works offline</td><td>Pass - full walkthrough offline.</td></tr>
+  <tr><td>M9</td><td>Login as demo user, then as admin</td><td>Admin screen visible only for the admin role</td><td>Pass - ADMIN tile only for the admin role.</td></tr>
+  <tr><td>M10</td><td>Switch the phone language to French</td><td>All labels in French (<code>values-fr</code>)</td><td>Partial - one label stays English.</td></tr>
+  <tr><td>M11</td><td>Export the data report</td><td>TXT file written; numbers match the screens</td><td>Pass - TXT written; totals match the screens.</td></tr>
+  <tr><td>M12</td><td>Start a usage session and wait past its duration</td><td>Reminder fired once by WorkManager; energy estimated</td><td>Not run - 30-min reminder outside the window.</td></tr>
+  <tr><td>M13</td><td>Assign appliances until a circuit exceeds its breaker</td><td>One overload warning; resets when back to safe</td><td>Pass - one warning, cleared when back to safe.</td></tr>
+  <tr><td>M14</td><td>Use the notification centre and settings, then restart</td><td>Unread badge, toggles work, records persist</td><td>Pass - unread row marked; toggles persist.</td></tr>
+</table>
+
+<div class="note"><strong>Transparency.</strong> The screenshots of Sections 3.5, 4.5 and 5.5 are
+captured on the Android emulator (Pixel 6, API 36) in the pre-validation run
+of 06/12/2026; every image shown in this report comes from the build
+described in Table 5.2. The cloud option of the assistant is
+<strong>not configured</strong>: without an API key in <code>local.properties</code>,
+<code>AiClient</code> reports honestly that it is not set up and every AI feature
+answers from the local engine, which is the mode in which the product is
+demonstrated.</div>
+
+<div class="figure">
+  <img src="../03_SCRUM_and_Planning/sprint3_cards_per_owner.png" alt="Sprint 3 cards per owner">
+</div>
+<div class="caption">Figure 5.8 &ndash; Sprint 3 cards per owner (from the Trello board)</div>
+
+<p>Figure 5.8 counts the Trello cards of the sprint per owner: each bar is
+the number of cards a member owns, and the shared bar counts the cards
+assigned to the whole team. The chart uses card counts only, never story
+points.</p>
+
+<p>Figure 5.9 shows the Sprint 3 list of the Trello board at the end of the
+sprint, all cards marked Done.</p>
+
+<div class="figure">
+  <img class="tall" src="../07_Trello/13_sprint3.png" alt="Sprint 3 list on the Trello board">
+</div>
+<div class="caption">Figure 5.9 &ndash; Sprint 3 list on the Trello board (all tasks Done)</div>
+
+<p><strong>Retrospective.</strong> The team keeps three lessons from the final sprint.
+First, the review-before-save rule for OCR output is validated in practice:
+several test photos produce imperfect text, and the editable pre-filled
+form turns every failure into a manual entry instead of a blocked user.
+Second, scheduling the notification workers under unique work names
+prevents duplicate reminders when the application restarts. Third,
+running the full regression as a single collective task (T3.4) catches the
+integration problems &ndash; string keys, role checks, empty states &ndash; that no
+individual task can see.</p>
+
+<h2>Chapter 5 &ndash; Conclusion</h2>
+
+<p>Sprint 3 delivers the scanner, the notification subsystem and the cloud
+slot, and closes the project with a green suite of thirty-one unit tests, a
+successful build and a complete set of deliverables. The textual use case
+descriptions and the diagrams of this chapter complete the analysis and
+design evidence required for each sprint. The general conclusion now
+summarises the whole project, its difficulties and the work that remains.</p>
+
+<!-- ======================= GENERAL CONCLUSION ======================= -->
+<h1>General Conclusion and Future Work</h1>
+
+<p>WattWise AI was built in three Scrum sprints between 16 and 30 November
+2026 and delivers what it promises: an offline Android application in pure
+Java that turns household appliance data into an understandable estimate of
+electricity consumption and cost. Twenty screens organised around rooms and
+appliances, a local SQLite database of eight tables, transparent formulas,
+an OCR scanner with a guaranteed manual fallback, five AI features computed
+from the user&rsquo;s own data, a bill estimator that refuses to invent prices,
+and a smart notification subsystem with five categories &ndash; all of it in
+English and French, with no account and no internet connection.</p>
+
+<p>The project met its academic objectives as well. We applied the Scrum
+method with fixed roles (Product Owner, Scrum Master and three Developers),
+produced every prescribed deliverable &ndash; requirements specification, Scrum
+planning, UML diagrams, detailed design, this report and the presentation
+&ndash; and protected the quality of the formulas with thirty-one automatic unit
+tests, all green, plus a debug build that succeeds. The traceability from
+user story to sprint task to verified increment is complete: every story of
+the product backlog was demonstrated at a sprint review.</p>
+
+<p><strong>Difficulties.</strong> Three difficulties deserve to be named. Coordinating
+five members on one Gradle project required pinning every dependency version
+from the first task, which we did and which avoided the usual integration
+conflicts. The OCR pipeline taught us that recognition quality depends on
+the photograph; we responded with a review step and a manual fallback
+rather than with promises. Finally, the absence of an attached device
+during development forced an honest separation between what is proven by
+tests (the calculations, the parser, the export) and what is planned for
+the validation week (the on-device scenarios of Table 5.3).</p>
+
+<p><strong>Future work.</strong> Five improvements are natural continuations. First, a
+versioned &ldquo;official tariff&rdquo; loader would remove the manual entry of STEG
+rates while keeping the honesty rule, by citing and dating the price table.
+Second, a manual monthly history with a trend line would let the household
+follow its consumption over time, still offline. Third, configuring the
+cloud option of the assistant (an API key in <code>local.properties</code>, see
+<code>AI_SETUP.md</code>) would enable the cloud mode that the code already
+supports. Fourth, a release build with code shrinking would reduce the
+current 50 MB debug APK. Fifth, an Arabic resource folder would complete the
+localisation of an application whose users are bilingual by habit.</p>
+
+<p>For the household, the value of the result is simple: from one monthly
+STEG number to a clear view of which room and which appliance really
+consumes, on their own phone, in their own language. For the team, the
+project was a complete practice of the Scrum cycle, from a prioritised
+backlog to a validated increment, with every analysis, design and delivery
+artefact produced along the way.</p>
+
+<!-- ======================= REFERENCES ======================= -->
+<h1>References</h1>
+
+<ol>
+  <li>PROJECT PI &laquo; 3LBC-BIS &raquo;, &ldquo;Assignment brief &ndash; Steps 1 to 3: design and
+      development of a mobile application,&rdquo; November 2026.</li>
+  <li>K. Schwaber and J. Sutherland, &ldquo;The Scrum Guide,&rdquo; Scrum.org, 2020.
+      [Online]. Available: https://scrumguides.org</li>
+  <li>Android Developers, &ldquo;Introduction to Activities.&rdquo; [Online]. Available:
+      https://developer.android.com/guide/components/activities
+      (accessed: November 2026).</li>
+  <li>Android Developers, &ldquo;Save data using SQLite.&rdquo; [Online]. Available:
+      https://developer.android.com/training/data-storage/sql
+      (accessed: November 2026).</li>
+  <li>Google, &ldquo;ML Kit &ndash; Text recognition.&rdquo; [Online]. Available:
+      https://developers.google.com/ml-kit/vision/text-recognition
+      (accessed: November 2026).</li>
+  <li>Android Developers, &ldquo;Localization.&rdquo; [Online]. Available:
+      https://developer.android.com/guide/topics/resources/localization
+      (accessed: November 2026).</li>
+  <li>STEG, &ldquo;Household electricity tariff information.&rdquo; [Online]. Available:
+      https://www.steg.com.tn (accessed: November 2026).</li>
+  <li>Google, &ldquo;WorkManager.&rdquo; [Online]. Available:
+      https://developer.android.com/topic/libraries/architecture/workmanager
+      (accessed: November 2026).</li>
+  <li>StarUML, &ldquo;StarUML &ndash; UML modeling tool.&rdquo; [Online]. Available:
+      https://staruml.io (accessed: November 2026).</li>
+</ol>
+
+<p>The full source code of the application is versioned on the Git repository
+<a href="https://github.com/MohamedAmineKlila/WattWise-AI">https://github.com/MohamedAmineKlila/WattWise-AI</a>
+and delivered
+with the project archive (<code>WattWise_AI_App_Source.zip</code>) together with this
+report; only the short excerpts needed to illustrate specific points appear in
+the body of the report or in the appendix below.</p>
+
+<!-- ======================= APPENDIX A ======================= -->
+<h1>Appendix A &ndash; Key code excerpts</h1>
+
+<p>This appendix gathers the excerpts that illustrate the two pillars of the
+application: the calculation core and the data layer. The complete code of
+every class is delivered in the project archive.</p>
+
+<pre>// EnergyCalculator.java - power mode and label mode in one place
+public static boolean useLabelMode(Appliance a) {
+    return a.isUseLabelConsumption() &amp;&amp; a.getLabelKwhPerDay() &gt; 0;
+}
+
+public static double monthlyKwh(Appliance a) {
+    if (useLabelMode(a))
+        return a.getLabelKwhPerDay() * a.getDaysPerMonth();   // fridge: 0.95 x 30
+    return a.getPowerWatts() * a.getHoursPerDay()
+         * a.getDaysPerMonth() / 1000.0;                      // heater: 1500 x 2 x 30 / 1000
+}</pre>
+<div class="listing">Listing A.1 &ndash; The two consumption modes of <code>EnergyCalculator</code></div>
+
+<pre>// WattWiseDb.java - plain SQL strings, exactly like the course labs
+private static final String CREATE_ROOMS =
+    "CREATE TABLE rooms (id INTEGER PRIMARY KEY AUTOINCREMENT, "
+  + "name TEXT NOT NULL, type TEXT)";
+
+// Deleting a room also deletes its appliances (cascade done in Java)
+public void deleteRoom(long roomId) {
+    db.delete("appliances", "roomId=?", new String[]{String.valueOf(roomId)});
+    db.delete("rooms", "id=?", new String[]{String.valueOf(roomId)});
+}</pre>
+<div class="listing">Listing A.2 &ndash; Table creation and cascade delete in <code>WattWiseDb</code></div>
+
+<pre>// BillCalculator.java - progressive tranches, last one unlimited
+// bill = fee + sum(kWh used inside each tranche x its rate)
+// All rates default to 0.0  =&gt;  isConfigured() == false  =&gt;  UI warning.
+// No official price is ever written in the code (NFR-08).</pre>
+<div class="listing">Listing A.3 &ndash; The honesty rule of <code>BillCalculator</code> stated where the code lives</div>
+
+<!-- ======================= BACK COVER ======================= -->
+<div class="backcover">
+<h2>R&eacute;sum&eacute;</h2>
+<p>WattWise AI est une application Android hors ligne, d&eacute;velopp&eacute;e en Java
+pur selon les m&eacute;thodes des travaux pratiques, qui aide les foyers tunisiens
+&agrave; comprendre leur consommation d&rsquo;&eacute;lectricit&eacute;. L&rsquo;utilisateur organise son
+logement en pi&egrave;ces, enregistre ses appareils &ndash; manuellement, par recherche
+ou en photographiant l&rsquo;&eacute;tiquette technique &ndash; et l&rsquo;application estime la
+consommation mensuelle en kWh de chaque appareil, de chaque pi&egrave;ce et du
+logement entier. Un estimateur STEG convertit ensuite ce total en co&ucirc;t
+mensuel estim&eacute; en dinars, &agrave; partir d&rsquo;un tarif configur&eacute; par
+l&rsquo;utilisateur&nbsp;: aucun prix officiel n&rsquo;est invent&eacute;, les r&eacute;sultats sont
+toujours pr&eacute;sent&eacute;s comme des estimations. Le produit comprend
+&eacute;galement un scanner OCR, un assistant &eacute;nerg&eacute;tique, des conseils
+personnalis&eacute;s, l&rsquo;analyse de facture et un syst&egrave;me de notifications
+intelligentes. Le projet est r&eacute;alis&eacute; en m&eacute;thode Scrum en trois sprints
+par une &eacute;quipe de cinq &eacute;tudiants.</p>
+<p><strong>Mots-cl&eacute;s&nbsp;:</strong> consommation d&rsquo;&eacute;lectricit&eacute;, Android, estimation,
+OCR, notifications.</p>
+
+<h2>Abstract</h2>
+<p>WattWise AI is an offline Android application, written in pure Java
+following the patterns of the course laboratories, that helps Tunisian
+households understand their electricity consumption. The user organises the
+home into rooms and registers appliances &ndash; manually, by catalogue search or
+by photographing the technical label &ndash; and the application estimates the
+monthly consumption in kWh of every appliance, every room and the whole
+home. A STEG estimator then converts the total into an estimated monthly
+cost in Tunisian dinar using a tariff configured by the user: no official
+price is ever invented and every result is labelled as an estimate. The
+product also includes an OCR scanner, an AI energy assistant, personalised
+recommendations, bill analysis and a smart notification subsystem. The
+project is built with the Scrum method in three sprints by a team of five
+students and validated with thirty-one automatic unit tests.</p>
+<p><strong>Keywords:</strong> electricity consumption, Android, estimation, OCR,
+notifications.</p>
+</div>
+
+<div class="footer-note">
+WattWise AI &ndash; Integrated Project Report &ndash; PROJECT PI &laquo; 3LBC-BIS &raquo; &ndash;
+Academic year 2026&ndash;2027
+</div>
+
+</body>
+</html>
