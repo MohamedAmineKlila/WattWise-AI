@@ -4,27 +4,27 @@
 <meta charset="UTF-8">
 <title>WattWise AI - Detailed Design</title>
 <style>
-  @page { size: A4; margin: 18mm 16mm 16mm 16mm; }
+  @page { size: A4; margin: 2.5cm 2.5cm 2.5cm 3cm; }
   * { box-sizing: border-box; }
-  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: #263238;
-         font-size: 11pt; line-height: 1.55; margin: 0; }
-  h1 { font-size: 20pt; color: #1B5E20; margin: 0 0 6px; }
-  h2 { font-size: 14.5pt; color: #1B5E20; border-bottom: 2px solid #2E7D32;
+  body { font-family: Calibri, "Segoe UI", Arial, sans-serif; color: #263238;
+         font-size: 11pt; line-height: 1.15; margin: 0; }
+  h1 { font-size: 18pt; color: #4f81bd; margin: 0 0 6px; }
+  h2 { font-size: 14pt; color: #4f81bd; border-bottom: 2px solid #4f81bd;
        padding-bottom: 4px; margin-top: 26px; }
-  h3 { font-size: 12pt; color: #33691E; margin-top: 18px; }
+  h3 { font-size: 12pt; color: #4f81bd; margin-top: 18px; }
   p { margin: 8px 0; text-align: justify; }
   table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 9.6pt; }
-  th { background: #2E7D32; color: white; padding: 7px 8px; text-align: left;
-       border: 1px solid #A5D6A7; }
-  td { padding: 6px 8px; border: 1px solid #C8E6C9; vertical-align: top; }
-  tr:nth-child(even) td { background: #F1F8E9; }
+  th { background: #4f81bd; color: white; padding: 7px 8px; text-align: left;
+       border: 1px solid #bfbfbf; }
+  td { padding: 6px 8px; border: 1px solid #bfbfbf; vertical-align: top; }
+  tr:nth-child(even) td { background: #E8EFF7; }
   .cover { text-align: center; padding-top: 60px; page-break-after: always; }
   .cover .logo { font-size: 44pt; }
   .cover .uni { font-size: 13pt; color: #455A64; margin-bottom: 50px; letter-spacing: 1px; }
-  .cover .doctype { display: inline-block; background: #1565C0; color: white;
+  .cover .doctype { display: inline-block; background: #4f81bd; color: white;
                     padding: 8px 26px; font-size: 15pt; letter-spacing: 2px;
                     border-radius: 4px; margin: 26px 0 10px; }
-  .cover .app { font-size: 26pt; font-weight: bold; color: #1B5E20; margin: 18px 0 4px; }
+  .cover .app { font-size: 26pt; font-weight: bold; color: #4f81bd; margin: 18px 0 4px; }
   .cover .tagline { font-size: 12.5pt; color: #546E7A; font-style: italic; }
   .cover table.meta { margin: 60px auto 0; width: 78%; font-size: 11pt; }
   .cover table.meta td { border: none; border-bottom: 1px solid #CFD8DC;
@@ -35,7 +35,7 @@
   .figure img { max-width: 100%; border: 1px solid #CFD8DC; }
   .caption { font-size: 9.5pt; color: #546E7A; font-style: italic;
              text-align: center; margin-bottom: 14px; }
-  .note { background: #E3F2FD; border-left: 4px solid #1565C0; padding: 8px 12px;
+  .note { background: #E3F2FD; border-left: 4px solid #4f81bd; padding: 8px 12px;
           font-size: 10pt; margin: 12px 0; }
   .pagebreak { page-break-before: always; }
   ul { margin: 6px 0 10px; padding-left: 22px; }

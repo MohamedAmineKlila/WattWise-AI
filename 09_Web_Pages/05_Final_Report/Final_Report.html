@@ -4,27 +4,27 @@
 <meta charset="UTF-8">
 <title>WattWise AI - Integrated Project Report</title>
 <style>
-  @page { size: A4; portrait; margin: 2.5cm 2.5cm 2.5cm 3cm; }
+  @page { size: A4; margin: 2.5cm 2.5cm 2.5cm 3cm; }
   * { box-sizing: border-box; }
   body { font-family: Calibri, "Segoe UI", Arial, sans-serif; color: #000;
          font-size: 11pt; line-height: 1.15; margin: 0; text-align: justify; }
   p { margin: 0 0 6pt; }
-  h1 { font-size: 18pt; font-weight: bold; text-align: left; color: #000;
+  h1 { font-size: 18pt; font-weight: bold; text-align: left; color: #4f81bd;
        page-break-before: always; margin: 0 0 10pt; }
   h1.nobreak { page-break-before: auto; }
-  h2 { font-size: 14pt; font-weight: bold; text-align: left; color: #000;
+  h2 { font-size: 14pt; font-weight: bold; text-align: left; color: #4f81bd;
        margin: 16pt 0 6pt; page-break-after: avoid; }
-  h3 { font-size: 12pt; font-weight: bold; text-align: left; color: #000;
+  h3 { font-size: 12pt; font-weight: bold; text-align: left; color: #4f81bd;
        margin: 12pt 0 4pt; page-break-after: avoid; }
   h4 { font-size: 11pt; font-weight: bold; font-style: italic; text-align: left;
        color: #000; margin: 10pt 0 4pt; }
   ul, ol { margin: 4pt 0 8pt; padding-left: 22px; }
   li { margin: 2pt 0; }
   table { width: 100%; border-collapse: collapse; margin: 4pt 0 12pt; font-size: 9.5pt; }
-  th { background: #2E7D32; color: #fff; padding: 5px 7px; text-align: left;
-       border: 1px solid #A5D6A7; }
-  td { padding: 4px 7px; border: 1px solid #C8E6C9; vertical-align: top; }
-  tr:nth-child(even) td { background: #F1F8E9; }
+  th { background: #4f81bd; color: #fff; padding: 5px 7px; text-align: left;
+       border: 1px solid #bfbfbf; }
+  td { padding: 4px 7px; border: 1px solid #bfbfbf; vertical-align: top; }
+  tr:nth-child(even) td { background: #E8EFF7; }
   .ttitle { font-size: 10pt; font-weight: bold; text-align: center;
             margin: 12pt 0 3pt; page-break-after: avoid; }
   .figure { text-align: center; margin: 10pt 0 2pt; page-break-inside: avoid; }
@@ -35,10 +35,10 @@
   .cover { text-align: center; padding-top: 40px; page-break-after: always; }
   .cover .logo { font-size: 44pt; }
   .cover .uni { font-size: 12pt; color: #333; margin-bottom: 30px; letter-spacing: 1px; }
-  .cover .doctype { display: inline-block; background: #1B5E20; color: #fff;
+  .cover .doctype { display: inline-block; background: #4f81bd; color: #fff;
                     padding: 8px 26px; font-size: 15pt; letter-spacing: 2px;
                     border-radius: 4px; margin: 20px 0 10px; }
-  .cover .app { font-size: 26pt; font-weight: bold; color: #000; margin: 14px 0 4px; }
+  .cover .app { font-size: 26pt; font-weight: bold; color: #4f81bd; margin: 14px 0 4px; }
   .cover .tagline { font-size: 12.5pt; color: #333; font-style: italic; }
   .cover table.meta { margin: 45px auto 0; width: 82%; font-size: 11pt; }
   .cover table.meta td { border: none; border-bottom: 1px solid #CFD8DC;
@@ -55,9 +55,9 @@
   .toc td.pg { font-weight: bold; }
   .lfd td.num, .lft td.num { width: 12%; font-weight: bold; }
   .abbr td:first-child { width: 14%; font-weight: bold; }
-  .note { background: #FFF8E1; border-left: 4px solid #FFB300; padding: 7px 11px;
+  .note { background: #F2F6FB; border-left: 4px solid #4f81bd; padding: 7px 11px;
           font-size: 10pt; margin: 10pt 0; }
-  .ok { background: #E8F5E9; border-left: 4px solid #2E7D32; padding: 7px 11px;
+  .ok { background: #E8EFF7; border-left: 4px solid #4f81bd; padding: 7px 11px;
         font-size: 10pt; margin: 10pt 0; }
   .shot { border: 2px dashed #90A4AE; background: #F5F7F8; border-radius: 6px;
           padding: 22px 12px; text-align: center; color: #607D8B;
@@ -82,7 +82,7 @@
   .uc h4 { margin-top: 0; }
   .uc p { margin: 3pt 0; font-size: 10.5pt; }
   .uc ol { margin: 3pt 0 6pt; }
-  .badge { display: inline-block; background: #E8F5E9; border: 1px solid #A5D6A7;
+  .badge { display: inline-block; background: #E8EFF7; border: 1px solid #bfbfbf;
            border-radius: 9px; padding: 0 8px; font-size: 8.8pt; }
   .badge.must { background: #FFEBEE; border-color: #EF9A9A; }
   .badge.should { background: #FFF3E0; border-color: #FFCC80; }
@@ -91,6 +91,10 @@
   .backcover h2 { text-align: center; }
   .footer-note { font-size: 9pt; color: #555; margin-top: 24pt;
                  border-top: 1px solid #CFD8DC; padding-top: 6px; text-align: center; }
+
+  .toc td.dots, .lfd td.dots, .lft td.dots {
+    width: 40%; border-bottom: 1px dotted #7F7F7F;
+  }
 </style>
 </head>
 <body>
@@ -119,49 +123,49 @@
 <div class="fm">
 <h2>Table of Contents</h2>
 <table class="toc">
-  <tr><td class="num"></td><td>General Introduction</td><td class="pg">1</td></tr>
-  <tr><td class="num">Chapter 1</td><td>Project context and methodology</td><td class="pg">2</td></tr>
-  <tr><td class="num">1.1</td><td>Presentation of the domain / organization</td><td class="pg">2</td></tr>
-  <tr><td class="num">1.2</td><td>Study and critique of existing solutions</td><td class="pg">2</td></tr>
-  <tr><td class="num">1.3</td><td>Problem statement and proposed solution</td><td class="pg">3</td></tr>
-  <tr><td class="num">1.4</td><td>Adopted methodology: Scrum</td><td class="pg">3</td></tr>
-  <tr><td class="num">1.4.1</td><td>Scrum principles and justification of the choice</td><td class="pg">3</td></tr>
-  <tr><td class="num">1.4.2</td><td>Scrum roles in the team</td><td class="pg">4</td></tr>
-  <tr><td class="num">1.5</td><td>Project management tool (Trello)</td><td class="pg">5</td></tr>
-  <tr><td class="num">Chapter 2</td><td>Sprint 0: Requirements analysis and planning</td><td class="pg">7</td></tr>
-  <tr><td class="num">2.1</td><td>Identification of actors</td><td class="pg">7</td></tr>
-  <tr><td class="num">2.2</td><td>Functional requirements</td><td class="pg">7</td></tr>
-  <tr><td class="num">2.3</td><td>Non-functional requirements</td><td class="pg">9</td></tr>
-  <tr><td class="num">2.4</td><td>Global use case diagram</td><td class="pg">9</td></tr>
-  <tr><td class="num">2.5</td><td>Product backlog</td><td class="pg">10</td></tr>
-  <tr><td class="num">2.6</td><td>Sprint planning</td><td class="pg">11</td></tr>
-  <tr><td class="num">2.7</td><td>General architecture of the solution</td><td class="pg">12</td></tr>
-  <tr><td class="num">2.8</td><td>Work environment and technical choices</td><td class="pg">13</td></tr>
-  <tr><td class="num">Chapter 3</td><td>Sprint 1: &ldquo;Skeleton &amp; Home&rdquo;</td><td class="pg">15</td></tr>
-  <tr><td class="num">3.1</td><td>Sprint goal</td><td class="pg">15</td></tr>
-  <tr><td class="num">3.2</td><td>Sprint backlog</td><td class="pg">15</td></tr>
-  <tr><td class="num">3.3</td><td>Analysis</td><td class="pg">15</td></tr>
-  <tr><td class="num">3.4</td><td>Design</td><td class="pg">18</td></tr>
-  <tr><td class="num">3.5</td><td>User interface mockups</td><td class="pg">19</td></tr>
-  <tr><td class="num">3.6</td><td>Sprint review and retrospective</td><td class="pg">23</td></tr>
-  <tr><td class="num">Chapter 4</td><td>Sprint 2: &ldquo;Consumption &amp; Bill&rdquo;</td><td class="pg">27</td></tr>
-  <tr><td class="num">4.1</td><td>Sprint goal</td><td class="pg">27</td></tr>
-  <tr><td class="num">4.2</td><td>Sprint backlog</td><td class="pg">27</td></tr>
-  <tr><td class="num">4.3</td><td>Analysis</td><td class="pg">27</td></tr>
-  <tr><td class="num">4.4</td><td>Design</td><td class="pg">30</td></tr>
-  <tr><td class="num">4.5</td><td>User interface mockups</td><td class="pg">31</td></tr>
-  <tr><td class="num">4.6</td><td>Sprint review and retrospective</td><td class="pg">34</td></tr>
-  <tr><td class="num">Chapter 5</td><td>Sprint 3: &ldquo;AI Scanner &amp; Delivery&rdquo;</td><td class="pg">38</td></tr>
-  <tr><td class="num">5.1</td><td>Sprint goal</td><td class="pg">38</td></tr>
-  <tr><td class="num">5.2</td><td>Sprint backlog</td><td class="pg">38</td></tr>
-  <tr><td class="num">5.3</td><td>Analysis</td><td class="pg">38</td></tr>
-  <tr><td class="num">5.4</td><td>Design</td><td class="pg">41</td></tr>
-  <tr><td class="num">5.5</td><td>User interface mockups</td><td class="pg">42</td></tr>
-  <tr><td class="num">5.6</td><td>Sprint review and retrospective</td><td class="pg">45</td></tr>
-  <tr><td class="num"></td><td>General Conclusion and Future Work</td><td class="pg">50</td></tr>
-  <tr><td class="num"></td><td>References</td><td class="pg">51</td></tr>
-  <tr><td class="num"></td><td>Appendix A &ndash; Key code excerpts</td><td class="pg">52</td></tr>
-  <tr><td class="num"></td><td>R&eacute;sum&eacute; / Abstract / Keywords</td><td class="pg">53</td></tr>
+  <tr><td class="num"></td><td>General Introduction</td><td class="dots"></td><td class="pg">1</td></tr>
+  <tr><td class="num">Chapter 1</td><td>Project context and methodology</td><td class="dots"></td><td class="pg">2</td></tr>
+  <tr><td class="num">1.1</td><td>Presentation of the domain / organization</td><td class="dots"></td><td class="pg">2</td></tr>
+  <tr><td class="num">1.2</td><td>Study and critique of existing solutions</td><td class="dots"></td><td class="pg">2</td></tr>
+  <tr><td class="num">1.3</td><td>Problem statement and proposed solution</td><td class="dots"></td><td class="pg">3</td></tr>
+  <tr><td class="num">1.4</td><td>Adopted methodology: Scrum</td><td class="dots"></td><td class="pg">3</td></tr>
+  <tr><td class="num">1.4.1</td><td>Scrum principles and justification of the choice</td><td class="dots"></td><td class="pg">3</td></tr>
+  <tr><td class="num">1.4.2</td><td>Scrum roles in the team</td><td class="dots"></td><td class="pg">4</td></tr>
+  <tr><td class="num">1.5</td><td>Project management tool (Trello)</td><td class="dots"></td><td class="pg">5</td></tr>
+  <tr><td class="num">Chapter 2</td><td>Sprint 0: Requirements analysis and planning</td><td class="dots"></td><td class="pg">6</td></tr>
+  <tr><td class="num">2.1</td><td>Identification of actors</td><td class="dots"></td><td class="pg">6</td></tr>
+  <tr><td class="num">2.2</td><td>Functional requirements</td><td class="dots"></td><td class="pg">6</td></tr>
+  <tr><td class="num">2.3</td><td>Non-functional requirements</td><td class="dots"></td><td class="pg">8</td></tr>
+  <tr><td class="num">2.4</td><td>Global use case diagram</td><td class="dots"></td><td class="pg">8</td></tr>
+  <tr><td class="num">2.5</td><td>Product backlog</td><td class="dots"></td><td class="pg">9</td></tr>
+  <tr><td class="num">2.6</td><td>Sprint planning</td><td class="dots"></td><td class="pg">11</td></tr>
+  <tr><td class="num">2.7</td><td>General architecture of the solution</td><td class="dots"></td><td class="pg">11</td></tr>
+  <tr><td class="num">2.8</td><td>Work environment and technical choices</td><td class="dots"></td><td class="pg">12</td></tr>
+  <tr><td class="num">Chapter 3</td><td>Sprint 1: &ldquo;Skeleton &amp; Home&rdquo;</td><td class="dots"></td><td class="pg">14</td></tr>
+  <tr><td class="num">3.1</td><td>Sprint goal</td><td class="dots"></td><td class="pg">14</td></tr>
+  <tr><td class="num">3.2</td><td>Sprint backlog</td><td class="dots"></td><td class="pg">14</td></tr>
+  <tr><td class="num">3.3</td><td>Analysis</td><td class="dots"></td><td class="pg">14</td></tr>
+  <tr><td class="num">3.4</td><td>Design</td><td class="dots"></td><td class="pg">17</td></tr>
+  <tr><td class="num">3.5</td><td>User interface mockups</td><td class="dots"></td><td class="pg">18</td></tr>
+  <tr><td class="num">3.6</td><td>Sprint review and retrospective</td><td class="dots"></td><td class="pg">20</td></tr>
+  <tr><td class="num">Chapter 4</td><td>Sprint 2: &ldquo;Consumption &amp; Bill&rdquo;</td><td class="dots"></td><td class="pg">23</td></tr>
+  <tr><td class="num">4.1</td><td>Sprint goal</td><td class="dots"></td><td class="pg">23</td></tr>
+  <tr><td class="num">4.2</td><td>Sprint backlog</td><td class="dots"></td><td class="pg">23</td></tr>
+  <tr><td class="num">4.3</td><td>Analysis</td><td class="dots"></td><td class="pg">23</td></tr>
+  <tr><td class="num">4.4</td><td>Design</td><td class="dots"></td><td class="pg">26</td></tr>
+  <tr><td class="num">4.5</td><td>User interface mockups</td><td class="dots"></td><td class="pg">27</td></tr>
+  <tr><td class="num">4.6</td><td>Sprint review and retrospective</td><td class="dots"></td><td class="pg">29</td></tr>
+  <tr><td class="num">Chapter 5</td><td>Sprint 3: &ldquo;AI Scanner &amp; Delivery&rdquo;</td><td class="dots"></td><td class="pg">32</td></tr>
+  <tr><td class="num">5.1</td><td>Sprint goal</td><td class="dots"></td><td class="pg">32</td></tr>
+  <tr><td class="num">5.2</td><td>Sprint backlog</td><td class="dots"></td><td class="pg">32</td></tr>
+  <tr><td class="num">5.3</td><td>Analysis</td><td class="dots"></td><td class="pg">32</td></tr>
+  <tr><td class="num">5.4</td><td>Design</td><td class="dots"></td><td class="pg">35</td></tr>
+  <tr><td class="num">5.5</td><td>User interface mockups</td><td class="dots"></td><td class="pg">37</td></tr>
+  <tr><td class="num">5.6</td><td>Sprint review and retrospective</td><td class="dots"></td><td class="pg">39</td></tr>
+  <tr><td class="num"></td><td>General Conclusion and Future Work</td><td class="dots"></td><td class="pg">1</td></tr>
+  <tr><td class="num"></td><td>References</td><td class="dots"></td><td class="pg">1</td></tr>
+  <tr><td class="num"></td><td>Appendix A &ndash; Key code excerpts</td><td class="dots"></td><td class="pg">46</td></tr>
+  <tr><td class="num"></td><td>R&eacute;sum&eacute; / Abstract / Keywords</td><td class="dots"></td><td class="pg">47</td></tr>
 </table>
 </div>
 
@@ -169,38 +173,38 @@
 <div class="fm">
 <h2>List of Figures</h2>
 <table class="lfd">
-  <tr><td class="num">Figure 1.1</td><td>The Scrum cycle applied by the team</td><td class="pg">4</td></tr>
-  <tr><td class="num">Figure 1.2</td><td>The WattWise AI Scrum board on Trello (the six lists)</td><td class="pg">5</td></tr>
-  <tr><td class="num">Figure 2.1</td><td>Global use case diagram</td><td class="pg">10</td></tr>
-  <tr><td class="num">Figure 2.2</td><td>Sprint schedule (task count per sprint)</td><td class="pg">12</td></tr>
-  <tr><td class="num">Figure 2.3</td><td>Global class diagram of the solution</td><td class="pg">13</td></tr>
-  <tr><td class="num">Figure 3.1</td><td>Sprint 1 refined use case diagram &ndash; &ldquo;Skeleton &amp; Home&rdquo;</td><td class="pg">16</td></tr>
-  <tr><td class="num">Figure 3.2</td><td>Sprint 1 sequence diagram &ndash; adding an appliance (Java + SQLite)</td><td class="pg">18</td></tr>
-  <tr><td class="num">Figure 3.3</td><td>Sprint 1 class diagram</td><td class="pg">19</td></tr>
-  <tr><td class="num">Figure 3.4</td><td>My Home (MainActivity) screen</td><td class="pg">19</td></tr>
-  <tr><td class="num">Figure 3.5</td><td>Room Details screen</td><td class="pg">20</td></tr>
-  <tr><td class="num">Figure 3.6</td><td>Appliance form screen</td><td class="pg">21</td></tr>
-  <tr><td class="num">Figure 3.7</td><td>Auth screens</td><td class="pg">22</td></tr>
-  <tr><td class="num">Figure 3.8</td><td>Sprint 1 cards per owner (from the Trello board)</td><td class="pg">24</td></tr>
-  <tr><td class="num">Figure 3.9</td><td>Sprint 1 list on the Trello board (all tasks Done)</td><td class="pg">26</td></tr>
-  <tr><td class="num">Figure 4.1</td><td>Sprint 2 refined use case diagram &ndash; &ldquo;Consumption &amp; Bill&rdquo;</td><td class="pg">28</td></tr>
-  <tr><td class="num">Figure 4.2</td><td>Sprint 2 sequence diagram &ndash; calculating electricity consumption</td><td class="pg">30</td></tr>
-  <tr><td class="num">Figure 4.3</td><td>Sprint 2 class diagram</td><td class="pg">31</td></tr>
-  <tr><td class="num">Figure 4.4</td><td>Dashboard screen</td><td class="pg">31</td></tr>
-  <tr><td class="num">Figure 4.5</td><td>STEG Estimator screen</td><td class="pg">32</td></tr>
-  <tr><td class="num">Figure 4.6</td><td>Recommendations &amp; Assistant screen</td><td class="pg">32</td></tr>
-  <tr><td class="num">Figure 4.7</td><td>Circuits &amp; risk check screen</td><td class="pg">33</td></tr>
-  <tr><td class="num">Figure 4.8</td><td>Sprint 2 cards per owner (from the Trello board)</td><td class="pg">35</td></tr>
-  <tr><td class="num">Figure 4.9</td><td>Sprint 2 list on the Trello board (all tasks Done)</td><td class="pg">37</td></tr>
-  <tr><td class="num">Figure 5.1</td><td>Sprint 3 refined use case diagram &ndash; &ldquo;AI Scanner &amp; Delivery&rdquo;</td><td class="pg">39</td></tr>
-  <tr><td class="num">Figure 5.2</td><td>Sprint 3 sequence diagram &ndash; scanning an appliance label (ML Kit, review first)</td><td class="pg">41</td></tr>
-  <tr><td class="num">Figure 5.3</td><td>Sprint 3 class diagram</td><td class="pg">42</td></tr>
-  <tr><td class="num">Figure 5.4</td><td>AI Scanner screen</td><td class="pg">42</td></tr>
-  <tr><td class="num">Figure 5.5</td><td>Notification Centre screen</td><td class="pg">43</td></tr>
-  <tr><td class="num">Figure 5.6</td><td>Notification settings &amp; maintenance screen</td><td class="pg">43</td></tr>
-  <tr><td class="num">Figure 5.7</td><td>Bill analysis &amp; export screen</td><td class="pg">44</td></tr>
-  <tr><td class="num">Figure 5.8</td><td>Sprint 3 cards per owner (from the Trello board)</td><td class="pg">47</td></tr>
-  <tr><td class="num">Figure 5.9</td><td>Sprint 3 list on the Trello board (all tasks Done)</td><td class="pg">49</td></tr>
+  <tr><td class="num">Figure 1.1</td><td>The Scrum cycle applied by the team</td><td class="dots"></td><td class="pg">4</td></tr>
+  <tr><td class="num">Figure 1.2</td><td>The WattWise AI Scrum board on Trello (the six lists)</td><td class="dots"></td><td class="pg">5</td></tr>
+  <tr><td class="num">Figure 2.1</td><td>Global use case diagram</td><td class="dots"></td><td class="pg">1</td></tr>
+  <tr><td class="num">Figure 2.2</td><td>Sprint schedule (task count per sprint)</td><td class="dots"></td><td class="pg">11</td></tr>
+  <tr><td class="num">Figure 2.3</td><td>Global class diagram of the solution</td><td class="dots"></td><td class="pg">12</td></tr>
+  <tr><td class="num">Figure 3.1</td><td>Sprint 1 refined use case diagram &ndash; &ldquo;Skeleton &amp; Home&rdquo;</td><td class="dots"></td><td class="pg">15</td></tr>
+  <tr><td class="num">Figure 3.2</td><td>Sprint 1 sequence diagram &ndash; adding an appliance (Java + SQLite)</td><td class="dots"></td><td class="pg">17</td></tr>
+  <tr><td class="num">Figure 3.3</td><td>Sprint 1 class diagram</td><td class="dots"></td><td class="pg">18</td></tr>
+  <tr><td class="num">Figure 3.4</td><td>My Home (MainActivity) screen</td><td class="dots"></td><td class="pg">19</td></tr>
+  <tr><td class="num">Figure 3.5</td><td>Room Details screen</td><td class="dots"></td><td class="pg">14</td></tr>
+  <tr><td class="num">Figure 3.6</td><td>Appliance form screen</td><td class="dots"></td><td class="pg">20</td></tr>
+  <tr><td class="num">Figure 3.7</td><td>Auth screens</td><td class="dots"></td><td class="pg">14</td></tr>
+  <tr><td class="num">Figure 3.8</td><td>Sprint 1 cards per owner (from the Trello board)</td><td class="dots"></td><td class="pg">21</td></tr>
+  <tr><td class="num">Figure 3.9</td><td>Sprint 1 list on the Trello board (all tasks Done)</td><td class="dots"></td><td class="pg">22</td></tr>
+  <tr><td class="num">Figure 4.1</td><td>Sprint 2 refined use case diagram &ndash; &ldquo;Consumption &amp; Bill&rdquo;</td><td class="dots"></td><td class="pg">24</td></tr>
+  <tr><td class="num">Figure 4.2</td><td>Sprint 2 sequence diagram &ndash; calculating electricity consumption</td><td class="dots"></td><td class="pg">26</td></tr>
+  <tr><td class="num">Figure 4.3</td><td>Sprint 2 class diagram</td><td class="dots"></td><td class="pg">27</td></tr>
+  <tr><td class="num">Figure 4.4</td><td>Dashboard screen</td><td class="dots"></td><td class="pg">4</td></tr>
+  <tr><td class="num">Figure 4.5</td><td>STEG Estimator screen</td><td class="dots"></td><td class="pg">4</td></tr>
+  <tr><td class="num">Figure 4.6</td><td>Recommendations &amp; Assistant screen</td><td class="dots"></td><td class="pg">29</td></tr>
+  <tr><td class="num">Figure 4.7</td><td>Circuits &amp; risk check screen</td><td class="dots"></td><td class="pg">29</td></tr>
+  <tr><td class="num">Figure 4.8</td><td>Sprint 2 cards per owner (from the Trello board)</td><td class="dots"></td><td class="pg">30</td></tr>
+  <tr><td class="num">Figure 4.9</td><td>Sprint 2 list on the Trello board (all tasks Done)</td><td class="dots"></td><td class="pg">31</td></tr>
+  <tr><td class="num">Figure 5.1</td><td>Sprint 3 refined use case diagram &ndash; &ldquo;AI Scanner &amp; Delivery&rdquo;</td><td class="dots"></td><td class="pg">33</td></tr>
+  <tr><td class="num">Figure 5.2</td><td>Sprint 3 sequence diagram &ndash; scanning an appliance label (ML Kit, review first)</td><td class="dots"></td><td class="pg">36</td></tr>
+  <tr><td class="num">Figure 5.3</td><td>Sprint 3 class diagram</td><td class="dots"></td><td class="pg">37</td></tr>
+  <tr><td class="num">Figure 5.4</td><td>AI Scanner screen</td><td class="dots"></td><td class="pg">38</td></tr>
+  <tr><td class="num">Figure 5.5</td><td>Notification Centre screen</td><td class="dots"></td><td class="pg">38</td></tr>
+  <tr><td class="num">Figure 5.6</td><td>Notification settings &amp; maintenance screen</td><td class="dots"></td><td class="pg">39</td></tr>
+  <tr><td class="num">Figure 5.7</td><td>Bill analysis &amp; export screen</td><td class="dots"></td><td class="pg">39</td></tr>
+  <tr><td class="num">Figure 5.8</td><td>Sprint 3 cards per owner (from the Trello board)</td><td class="dots"></td><td class="pg">42</td></tr>
+  <tr><td class="num">Figure 5.9</td><td>Sprint 3 list on the Trello board (all tasks Done)</td><td class="dots"></td><td class="pg">43</td></tr>
 </table>
 </div>
 
@@ -208,21 +212,21 @@
 <div class="fm">
 <h2>List of Tables</h2>
 <table class="lft">
-  <tr><td class="num">Table 1.1</td><td>Comparison of the four families of existing solutions</td><td class="pg">2</td></tr>
-  <tr><td class="num">Table 1.2</td><td>Scrum roles of the team (fixed for the whole project)</td><td class="pg">4</td></tr>
-  <tr><td class="num">Table 2.1</td><td>Identification of actors and supporting components</td><td class="pg">7</td></tr>
-  <tr><td class="num">Table 2.2</td><td>Functional requirements &ndash; Must have user stories</td><td class="pg">7</td></tr>
-  <tr><td class="num">Table 2.3</td><td>Functional requirements &ndash; Should have user stories</td><td class="pg">8</td></tr>
-  <tr><td class="num">Table 2.4</td><td>Non-functional requirements</td><td class="pg">9</td></tr>
-  <tr><td class="num">Table 2.5</td><td>Product backlog with priority, sprint and acceptance criteria</td><td class="pg">10</td></tr>
-  <tr><td class="num">Table 2.6</td><td>Work environment and technical choices</td><td class="pg">13</td></tr>
-  <tr><td class="num">Table 3.1</td><td>Sprint 1 backlog (tasks, owner, user story, status)</td><td class="pg">15</td></tr>
-  <tr><td class="num">Table 3.2</td><td>Sprint 1 review &ndash; verified increment</td><td class="pg">23</td></tr>
-  <tr><td class="num">Table 4.1</td><td>Sprint 2 backlog (tasks, owner, user story, status)</td><td class="pg">27</td></tr>
-  <tr><td class="num">Table 4.2</td><td>Sprint 2 review &ndash; verified increment</td><td class="pg">34</td></tr>
-  <tr><td class="num">Table 5.1</td><td>Sprint 3 backlog (tasks, owner, user story, status)</td><td class="pg">38</td></tr>
-  <tr><td class="num">Table 5.2</td><td>Automatic unit test suite (executed)</td><td class="pg">45</td></tr>
-  <tr><td class="num">Table 5.3</td><td>Manual acceptance scenarios (pre-validation run on the Android emulator)</td><td class="pg">46</td></tr>
+  <tr><td class="num">Table 1.1</td><td>Comparison of the four families of existing solutions</td><td class="dots"></td><td class="pg">2</td></tr>
+  <tr><td class="num">Table 1.2</td><td>Scrum roles of the team (fixed for the whole project)</td><td class="dots"></td><td class="pg">4</td></tr>
+  <tr><td class="num">Table 2.1</td><td>Identification of actors and supporting components</td><td class="dots"></td><td class="pg">6</td></tr>
+  <tr><td class="num">Table 2.2</td><td>Functional requirements &ndash; Must have user stories</td><td class="dots"></td><td class="pg">6</td></tr>
+  <tr><td class="num">Table 2.3</td><td>Functional requirements &ndash; Should have user stories</td><td class="dots"></td><td class="pg">7</td></tr>
+  <tr><td class="num">Table 2.4</td><td>Non-functional requirements</td><td class="dots"></td><td class="pg">1</td></tr>
+  <tr><td class="num">Table 2.5</td><td>Product backlog with priority, sprint and acceptance criteria</td><td class="dots"></td><td class="pg">9</td></tr>
+  <tr><td class="num">Table 2.6</td><td>Work environment and technical choices</td><td class="dots"></td><td class="pg">6</td></tr>
+  <tr><td class="num">Table 3.1</td><td>Sprint 1 backlog (tasks, owner, user story, status)</td><td class="dots"></td><td class="pg">14</td></tr>
+  <tr><td class="num">Table 3.2</td><td>Sprint 1 review &ndash; verified increment</td><td class="dots"></td><td class="pg">20</td></tr>
+  <tr><td class="num">Table 4.1</td><td>Sprint 2 backlog (tasks, owner, user story, status)</td><td class="dots"></td><td class="pg">23</td></tr>
+  <tr><td class="num">Table 4.2</td><td>Sprint 2 review &ndash; verified increment</td><td class="dots"></td><td class="pg">29</td></tr>
+  <tr><td class="num">Table 5.1</td><td>Sprint 3 backlog (tasks, owner, user story, status)</td><td class="dots"></td><td class="pg">32</td></tr>
+  <tr><td class="num">Table 5.2</td><td>Automatic unit test suite (executed)</td><td class="dots"></td><td class="pg">39</td></tr>
+  <tr><td class="num">Table 5.3</td><td>Manual acceptance scenarios (pre-validation run on the Android emulator)</td><td class="dots"></td><td class="pg">40</td></tr>
 </table>
 </div>
 
